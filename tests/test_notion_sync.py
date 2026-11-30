@@ -2,7 +2,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from tools.notion_sync import convert_links, sync_notes
+from tools.notion_sync import build_parent_navigation, convert_links, sync_notes, sync_parent_navigation
 
 
 class FakeNotion:
@@ -23,6 +23,51 @@ class FakeNotion:
 
 
 class NotionSyncTests(unittest.TestCase):
+    def test_parent_navigation_uses_notion_links_and_category_order(self):
+        index = "# Index\n\n## 멤버\n\n- [Alice](people/alice.md)\n\n## 월별 기록\n\n- [2026-09](timeline/2026-09.md)\n\n## 작업별\n\n- [작업](work/README.md)\n\n## 기능별\n\n- [기능](features/README.md)\n\n## 분석 기준\n"
+        mapping = {
+            "analysis/people/alice.md": {"id": "1111-2222"},
+            "analysis/timeline/2026-09.md": {"id": "3333-4444"},
+            "analysis/work/README.md": {"id": "5555-6666"},
+            "analysis/features/README.md": {"id": "7777-8888"},
+        }
+        nav = build_parent_navigation(index, mapping)
+        self.assertLess(nav.index("### 멤버"), nav.index("### 월별 기록"))
+        self.assertLess(nav.index("### 월별 기록"), nav.index("### 작업별"))
+        self.assertLess(nav.index("### 작업별"), nav.index("### 기능별"))
+        self.assertIn("https://www.notion.so/11112222", nav)
+
+    def test_parent_navigation_preserves_other_content_and_updates_in_place(self):
+        class Parent:
+            markdown = "Existing parent content\n"
+            inserts = 0
+            updates = 0
+
+            def get_markdown(self, page_id):
+                return self.markdown
+
+            def insert_navigation(self, page_id, nav):
+                self.inserts += 1
+                self.markdown = nav + "\n\n" + self.markdown
+
+            def update_navigation(self, page_id, old, new):
+                self.updates += 1
+                self.markdown = self.markdown.replace(old, new, 1)
+
+        with tempfile.TemporaryDirectory() as tmp:
+            index = Path(tmp) / "README.md"
+            index.write_text("## 멤버\n\n- [Alice](people/alice.md)\n\n## 기능별\n\n- [기능](features/README.md)\n\n## 분석 기준\n")
+            mapping = {"analysis/people/alice.md": {"id": "1111"}, "analysis/features/README.md": {"id": "2222"}}
+            parent = Parent()
+            sync_parent_navigation(parent, index, mapping, "parent")
+            sync_parent_navigation(parent, index, mapping, "parent")
+            self.assertEqual((parent.inserts, parent.updates), (1, 0))
+            index.write_text(index.read_text().replace("Alice", "Alicia"))
+            sync_parent_navigation(parent, index, mapping, "parent")
+            self.assertEqual((parent.inserts, parent.updates), (1, 1))
+            self.assertIn("Existing parent content", parent.markdown)
+            self.assertIn("Alicia", parent.markdown)
+
     def test_relative_links_become_github_links(self):
         text = "[member](../people/alice.md) [source](https://example.com)"
         result = convert_links(text, Path("analysis/work/task.md"), "owner/repo", "main")

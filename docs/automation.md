@@ -38,7 +38,7 @@ GitHub Actions 저장소 비밀 값:
 3. 연결 토큰을 이 저장소의 Actions 비밀 값 `NOTION_TOKEN`으로 저장합니다. 토큰을 Markdown이나 채팅에 붙여넣지 않습니다.
 4. GitHub Actions의 **Sync project history and Notion** 워크플로를 수동 실행합니다.
 
-Notion에는 팀원·월별 기록·작업·기능 페이지를 미러링합니다. 개별 커밋 페이지는 Obsidian/GitHub에 두어 Notion을 탐색용으로 유지합니다. Notion 페이지 ID와 내용 해시는 `analysis/.notion-pages.json`에 저장되어 다음 실행 때 같은 페이지를 갱신합니다. 작성자 별칭을 합쳐 더 이상 사용하지 않는 팀원 페이지는 Notion 휴지통으로 옮깁니다. Notion에서 동기화 페이지의 본문을 직접 고치면 다음 실행 때 Markdown 내용으로 교체됩니다.
+Notion에는 팀원·월별 기록·작업·기능 페이지를 미러링하고, 지정한 상위 페이지 맨 위에 같은 순서의 자동 목차를 유지합니다. 개별 커밋 페이지는 Obsidian/GitHub에 두어 Notion을 탐색용으로 유지합니다. Notion 페이지 ID와 내용 해시는 `analysis/.notion-pages.json`에 저장되어 다음 실행 때 같은 페이지를 갱신합니다. 작성자 별칭을 합쳐 더 이상 사용하지 않는 팀원 페이지는 Notion 휴지통으로 옮깁니다. Notion에서 동기화 페이지의 본문을 직접 고치면 다음 실행 때 Markdown 내용으로 교체됩니다. 상위 페이지의 자동 목차 밖 내용은 보존합니다.
 
 Notion 동기화는 [Notion Markdown API v2](https://developers.notion.com/guides/data-apis/working-with-markdown-content)를 사용합니다. API 제한 응답은 `Retry-After`에 따라 재시도합니다.
 
