@@ -149,6 +149,17 @@ def ask_claude(token, commit, diff, partial):
             raise RuntimeError(f"Claude API connection failed: {error.reason}") from error
 
 
+def ask_with_fallback(claude_token, openai_token, commit, diff, partial):
+    if claude_token:
+        try:
+            return ask_claude(claude_token, commit, diff, partial)
+        except (RuntimeError, ValueError):
+            if not openai_token:
+                raise
+            print("::warning::Claude summary failed; trying OpenAI API for this commit")
+    return ask_openai(openai_token, commit, diff, partial)
+
+
 def summarize_repositories(sources, cache_path, token, limit=5, analyzer=ask_openai):
     cache_path = Path(cache_path)
     cache = json.loads(cache_path.read_text()) if cache_path.exists() else {}
@@ -182,12 +193,16 @@ def main():
     parser.add_argument("--limit", type=int, default=5)
     parser.add_argument("--all", action="store_true", help="Analyze every pending commit in this run")
     args = parser.parse_args()
-    token = os.environ.get("ANTHROPIC_API_KEY") or os.environ.get("OPENAI_API_KEY")
+    claude_token = os.environ.get("ANTHROPIC_API_KEY")
+    openai_token = os.environ.get("OPENAI_API_KEY")
+    token = claude_token or openai_token
     if not token:
         raise SystemExit("ANTHROPIC_API_KEY or OPENAI_API_KEY is required")
     if not args.all and (args.limit < 1 or args.limit > 20):
         raise SystemExit("--limit must be between 1 and 20")
-    analyzer = ask_claude if os.environ.get("ANTHROPIC_API_KEY") else ask_openai
+    def analyzer(_, commit, diff, partial):
+        return ask_with_fallback(claude_token, openai_token, commit, diff, partial)
+
     summarize_repositories({"FrontEnd": args.frontend, "BackEnd": args.backend}, args.cache, token, None if args.all else args.limit, analyzer)
 
 

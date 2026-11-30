@@ -7,7 +7,7 @@ from pathlib import Path
 from unittest.mock import patch
 from urllib.error import HTTPError
 
-from tools.summarize_commits import ask_claude, ask_openai, diff_for_commit, summarize_repositories
+from tools.summarize_commits import ask_claude, ask_openai, ask_with_fallback, diff_for_commit, summarize_repositories
 from tools.generate import commits
 
 
@@ -16,6 +16,19 @@ def git(repo, *args):
 
 
 class SummaryTests(unittest.TestCase):
+    def test_openai_is_used_only_when_claude_fails(self):
+        commit = {"subject": "Add feature", "files": [("A", "feature.py")]}
+        openai_result = {"work": "작업", "contribution": "기여", "evidence_paths": [], "model": "gpt-6-luna"}
+        with patch("tools.summarize_commits.ask_claude", side_effect=RuntimeError("Claude API HTTP 503")) as claude:
+            with patch("tools.summarize_commits.ask_openai", return_value=openai_result) as openai:
+                self.assertEqual(ask_with_fallback("claude-key", "openai-key", commit, "diff", False), openai_result)
+                claude.assert_called_once()
+                openai.assert_called_once_with("openai-key", commit, "diff", False)
+        with patch("tools.summarize_commits.ask_claude", return_value={"model": "claude-haiku-5-5"}):
+            with patch("tools.summarize_commits.ask_openai") as openai:
+                self.assertEqual(ask_with_fallback("claude-key", "openai-key", commit, "diff", False)["model"], "claude-haiku-5-5")
+                openai.assert_not_called()
+
     def test_claude_summary_uses_linked_api_key_and_checks_evidence(self):
         class Reply:
             def __enter__(self):
