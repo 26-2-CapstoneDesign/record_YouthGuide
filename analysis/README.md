@@ -11,13 +11,10 @@ FrontEnd와 BackEnd의 `develop` 브랜치 커밋을 기준으로 생성한 기�
 
 - [Claude](people/c857d09db23e.md) · 커밋 5개
 - [eoyan](people/246b1d12d2ef.md) · 커밋 176개
-- [hyewon](people/e2d38c3d199d.md) · 커밋 13개
-- [KimJungbin](people/8baf67ffda93.md) · 커밋 23개
-- [kklannd100](people/491f279b08db.md) · 커밋 39개
-- [qwerpoiu1020](people/90a350165112.md) · 커밋 1개
-- [ta4oozlp719](people/8603e823fffc.md) · 커밋 39개
+- [KimJungbin](people/3ad0ae45eff4.md) · 커밋 24개
+- [kkland100](people/4983bcd26db5.md) · 커밋 52개
 - [upbit123](people/e18eadd07160.md) · 커밋 201개
-- [김혜린](people/f06533c6c845.md) · 커밋 12개
+- [김혜린](people/596e11d9245e.md) · 커밋 51개
 
 ## 월별 기록
 

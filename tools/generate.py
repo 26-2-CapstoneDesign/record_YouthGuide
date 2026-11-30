@@ -14,6 +14,17 @@ REPOS = {"FrontEnd": "FE", "BackEnd": "BE"}
 ORG = "26-2-CapstoneDesign"
 KST = ZoneInfo("Asia/Seoul")
 
+# GitHub resolves each pair to the same account on the linked example commits.
+# See docs/author-identities.md before adding another alias.
+AUTHOR_IDENTITIES = {
+    ("hyewon", "f881a6b1d13ee1ec"): ("kkland100", "kkland100"),
+    ("kklannd100", "f881a6b1d13ee1ec"): ("kkland100", "kkland100"),
+    ("ta4oozlp719", "996c224fd139f613"): ("hyelin93", "김혜린"),
+    ("김혜린", "e9e7d0567ec44370"): ("hyelin93", "김혜린"),
+    ("kimjungbin", "9e30ceabdd4f5829"): ("qwerpoiu1020", "KimJungbin"),
+    ("qwerpoiu1020", "9e30ceabdd4f5829"): ("qwerpoiu1020", "KimJungbin"),
+}
+
 
 def git(repo, *args):
     return subprocess.run(
@@ -66,8 +77,20 @@ def parse_date(value):
     return datetime.fromisoformat(value.replace("Z", "+00:00"))
 
 
+def author_identity(author, email):
+    fingerprint = hashlib.sha256(email.strip().casefold().encode()).hexdigest()[:16]
+    return AUTHOR_IDENTITIES.get((author.strip().casefold(), fingerprint))
+
+
 def person_id(author, email):
-    return hashlib.sha256((author or email).strip().casefold().encode()).hexdigest()[:12]
+    key = (author or email).strip().casefold()
+    identity = author_identity(author, email)
+    return hashlib.sha256((f"github:{identity[0]}" if identity else key).encode()).hexdigest()[:12]
+
+
+def person_display(author, email):
+    identity = author_identity(author, email)
+    return identity[1] if identity else author
 
 
 def write(path, content):
@@ -116,8 +139,12 @@ def generate(sources, output):
         write(output / "commits" / c["filename"], note)
 
     for pid, entries in people.items():
-        name = safe(entries[-1]["author"])
-        lines = [f"# {name}", "", f"기록된 커밋: {len(entries)}개. 공동 작업과 리뷰 기여는 별도 근거가 있을 때 [작업 문서](../work/README.md)에 기록합니다.", "", "## 커밋", ""]
+        name = safe(person_display(entries[-1]["author"], entries[-1]["email"]))
+        aliases = sorted({c["author"] for c in entries}, key=str.casefold)
+        lines = [f"# {name}", "", f"기록된 커밋: {len(entries)}개. 공동 작업과 리뷰 기여는 별도 근거가 있을 때 [작업 문서](../work/README.md)에 기록합니다.", ""]
+        if len(aliases) > 1:
+            lines.extend(["Git 작성자 이름: " + ", ".join(safe(alias) for alias in aliases) + ". [계정 연결 근거](../../docs/author-identities.md)", ""])
+        lines.extend(["## 커밋", ""])
         for c in reversed(entries):
             lines.append(f"- {kst(c['authored'])} · {c['repo']} · [{safe(c['subject']) or c['sha'][:12]}](../commits/{c['filename']})")
         write(output / "people" / f"{pid}.md", "\n".join(lines) + "\n")
@@ -125,7 +152,7 @@ def generate(sources, output):
     for month, entries in months.items():
         lines = [f"# {month} 작업 기록", ""]
         for c in entries:
-            lines.append(f"- {kst(c['authored'])} · [{safe(c['author'])}](../people/{c['person_id']}.md) · {c['repo']} · [{safe(c['subject']) or c['sha'][:12]}](../commits/{c['filename']})")
+            lines.append(f"- {kst(c['authored'])} · [{safe(person_display(c['author'], c['email']))}](../people/{c['person_id']}.md) · {c['repo']} · [{safe(c['subject']) or c['sha'][:12]}](../commits/{c['filename']})")
         write(output / "timeline" / f"{month}.md", "\n".join(lines) + "\n")
 
     expected = {
@@ -139,8 +166,8 @@ def generate(sources, output):
                 path.unlink()
 
     lines = ["# YouthGuide 작업 기록", "", "FrontEnd와 BackEnd의 `develop` 브랜치 커밋을 기준으로 생성한 기록입니다. 시각은 한국 시간으로 표시하고 커밋에는 원본 시간대를 함께 보존합니다.", "", "## 분석 기준", "", *snapshots, "", "## 팀원", ""]
-    for pid, entries in sorted(people.items(), key=lambda item: item[1][-1]["author"].casefold()):
-        lines.append(f"- [{safe(entries[-1]['author'])}](people/{pid}.md) · 커밋 {len(entries)}개")
+    for pid, entries in sorted(people.items(), key=lambda item: person_display(item[1][-1]["author"], item[1][-1]["email"]).casefold()):
+        lines.append(f"- [{safe(person_display(entries[-1]['author'], entries[-1]['email']))}](people/{pid}.md) · 커밋 {len(entries)}개")
     lines.extend(["", "## 월별 기록", ""])
     for month in sorted(months, reverse=True):
         lines.append(f"- [{month}](timeline/{month}.md) · 커밋 {len(months[month])}개")

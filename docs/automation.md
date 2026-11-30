@@ -10,7 +10,7 @@
 
 `analysis/commits`, `analysis/people`, `analysis/timeline`, `analysis/README.md`는 자동 생성 파일입니다. 직접 편집하지 마세요. 기능 해설은 `analysis/work`와 `analysis/features`에 작성합니다. 이 두 폴더의 수동 문서는 자동 생성기가 덮어쓰지 않습니다.
 
-작성자 표기는 Git 커밋의 author 필드를 따릅니다. 동일한 이름으로 기록된 커밋은 한 페이지에 묶이며, 공동 작업·리뷰·실제 담당 범위는 커밋만으로 확인할 수 없으므로 작업 문서에 근거와 함께 기록해야 합니다. GitHub 계정명과 표시 이름이 다른 팀원은 작업 문서에서 명시적으로 연결하세요.
+개별 커밋의 작성자 표기는 Git의 author 필드를 따릅니다. 팀원 페이지는 동일한 이름을 묶고, [GitHub 계정 연결이 확인된 작성자 별칭](author-identities.md)도 한 페이지에 묶습니다. 공동 작업·리뷰·실제 담당 범위는 커밋만으로 확인할 수 없으므로 작업 문서에 근거와 함께 기록해야 합니다.
 
 ## 자동 실행
 
@@ -36,7 +36,7 @@ GitHub Actions 저장소 비밀 값:
 3. 연결 토큰을 이 저장소의 Actions 비밀 값 `NOTION_TOKEN`으로 저장합니다. 토큰을 Markdown이나 채팅에 붙여넣지 않습니다.
 4. GitHub Actions의 **Sync project history and Notion** 워크플로를 수동 실행합니다.
 
-Notion에는 팀원·월별 기록·작업·기능 페이지를 미러링합니다. 487개의 개별 커밋 페이지는 Obsidian/GitHub에 두어 Notion을 탐색용으로 유지합니다. Notion 페이지 ID와 내용 해시는 `analysis/.notion-pages.json`에 저장되어 다음 실행 때 같은 페이지를 갱신합니다. Notion에서 동기화 페이지의 본문을 직접 고치면 다음 실행 때 Markdown 내용으로 교체됩니다.
+Notion에는 팀원·월별 기록·작업·기능 페이지를 미러링합니다. 개별 커밋 페이지는 Obsidian/GitHub에 두어 Notion을 탐색용으로 유지합니다. Notion 페이지 ID와 내용 해시는 `analysis/.notion-pages.json`에 저장되어 다음 실행 때 같은 페이지를 갱신합니다. 작성자 별칭을 합쳐 더 이상 사용하지 않는 팀원 페이지는 Notion 휴지통으로 옮깁니다. Notion에서 동기화 페이지의 본문을 직접 고치면 다음 실행 때 Markdown 내용으로 교체됩니다.
 
 Notion 동기화는 [Notion Markdown API v2](https://developers.notion.com/guides/data-apis/working-with-markdown-content)를 사용합니다. API 제한 응답은 `Retry-After`에 따라 재시도합니다.
 

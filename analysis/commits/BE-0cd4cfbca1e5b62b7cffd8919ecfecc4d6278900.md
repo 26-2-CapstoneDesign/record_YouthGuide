@@ -1,7 +1,7 @@
 # 12.07 : 프로필 사진의 촬영 위치(EXIF) 등 메타데이터 제거
 
 - 저장소: [BackEnd](https://github.com/26-2-CapstoneDesign/BackEnd)
-- 작성자: [kklannd100](../people/491f279b08db.md)
+- 작성자: [kklannd100](../people/4983bcd26db5.md)
 - 작성 시각: 2026-11-29 21:45 KST (`2026-11-29T21:45:16+09:00`)
 - 커밋 시각: 2026-11-29 21:45 KST (`2026-11-29T21:45:16+09:00`)
 - 커미터: kklannd100

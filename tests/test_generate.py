@@ -1,9 +1,11 @@
 import subprocess
 import tempfile
 import unittest
+import hashlib
 from pathlib import Path
+from unittest.mock import patch
 
-from tools.generate import generate, kst, parse_date, person_id
+from tools.generate import AUTHOR_IDENTITIES, generate, kst, parse_date, person_id
 
 
 def git(repo, *args, env=None):
@@ -22,6 +24,20 @@ class GenerateTests(unittest.TestCase):
 
     def test_same_author_with_two_commit_emails_has_one_person_note(self):
         self.assertEqual(person_id("eoyan", "first@example.com"), person_id("eoyan", "second@example.com"))
+
+    def test_verified_github_aliases_share_person_note(self):
+        for first, second in (
+            (("hyewon", "f881a6b1d13ee1ec"), ("kklannd100", "f881a6b1d13ee1ec")),
+            (("ta4oozlp719", "996c224fd139f613"), ("김혜린", "e9e7d0567ec44370")),
+            (("kimjungbin", "9e30ceabdd4f5829"), ("qwerpoiu1020", "9e30ceabdd4f5829")),
+        ):
+            with self.subTest(first=first, second=second):
+                self.assertEqual(AUTHOR_IDENTITIES[first][0], AUTHOR_IDENTITIES[second][0])
+
+    def test_alias_mapping_only_applies_to_verified_email(self):
+        fingerprint = hashlib.sha256(b"known@example.com").hexdigest()[:16]
+        with patch.dict(AUTHOR_IDENTITIES, {("new-alias", fingerprint): ("known-account", "Known")}):
+            self.assertNotEqual(person_id("new-alias", "known@example.com"), person_id("new-alias", "other@example.com"))
 
     def test_utc_z_timestamp_is_converted_to_kst(self):
         self.assertEqual(kst("2026-10-08T19:39:14Z"), "2026-10-09 04:39 KST")

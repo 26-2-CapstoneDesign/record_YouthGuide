@@ -1,7 +1,7 @@
 # feat: 홈 자격증 추천 API 추가
 
 - 저장소: [BackEnd](https://github.com/26-2-CapstoneDesign/BackEnd)
-- 작성자: [ta4oozlp719](../people/8603e823fffc.md)
+- 작성자: [ta4oozlp719](../people/596e11d9245e.md)
 - 작성 시각: 2026-11-07 19:05 KST (`2026-11-07T19:05:40+09:00`)
 - 커밋 시각: 2026-11-07 19:05 KST (`2026-11-07T19:05:40+09:00`)
 - 커미터: ta4oozlp719

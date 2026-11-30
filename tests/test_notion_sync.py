@@ -9,6 +9,7 @@ class FakeNotion:
     def __init__(self):
         self.created = []
         self.updated = []
+        self.trashed = []
 
     def create_page(self, parent, title, markdown):
         self.created.append((parent, title, markdown))
@@ -16,6 +17,9 @@ class FakeNotion:
 
     def update_page(self, page_id, markdown):
         self.updated.append((page_id, markdown))
+
+    def trash_page(self, page_id):
+        self.trashed.append(page_id)
 
 
 class NotionSyncTests(unittest.TestCase):
@@ -40,6 +44,25 @@ class NotionSyncTests(unittest.TestCase):
             self.assertEqual(len(client.created), 1)
             self.assertEqual(len(client.updated), 1)
             self.assertIn("Second version", client.updated[0][1])
+
+    def test_trashes_removed_generated_page_after_replacement_is_created(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            people = root / "analysis" / "people"
+            people.mkdir(parents=True)
+            old = people / "old.md"
+            old.write_text("# Old\n")
+            mapping = root / ".notion-pages.json"
+            client = FakeNotion()
+            sync_notes(client, root / "analysis", mapping, "parent", "owner/repo", "main")
+            old.unlink()
+            (people / "new.md").write_text("# New\n")
+
+            sync_notes(client, root / "analysis", mapping, "parent", "owner/repo", "main")
+
+            self.assertEqual(client.created[-1][1], "New")
+            self.assertEqual(client.trashed, ["page-1"])
+            self.assertEqual(set(__import__("json").loads(mapping.read_text())), {"analysis/people/new.md"})
 
 
 if __name__ == "__main__":

@@ -1,7 +1,7 @@
 # feat: 홈 캘린더 월별 최신 일정 조회 API
 
 - 저장소: [BackEnd](https://github.com/26-2-CapstoneDesign/BackEnd)
-- 작성자: [ta4oozlp719](../people/8603e823fffc.md)
+- 작성자: [ta4oozlp719](../people/596e11d9245e.md)
 - 작성 시각: 2026-10-17 21:27 KST (`2026-10-17T21:27:38+09:00`)
 - 커밋 시각: 2026-10-17 21:27 KST (`2026-10-17T21:27:38+09:00`)
 - 커미터: ta4oozlp719

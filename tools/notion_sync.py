@@ -83,6 +83,9 @@ class NotionClient:
             "replace_content": {"new_str": markdown},
         })
 
+    def trash_page(self, page_id):
+        self.request("PATCH", f"/pages/{page_id}", {"in_trash": True})
+
 
 def notes_to_sync(analysis):
     yield analysis / "README.md"
@@ -95,10 +98,12 @@ def sync_notes(client, analysis, mapping_path, parent, repository, branch):
     mapping_path = Path(mapping_path)
     mapping = json.loads(mapping_path.read_text()) if mapping_path.exists() else {}
     root = analysis.parent
+    active_keys = set()
     for path in notes_to_sync(analysis):
         if not path.exists():
             continue
         key = path.relative_to(root).as_posix()
+        active_keys.add(key)
         markdown = convert_links(path.read_text(), Path(key), repository, branch)
         digest = hashlib.sha256(markdown.encode()).hexdigest()
         existing = mapping.get(key)
@@ -113,6 +118,13 @@ def sync_notes(client, analysis, mapping_path, parent, repository, branch):
             page_id = client.create_page(parent, title, markdown)
         mapping[key] = {"id": page_id, "sha256": digest}
         mapping_path.parent.mkdir(parents=True, exist_ok=True)
+        mapping_path.write_text(json.dumps(mapping, ensure_ascii=False, indent=2, sort_keys=True) + "\n")
+
+    for key in sorted(set(mapping) - active_keys):
+        if not key.startswith(f"{analysis.name}/") or not key.endswith(".md"):
+            continue
+        client.trash_page(mapping[key]["id"])
+        del mapping[key]
         mapping_path.write_text(json.dumps(mapping, ensure_ascii=False, indent=2, sort_keys=True) + "\n")
 
 

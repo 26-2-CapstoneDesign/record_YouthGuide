@@ -1,6 +1,8 @@
 # KimJungbin
 
-기록된 커밋: 23개. 공동 작업과 리뷰 기여는 별도 근거가 있을 때 [작업 문서](../work/README.md)에 기록합니다.
+기록된 커밋: 24개. 공동 작업과 리뷰 기여는 별도 근거가 있을 때 [작업 문서](../work/README.md)에 기록합니다.
+
+Git 작성자 이름: KimJungbin, qwerpoiu1020. [계정 연결 근거](../../docs/author-identities.md)
 
 ## 커밋
 
@@ -15,6 +17,7 @@
 - 2026-10-25 15:34 KST · FrontEnd · [feat: update branding header and login UI](../commits/FE-ea6a3293cd14ffd52bfc159beb4e9c7d56c28f6e.md)
 - 2026-10-25 15:29 KST · FrontEnd · [Merge develop into jb and resolve FirstLogin conflicts](../commits/FE-23958bd978c1293c1fde40abe4e7367ddf972e4c.md)
 - 2026-10-17 02:37 KST · FrontEnd · [feat: 온보딩 직무를 3단으로 나누고 계정 화면의 빈 스크롤을 줄인다.](../commits/FE-820b9bbab89901e6621eae33b644480ef7508600.md)
+- 2026-10-15 12:10 KST · FrontEnd · [Merge pull request #10 from 26-2-CapstoneDesign/jb](../commits/FE-70afbb4b5cdbd1dcfd90994bf0536a5afce5fa97.md)
 - 2026-10-13 01:12 KST · FrontEnd · [feat: update first-login onboarding steps without calling unimplemented APIs](../commits/FE-81e2769236048d65d6aeb39d4ef48926eb61ce70.md)
 - 2026-10-10 23:29 KST · FrontEnd · [feat: add signup complete and account change screens](../commits/FE-0bfaf51695518709a79f2b950564d2da27a59078.md)
 - 2026-10-10 23:28 KST · FrontEnd · [Merge remote-tracking branch 'origin/jb' into jb](../commits/FE-e491d8f8f2688194a4119da95799ae5a82e1fd04.md)
