@@ -1,7 +1,7 @@
 # Merge pull request #10 from 26-2-CapstoneDesign/jb
 
 - 저장소: [FrontEnd](https://github.com/26-2-CapstoneDesign/FrontEnd)
-- 작성자: [qwerpoiu1020](../people/90a350165112.md)
+- 작성자: [qwerpoiu1020](../people/3ad0ae45eff4.md)
 - 작성 시각: 2026-10-15 12:10 KST (`2026-10-15T12:10:21+09:00`)
 - 커밋 시각: 2026-10-15 12:10 KST (`2026-10-15T12:10:21+09:00`)
 - 커미터: GitHub

@@ -1,7 +1,7 @@
 # Merge remote-tracking branch 'origin/develop' into hl
 
 - 저장소: [FrontEnd](https://github.com/26-2-CapstoneDesign/FrontEnd)
-- 작성자: [ta4oozlp719](../people/8603e823fffc.md)
+- 작성자: [ta4oozlp719](../people/596e11d9245e.md)
 - 작성 시각: 2026-10-26 17:23 KST (`2026-10-26T17:23:35+09:00`)
 - 커밋 시각: 2026-10-26 17:23 KST (`2026-10-26T17:23:35+09:00`)
 - 커미터: ta4oozlp719

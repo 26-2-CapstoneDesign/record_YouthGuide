@@ -1,7 +1,7 @@
 # Merge pull request #4 from 26-2-CapstoneDesign/feature-09-01-review-query
 
 - 저장소: [BackEnd](https://github.com/26-2-CapstoneDesign/BackEnd)
-- 작성자: [hyewon](../people/e2d38c3d199d.md)
+- 작성자: [hyewon](../people/4983bcd26db5.md)
 - 작성 시각: 2026-10-11 12:03 KST (`2026-10-11T12:03:28+09:00`)
 - 커밋 시각: 2026-10-11 12:03 KST (`2026-10-11T12:03:28+09:00`)
 - 커미터: GitHub

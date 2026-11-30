@@ -1,7 +1,7 @@
 # feat: add first login certificate onboarding page
 
 - 저장소: [FrontEnd](https://github.com/26-2-CapstoneDesign/FrontEnd)
-- 작성자: [KimJungbin](../people/8baf67ffda93.md)
+- 작성자: [KimJungbin](../people/3ad0ae45eff4.md)
 - 작성 시각: 2026-10-02 20:39 KST (`2026-10-02T20:39:21+09:00`)
 - 커밋 시각: 2026-10-02 20:39 KST (`2026-10-02T20:39:21+09:00`)
 - 커미터: KimJungbin

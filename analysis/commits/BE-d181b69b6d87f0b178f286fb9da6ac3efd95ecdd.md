@@ -1,7 +1,7 @@
 # docs: 07.05·07.06 API 재사용 검증 기록
 
 - 저장소: [BackEnd](https://github.com/26-2-CapstoneDesign/BackEnd)
-- 작성자: [kklannd100](../people/491f279b08db.md)
+- 작성자: [kklannd100](../people/4983bcd26db5.md)
 - 작성 시각: 2026-11-10 04:03 KST (`2026-11-10T04:03:24+09:00`)
 - 커밋 시각: 2026-11-10 04:03 KST (`2026-11-10T04:03:24+09:00`)
 - 커미터: kklannd100

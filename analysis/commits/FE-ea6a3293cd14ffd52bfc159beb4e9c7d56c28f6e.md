@@ -1,7 +1,7 @@
 # feat: update branding header and login UI
 
 - 저장소: [FrontEnd](https://github.com/26-2-CapstoneDesign/FrontEnd)
-- 작성자: [KimJungbin](../people/8baf67ffda93.md)
+- 작성자: [KimJungbin](../people/3ad0ae45eff4.md)
 - 작성 시각: 2026-10-25 15:34 KST (`2026-10-25T15:34:26+09:00`)
 - 커밋 시각: 2026-10-25 15:34 KST (`2026-10-25T15:34:26+09:00`)
 - 커미터: KimJungbin

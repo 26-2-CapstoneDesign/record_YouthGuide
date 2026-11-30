@@ -1,7 +1,7 @@
 # Merge branch 'develop' into test/07-05-07-06-mypage-mysql-integration
 
 - 저장소: [BackEnd](https://github.com/26-2-CapstoneDesign/BackEnd)
-- 작성자: [kklannd100](../people/491f279b08db.md)
+- 작성자: [kklannd100](../people/4983bcd26db5.md)
 - 작성 시각: 2026-11-12 02:58 KST (`2026-11-12T02:58:53+09:00`)
 - 커밋 시각: 2026-11-12 02:58 KST (`2026-11-12T02:58:53+09:00`)
 - 커미터: kklannd100
