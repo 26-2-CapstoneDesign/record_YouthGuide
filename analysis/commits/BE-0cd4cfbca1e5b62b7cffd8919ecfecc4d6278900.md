@@ -16,11 +16,19 @@
 - `A` [youth-guide-api/src/test/java/com/youthguide/api/user/domain/ImageMetadataStripperTest.java](https://github.com/26-2-CapstoneDesign/BackEnd/blob/0cd4cfbca1e5b62b7cffd8919ecfecc4d6278900/youth-guide-api/src/test/java/com/youthguide/api/user/domain/ImageMetadataStripperTest.java)
 - `M` [youth-guide-api/src/test/java/com/youthguide/api/user/service/ProfileImageServiceTest.java](https://github.com/26-2-CapstoneDesign/BackEnd/blob/0cd4cfbca1e5b62b7cffd8919ecfecc4d6278900/youth-guide-api/src/test/java/com/youthguide/api/user/service/ProfileImageServiceTest.java)
 
-## AI 분석
+## 왜
 
-- 작업: 프로필 사진 업로드·조회 시 JPEG·PNG·WebP의 촬영 위치 등 메타데이터를 제거하는 ImageMetadataStripper 추가 및 ProfileImageService 연동
-- 코드상 기여: 제공된 diff 기준으로 ImageMetadataStripper, ProfileImageType.fromContentType, ProfileImageService의 저장·조회 경로 수정과 관련 테스트 일부가 확인됨. 커밋 작성자의 실제 의도나 리뷰 과정은 diff로 확인 불가. diff가 일부만 제공되어 테스트 전체 내용과 나머지 코드는 확인되지 않음
-- 근거 파일: [youth-guide-api/src/main/java/com/youthguide/api/user/domain/ImageMetadataStripper.java](https://github.com/26-2-CapstoneDesign/BackEnd/blob/0cd4cfbca1e5b62b7cffd8919ecfecc4d6278900/youth-guide-api/src/main/java/com/youthguide/api/user/domain/ImageMetadataStripper.java), [youth-guide-api/src/main/java/com/youthguide/api/user/domain/ProfileImageType.java](https://github.com/26-2-CapstoneDesign/BackEnd/blob/0cd4cfbca1e5b62b7cffd8919ecfecc4d6278900/youth-guide-api/src/main/java/com/youthguide/api/user/domain/ProfileImageType.java), [youth-guide-api/src/main/java/com/youthguide/api/user/service/ProfileImageService.java](https://github.com/26-2-CapstoneDesign/BackEnd/blob/0cd4cfbca1e5b62b7cffd8919ecfecc4d6278900/youth-guide-api/src/main/java/com/youthguide/api/user/service/ProfileImageService.java), [youth-guide-api/src/test/java/com/youthguide/api/user/domain/ImageMetadataStripperTest.java](https://github.com/26-2-CapstoneDesign/BackEnd/blob/0cd4cfbca1e5b62b7cffd8919ecfecc4d6278900/youth-guide-api/src/test/java/com/youthguide/api/user/domain/ImageMetadataStripperTest.java), [youth-guide-api/docs/features/WBS-12-07-PROFILE-IMAGE-AGE-BAND.md](https://github.com/26-2-CapstoneDesign/BackEnd/blob/0cd4cfbca1e5b62b7cffd8919ecfecc4d6278900/youth-guide-api/docs/features/WBS-12-07-PROFILE-IMAGE-AGE-BAND.md)
+사진은 비회원에게도 공개되므로 촬영 위치(GPS) 등 메타데이터 노출을 막기 위함. 문서 D8에 동기가 명시됨.
+
+## 무엇을
+
+ImageMetadataStripper 신규 추가: JPEG APP1·APP13·COM, PNG eXIf/tEXt 등, WebP EXIF·XMP를 제거하고 JPEG 방향만 최소 Exif로 보존. ProfileImageService는 저장 시(upload)와 내보내기 시(get) 모두 strip을 적용하며 깨진 파일은 400/404로 처리.
+
+## 어떻게
+
+strip 결과를 저장하고 get에서 재적용해 기존 사진도 정리. 픽셀은 재인코딩하지 않고 세그먼트 단위로 복사. 변경 파일 중 diff 일부만 제공되어 ProfileImageService의 나머지 부분과 테스트 본문은 확인 범위 밖이며, 테스트 실행 결과는 확인되지 않음.
+
+- 근거 파일: [youth-guide-api/src/main/java/com/youthguide/api/user/domain/ImageMetadataStripper.java](https://github.com/26-2-CapstoneDesign/BackEnd/blob/0cd4cfbca1e5b62b7cffd8919ecfecc4d6278900/youth-guide-api/src/main/java/com/youthguide/api/user/domain/ImageMetadataStripper.java), [youth-guide-api/src/main/java/com/youthguide/api/user/domain/ProfileImageType.java](https://github.com/26-2-CapstoneDesign/BackEnd/blob/0cd4cfbca1e5b62b7cffd8919ecfecc4d6278900/youth-guide-api/src/main/java/com/youthguide/api/user/domain/ProfileImageType.java), [youth-guide-api/src/main/java/com/youthguide/api/user/service/ProfileImageService.java](https://github.com/26-2-CapstoneDesign/BackEnd/blob/0cd4cfbca1e5b62b7cffd8919ecfecc4d6278900/youth-guide-api/src/main/java/com/youthguide/api/user/service/ProfileImageService.java), [youth-guide-api/docs/features/WBS-12-07-PROFILE-IMAGE-AGE-BAND.md](https://github.com/26-2-CapstoneDesign/BackEnd/blob/0cd4cfbca1e5b62b7cffd8919ecfecc4d6278900/youth-guide-api/docs/features/WBS-12-07-PROFILE-IMAGE-AGE-BAND.md)
 - 분석 범위: 큰 변경 또는 민감 파일을 제외한 일부 diff
 
 AI 요약은 코드 변경 기준이며 실제 담당 범위·성과는 별도 확인이 필요합니다.

@@ -17,6 +17,18 @@
 - `A` [youth-guide-api/src/test/java/com/youthguide/api/global/exception/ErrorCodeTest.java](https://github.com/26-2-CapstoneDesign/BackEnd/blob/9ae1c302956f49fea364dbfd14fd311a9bceebd6/youth-guide-api/src/test/java/com/youthguide/api/global/exception/ErrorCodeTest.java)
 - `M` [youth-guide-api/tasks/todo.md](https://github.com/26-2-CapstoneDesign/BackEnd/blob/9ae1c302956f49fea364dbfd14fd311a9bceebd6/youth-guide-api/tasks/todo.md)
 
-## 해석
+## 왜
 
-실행 흐름과 변경 이유는 관련 코드·PR·이슈를 확인한 뒤 [작업 문서](../work/README.md)에 기록합니다.
+관리자 회원 조회(13.14)·이용 제한(13.15)에서 존재하지 않는 회원을 404로 응답할 코드가 필요하다는 PRD-ADMIN §4.2 요구와 승인 채팅 근거가 있다.
+
+## 무엇을
+
+ErrorCode에 MEMBER_NOT_FOUND(404, '회원을 찾을 수 없습니다.')를 추가하고 ErrorCodeTest로 상태·메시지 계약을 고정했다. 작성자가 직접 추가한 코드와 테스트다.
+
+## 어떻게
+
+enum 상수 추가만이며 기존 상수 동작은 바뀌지 않는다. 실제 조회 서비스·컨트롤러가 이 코드를 던지는지는 diff 범위 밖이라 확인되지 않는다. 전체 빌드 1건 실패는 기록상 DB_URL 부재의 환경 의존 실패다.
+
+- 근거 파일: [youth-guide-api/src/main/java/com/youthguide/api/global/exception/ErrorCode.java](https://github.com/26-2-CapstoneDesign/BackEnd/blob/9ae1c302956f49fea364dbfd14fd311a9bceebd6/youth-guide-api/src/main/java/com/youthguide/api/global/exception/ErrorCode.java), [youth-guide-api/src/test/java/com/youthguide/api/global/exception/ErrorCodeTest.java](https://github.com/26-2-CapstoneDesign/BackEnd/blob/9ae1c302956f49fea364dbfd14fd311a9bceebd6/youth-guide-api/src/test/java/com/youthguide/api/global/exception/ErrorCodeTest.java)
+
+AI 요약은 코드 변경 기준이며 실제 담당 범위·성과는 별도 확인이 필요합니다.

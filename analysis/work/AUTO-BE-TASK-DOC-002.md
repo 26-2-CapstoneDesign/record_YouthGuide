@@ -1,0 +1,24 @@
+# TASK-DOC-002 / AI record format
+
+- 저장소: BackEnd
+- 작업 ID: `TASK-DOC-002`
+- 원본 기록 시각: 2026-09-20T08:06:38Z
+- 원본 문서의 implementation_status: `NOT_APPLICABLE`
+- 원본 문서의 work_status: `IN_REVIEW`
+- 원본 문서의 verification_status: `PASSED`
+- 원본 문서의 integration_status: `NOT_APPLICABLE`
+- 원본 문서의 deployment_status: `NOT_APPLICABLE`
+
+## 작업 분석
+
+원본 문서에 요약이 없습니다.
+
+## 원본 작업 기록
+
+- 2026-09-20T08:06:38Z · [TASK-DOC-002 / AI record format](https://github.com/26-2-CapstoneDesign/BackEnd/blob/e36dda96b198ed8dc1c08bc09ebd05d2708a150c/youth-guide-api/docs/worklogs/TASK-DOC-002__codex__20260920T070034Z.md)
+
+## 기록 문서 변경 커밋
+
+- 2026-09-27 00:22 KST · [upbit123](../people/e18eadd07160.md) · [프로젝트 파일 업로드](../commits/BE-81828a689eb11426a0ec53ff95d7dd2bc39079b5.md)
+
+상태와 설명은 원본 작업 기록의 주장입니다. 실행 여부와 실제 담당 범위는 연결된 코드·검증 기록에서 확인하세요.

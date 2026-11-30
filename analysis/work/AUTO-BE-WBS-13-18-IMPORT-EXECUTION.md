@@ -1,0 +1,31 @@
+# 작업 기록: WBS-13-18 미리보기 반영·재시도·실행 이력
+
+- 저장소: BackEnd
+- 작업 ID: `WBS-13-18-IMPORT-EXECUTION`
+- 원본 기록 시각: 2026-11-07T18:07:38Z
+- 원본 문서의 implementation_status: `IMPLEMENTED`
+- 원본 문서의 work_status: `IN_REVIEW`
+- 원본 문서의 verification_status: `PASSED`
+- 원본 문서의 integration_status: `BRANCH_ONLY`
+- 원본 문서의 deployment_status: `NOT_DEPLOYED`
+- 관련 기능: [WBS-13-18-IMPORT-EXECUTION](../features/AUTO-WBS-13-18-IMPORT-EXECUTION.md)
+
+## 작업 분석
+
+승인된 SPEC-13-18 을 13.17 브랜치 위에서 슬라이스 7개로 RED→GREEN 커밋해 apply·retry·runs 와 overview latestImports 를 완성했다. 격리 MySQL 포함 테스트가 통과했고 스택 PR 과 사람 검토가 남았다.
+
+## 원본 작업 기록
+
+- 2026-11-07T18:07:38Z · [작업 기록: WBS-13-18 미리보기 반영·재시도·실행 이력](https://github.com/26-2-CapstoneDesign/BackEnd/blob/e36dda96b198ed8dc1c08bc09ebd05d2708a150c/youth-guide-api/docs/worklogs/WBS-13-18-IMPORT-EXECUTION__claude-code__20261107T180738Z.md)
+
+## 기록 문서 변경 커밋
+
+- 2026-11-08 03:08 KST · [upbit123](../people/e18eadd07160.md) · [13.18 : 반영·재시도·실행 이력 기록 갱신 (feature·worklog·FEATURE_STATUS·CURRENT_STATE·PRD §5.9·SPEC-ADMIN §0·13.21 기록) (슬라이스 8)](../commits/BE-79281f7307ff0c58f2399e9a77bc97d52dde4cde.md)
+- 2026-11-08 10:50 KST · [upbit123](../people/e18eadd07160.md) · [Merge pull request #50 from 26-2-CapstoneDesign/jh-13-18-import-execution](../commits/BE-3fd34a3254f70b247718be4187109a2f79555254.md)
+- 2026-11-08 20:23 KST · [eoyan](../people/246b1d12d2ef.md) · [Merge remote-tracking branch 'origin/develop' into feature-12-02-job-preference](../commits/BE-e59070e3b2e10b2940207bc81ad05a40604976e3.md)
+- 2026-11-08 21:25 KST · [eoyan](../people/246b1d12d2ef.md) · [Merge remote-tracking branch 'origin/develop' into feature-12-03-acquired-certificate](../commits/BE-af59df7e560f413ec7d22028f2e50c01632f9b64.md)
+- 2026-11-09 06:29 KST · [eoyan](../people/246b1d12d2ef.md) · [Merge branch 'develop' into feature-08-02-home-calendar-session-hide](../commits/BE-31298ad644524277f0d15603341de49ae938b891.md)
+- 2026-11-09 21:57 KST · [김혜린](../people/596e11d9245e.md) · [Merge remote-tracking branch 'origin/develop' into feature-08-04-home-upcoming-schedule](../commits/BE-d3a120ee18d63b4916844c4a0a842019f9f821b3.md)
+- 2026-11-09 22:02 KST · [김혜린](../people/596e11d9245e.md) · [Merge branch 'develop' into feature-08-07-home-certificate-recommend](../commits/BE-0a631781b631fde9709ba46633eb1fc300f2e64e.md)
+
+상태와 설명은 원본 작업 기록의 주장입니다. 실행 여부와 실제 담당 범위는 연결된 코드·검증 기록에서 확인하세요.

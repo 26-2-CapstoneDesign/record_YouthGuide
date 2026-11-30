@@ -1,0 +1,24 @@
+# TASK-DOC-002 / AI record format
+
+- 저장소: FrontEnd
+- 작업 ID: `TASK-DOC-002`
+- 원본 기록 시각: 2026-09-20T08:06:38Z
+- 원본 문서의 implementation_status: `NOT_APPLICABLE`
+- 원본 문서의 work_status: `IN_REVIEW`
+- 원본 문서의 verification_status: `PASSED`
+- 원본 문서의 integration_status: `NOT_APPLICABLE`
+- 원본 문서의 deployment_status: `NOT_APPLICABLE`
+
+## 작업 분석
+
+원본 문서에 요약이 없습니다.
+
+## 원본 작업 기록
+
+- 2026-09-20T08:06:38Z · [TASK-DOC-002 / AI record format](https://github.com/26-2-CapstoneDesign/FrontEnd/blob/0f46ac1d05b5921427821bfa29d5751749aecfc5/ai_team_docs/docs/worklogs/TASK-DOC-002__codex__20260920T070034Z.md)
+
+## 기록 문서 변경 커밋
+
+- 2026-09-23 17:28 KST · [upbit123](../people/e18eadd07160.md) · [ai협업 문서 업로드](../commits/FE-f479414da2f9415bcb3ed0ea91245d5c4535453c.md)
+
+상태와 설명은 원본 작업 기록의 주장입니다. 실행 여부와 실제 담당 범위는 연결된 코드·검증 기록에서 확인하세요.

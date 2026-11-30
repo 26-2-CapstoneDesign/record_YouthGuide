@@ -1,0 +1,25 @@
+# 네비게이션 돋보기 제거
+
+- 저장소: FrontEnd
+- 작업 ID: `header-search-icon-remove-001`
+- 원본 기록 시각: 2026-11-15T08:40:44Z
+- 원본 문서의 implementation_status: `IMPLEMENTING`
+- 원본 문서의 work_status: `IN_REVIEW`
+- 원본 문서의 verification_status: `PASSED`
+- 원본 문서의 integration_status: `BRANCH_ONLY`
+- 원본 문서의 deployment_status: `NOT_DEPLOYED`
+
+## 작업 분석
+
+네비게이션 바의 돋보기 버튼과 검색 영역 이동·포커스 처리를 제거했다. 자격증 검색 메뉴와 홈 검색창은 그대로다. 구현 상태는 IMPLEMENTING, 검증은 PASSED, 작업 상태는 IN_REVIEW다.
+
+## 원본 작업 기록
+
+- 2026-11-15T08:40:44Z · [네비게이션 돋보기 제거](https://github.com/26-2-CapstoneDesign/FrontEnd/blob/0f46ac1d05b5921427821bfa29d5751749aecfc5/ai_team_docs/docs/worklogs/header-search-icon-remove-001__cursor-agent__20261115T084044Z.md)
+
+## 기록 문서 변경 커밋
+
+- 2026-11-15 17:52 KST · [KimJungbin](../people/3ad0ae45eff4.md) · [fix: 서버가 없을 때도 자격증 검색 결과가 나오게 하고 홈 추천과 네비 돋보기를 정리한다.](../commits/FE-66c3fa83f22235ff5cffbca937ce5975e9a0cfa8.md)
+- 2026-11-15 21:08 KST · [eoyan](../people/246b1d12d2ef.md) · [Merge pull request #38 from 26-2-CapstoneDesign/jbjb](../commits/FE-fc9099a6937d6b85bb22c77137d069c894ee0ccc.md)
+
+상태와 설명은 원본 작업 기록의 주장입니다. 실행 여부와 실제 담당 범위는 연결된 코드·검증 기록에서 확인하세요.

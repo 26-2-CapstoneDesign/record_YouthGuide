@@ -1,0 +1,2229 @@
+{
+  "BackEnd/1": {
+    "evidence_paths": [
+      "youth-guide-api/src/main/java/com/youthguide/api/global/config/SecurityConfig.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/user/controller/AuthController.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/user/controller/MemberController.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/user/controller/MeController.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/user/service/MemberService.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/user/domain/MemberInputPolicy.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/user/dto/LoginRequest.java",
+      "youth-guide-api/src/test/java/com/youthguide/api/user/service/MemberServiceTest.java",
+      "youth-guide-api/src/test/java/com/youthguide/api/user/domain/MemberInputPolicyTest.java"
+    ],
+    "head_sha": "7ffbf6f12741e386910de8491e6162aa528701cd",
+    "how": "SecurityConfig가 공개 경로를 permitAll하고 나머지는 인증을 요구한다. 비밀번호는 bcrypt 해시로 저장한다. 제공된 diff는 일부라 서비스·컨트롤러 구현 전체는 확인 불가. 로컬 빌드·DB 실행 결과는 PR 본문과 worklog에만 근거가 있음.",
+    "model": "claude-haiku-5-5",
+    "partial": true,
+    "prompt_version": 2,
+    "updated_at": "2026-10-25T15:48:15Z",
+    "what": "POST /members 가입, GET /members/availability 중복확인, POST /auth/login·logout, GET /me 및 Security 설정(세션, remember-me 14일, CSRF 쿠키, CORS), Member/MemberPassword 엔티티, 단위 테스트 24개를 추가했다.",
+    "why": "회원가입·로그인 API 구현 필요성(WBS 06.01, 06.02, 06.04). PR 본문에 근거 명시. 인증 방식 확정(G01)은 팀 결정 전이라 세션으로 구현한 상태."
+  },
+  "BackEnd/10": {
+    "evidence_paths": [
+      "youth-guide-api/src/main/java/com/youthguide/api/review/service/CommunityPostQueryService.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/review/repository/CommunityPostQueryRepository.java",
+      "youth-guide-api/src/test/java/com/youthguide/api/review/service/CommunityPostViewCountServiceTest.java",
+      "youth-guide-api/src/test/java/com/youthguide/api/review/repository/CommunityPostViewCountMySqlIntegrationTest.java",
+      "youth-guide-api/docs/features/WBS-12-05-REVIEW-VIEW.md"
+    ],
+    "head_sha": "4e22b9ad7e19206a072c86a21473aa35a2eaf887",
+    "how": "INSERT ... SELECT ... ON DUPLICATE KEY UPDATE로 유효한 EXAM_REVIEW 게시글에만 증가를 적용해 별도 잠금 없이 원자 처리한다. 변경 파일 중 CommunityPostViewCountServiceTest·MySqlIntegrationTest 등으로 로직을 확인할 수 있다. diff가 일부만 제공되어 상세 조회 서비스 연결부는 확인 범위 밖이다.",
+    "model": "claude-haiku-5-5",
+    "partial": true,
+    "prompt_version": 2,
+    "updated_at": "2026-10-18T17:14:58Z",
+    "what": "로그인 사용자의 시험후기 상세 조회 시 community_post_metric.view_count를 +1 한다. 비로그인·목록·검색은 증가하지 않으며, 존재하지 않거나 EXAM_REVIEW가 아닌 게시글은 POST_NOT_FOUND를 유지한다. 신규 metric 행은 view_count=1로 생성한다.",
+    "why": "시험후기 상세 조회 시 조회수를 누적해 열람 지표를 남기려는 목적이다. 동시 요청에서도 증가분이 유실되지 않도록 DB 원자 연산 UPSERT를 쓴다. 근거: PR 본문 '## 작업 내용', '## 조회수 처리'."
+  },
+  "BackEnd/11": {
+    "evidence_paths": [
+      "youth-guide-api/src/main/java/com/youthguide/api/review/controller/CommunityPostCommandController.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/review/dto/CommunityPostReportCreateRequest.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/review/domain/CommunityPostReportReason.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/review/service/CommunityPostCommandService.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/review/domain/CommunityPost.java",
+      "youth-guide-api/src/main/resources/db/migration/V2__extend_community_post_report_and_add_post_hidden.sql",
+      "youth-guide-api/src/main/java/com/youthguide/api/global/exception/ErrorCode.java",
+      "youth-guide-api/src/test/java/com/youthguide/api/review/service/CommunityPostReportServiceTest.java"
+    ],
+    "head_sha": "9515f63a732d0c189b88c475d4069f2f966e7212",
+    "how": "diff에는 신고 서비스·컨트롤러·DB migration 파일 경로만 있고 실제 구현 코드 내용은 일부만 제공되어 중복 방지·잠금·숨김 로직의 동작은 확인하지 못했다. 자동 테스트와 assemble 통과는 PR 본문 기재 사항이며 실제 MySQL 실행 결과는 확인 범위 밖이다.",
+    "model": "claude-haiku-5-5",
+    "partial": true,
+    "prompt_version": 2,
+    "updated_at": "2026-11-01T15:18:21Z",
+    "what": "POST /api/v1/community/posts/{postId}/reports 신고 API, 신고 사유·detail 검증, 본인 게시글 신고 차단, 중복 신고 방지(UNIQUE 제약과 PESSIMISTIC_WRITE), 신고자 개인 숨김 처리, V2 migration(community_post_report, community_post.hidden_at)을 추가했다.",
+    "why": "시험후기 게시글에 대한 부적절한 내용 신고를 접수하고, 신고자 본인에게만 해당 게시글을 숨기기 위한 목적이다. 신고 건수 기준 전체 자동 숨김은 하지 않고 관리자 수동 처리를 예정한다."
+  },
+  "BackEnd/12": {
+    "evidence_paths": [
+      "youth-guide-api/src/main/java/com/youthguide/api/home/repository/CalendarQueryRepository.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/home/service/CalendarService.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/home/controller/CalendarController.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/certificate/service/CertificateQueryService.java"
+    ],
+    "head_sha": "f6c51b1eab69ff1eaac4f3bc3774ddccb5123aaa",
+    "how": "리포지토리 쿼리가 관심 자격증, 최신 revision, 숨김 회차 제외 조건을 적용하고 월 경계 겹침을 판단한다. 서비스는 종료일 없으면 시작일로 대체해 라벨을 매핑한다. diff가 일부만 제공되어 인증 처리와 예외 응답 매핑은 확인할 수 없다.",
+    "model": "claude-haiku-5-5",
+    "partial": true,
+    "prompt_version": 2,
+    "updated_at": "2026-11-02T04:50:11Z",
+    "what": "관심 자격증 기준 월별 시험일정 조회 API(GET /api/v1/home/calendar)를 추가했다. 컨트롤러, 서비스, 네이티브 쿼리 리포지토리, 응답 DTO, 관심 자격증 엔티티와 단위 테스트를 구현했고, CertificateQueryService.EVENT_LABEL을 public으로 바꿨다.",
+    "why": "홈 화면에서 로그인 사용자가 관심 자격증의 월별 시험 일정을 한눈에 보도록 하는 캘린더 조회 기능 추가가 목적으로 보인다. 문제 상황에 대한 구체적 근거는 PR 본문에 명시되지 않았다."
+  },
+  "BackEnd/13": {
+    "evidence_paths": [
+      "youth-guide-api/src/main/java/com/youthguide/api/review/dto/CommunityPostDetailResponse.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/review/repository/CommunityPostQueryRepository.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/review/repository/projection/CommunityPostDetailProjection.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/review/service/CommunityPostQueryService.java",
+      "youth-guide-api/src/test/java/com/youthguide/api/review/controller/CommunityPostQueryControllerTest.java"
+    ],
+    "head_sha": "ee7a3eb769505f3bda9d1b034488e0fd5f0ae02c",
+    "how": "EXISTS 결과를 projection으로 받아 Service에서 boolean으로 변환한다. 비로그인은 null memberId로 false를 반환한다. 기존 조회수 증가와 likeCount 흐름은 유지된다. 실제 MySQL 검증은 대상 테이블 부재로 미완료이며 diff 일부만 제공되어 세부 구현은 확인 범위가 제한된다.",
+    "model": "claude-haiku-5-5",
+    "partial": true,
+    "prompt_version": 2,
+    "updated_at": "2026-11-01T16:29:35Z",
+    "what": "상세 응답 DTO에 liked boolean을 추가하고, Controller가 nullable LoginMember의 memberId를 Service·Repository로 전달하도록 했다. 상세 native query에 community_post_like 기반 EXISTS를 넣어 좋아요 여부를 계산한다.",
+    "why": "시험후기 상세 조회 한 번으로 현재 로그인 사용자의 좋아요 여부를 알 수 있도록 하기 위함이다. PR 본문에 liked 필드 추가 요구와 비로그인 false 규칙이 명시되어 있다."
+  },
+  "BackEnd/14": {
+    "evidence_paths": [
+      "youth-guide-api/src/main/java/com/youthguide/api/global/validation/ProfanityFilter.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/global/exception/ErrorCode.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/review/service/CommunityPostCommandService.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/review/service/CommunityPostCommentCommandService.java",
+      "youth-guide-api/src/main/resources/profanity-words.txt",
+      "youth-guide-api/src/test/java/com/youthguide/api/global/validation/ProfanityFilterTest.java"
+    ],
+    "head_sha": "522f780c1db16046f7c70e2402d9b8667473147d",
+    "how": "resource 목록을 시작 시 메모리에 적재하고 NFKC·소문자화 후 검사. 짧은 금칙어는 문장부호 1개 우회만 허용, 긴 금칙어는 구분자 제거 우회 검사를 적용하는 방식으로 보이며 기존 권한·version 검증 순서 유지. diff가 일부만 제공되어 ProfanityFilter 세부 구현과 서비스 내 검사 위치는 전체 확인 불가.",
+    "model": "claude-haiku-5-5",
+    "partial": true,
+    "prompt_version": 2,
+    "updated_at": "2026-11-03T15:21:43Z",
+    "what": "게시글 title/body 및 댓글·대댓글 body 작성·수정 시 파일 기반 금칙어 필터를 적용하고, 금칙어 발견 시 400 PROFANITY_DETECTED를 반환한다. 작성자는 ProfanityFilter 신규 추가, ErrorCode 추가, 서비스 연동, 금칙어 목록 resource 추가를 담당.",
+    "why": "시험후기 게시글·댓글에 명백한 욕설·모욕 표현이 올라오는 것을 저장 전에 막기 위한 목적이 PR 본문에 명시되어 있음. 정상 문장의 오탐을 줄이기 위해 매칭 로직을 개선했다고 기재됨."
+  },
+  "BackEnd/15": {
+    "evidence_paths": [
+      "youth-guide-api/src/main/java/com/youthguide/api/user/domain/Gender.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/user/domain/MemberProfile.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/user/dto/SignupRequest.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/user/service/MemberService.java",
+      "youth-guide-api/src/test/java/com/youthguide/api/user/service/MemberServiceTest.java"
+    ],
+    "head_sha": "3780481799f56ce08fd4068e0e694d009c5a9956",
+    "how": "회원가입 요청 DTO에서 성별 검증이 빠져 더 이상 성별을 받지 않으며 프로필 저장도 이름·생년월일만 사용. MemberInputPolicy 주석도 함께 갱신됨. DB 스키마(gender_response 컬럼) 변경 여부는 diff에 없어 확인 불가.",
+    "model": "claude-haiku-5-5",
+    "partial": false,
+    "prompt_version": 2,
+    "updated_at": "2026-10-31T21:25:16Z",
+    "what": "Gender enum 삭제, MemberProfile의 gender 필드·getter·생성자 인자 제거, SignupRequest의 gender 필드(@NotNull) 제거, MemberService 프로필 생성 호출 및 테스트의 성별 검증·입력 제거.",
+    "why": "PR 본문이 비어 있어 성별 항목 제거의 명시적 동기 근거 부족. 제목(06.03-modify-001)과 회원가입 필드 변경 맥락만 확인됨."
+  },
+  "BackEnd/16": {
+    "evidence_paths": [
+      "youth-guide-api/src/main/java/com/youthguide/api/admin/service/AdminAccessService.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/admin/repository/AdminMemberRepository.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/admin/controller/AdminMeController.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/global/config/SecurityConfig.java",
+      "youth-guide-api/src/main/resources/db/migration/V3__create_admin_member.sql",
+      "youth-guide-api/src/test/java/com/youthguide/api/admin/controller/AdminMeSecurityTest.java",
+      "youth-guide-api/src/test/java/com/youthguide/api/admin/service/AdminAccessServiceTest.java"
+    ],
+    "head_sha": "9d3879c71046a9b4eb6b9a05a9c0d0e9b31c3b69",
+    "how": "SecurityConfig에서 AdminAccessService.isAdmin으로 AuthorizationDecision을 결정하고 admin_member COUNT로 권한 확인. 비로그인 401, 일반 회원 403 응답. 쓰기 요청은 기존 CSRF 유지. 단위·보안 테스트는 추가됐으나 diff에 포함되지 않은 공용 DB·실제 로그인 통합 흐름은 검증 범위 밖.",
+    "model": "claude-haiku-5-5",
+    "partial": false,
+    "prompt_version": 2,
+    "updated_at": "2026-11-05T17:38:01Z",
+    "what": "/api/v1/admin/** 전체에 관리자 검증을 적용하고 본인 확인용 GET /api/v1/admin/me를 추가. admin_member 테이블(V3 migration) 추가, AdminAccessService·AdminMemberRepository 구현, SecurityConfig에 접근 규칙 등록, 관련 테스트 보강.",
+    "why": "관리자 전용 API에 일반 회원이 접근하지 못하도록 공통 접근 검증이 필요함. 관리자 등록 여부는 세션에 캐시하지 않고 매 요청 DB 조회로 확인하도록 설계됨."
+  },
+  "BackEnd/17": {
+    "evidence_paths": [
+      "youth-guide-api/src/main/java/com/youthguide/api/admin/controller/AdminReportQueryController.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/admin/service/AdminReportQueryService.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/admin/repository/AdminReportQueryRepository.java",
+      "youth-guide-api/src/main/resources/db/migration/V4__add_admin_report_status.sql",
+      "youth-guide-api/src/test/java/com/youthguide/api/admin/repository/AdminReportQueryMySqlTest.java"
+    ],
+    "head_sha": "0af6f6bcafe415e667b929f34e9a577b28fc3e65",
+    "how": "AdminReportQueryController가 요청을 받아 AdminReportQueryService의 읽기 트랜잭션을 거쳐 AdminReportQueryRepository에서 집계·검색한다. 숨김 상태는 community_post.hidden_at에서 독립적으로 읽는다. 제공된 diff는 일부이므로 Repository·Service 세부 구현은 확인하지 못했다.",
+    "model": "claude-haiku-5-5",
+    "partial": true,
+    "prompt_version": 2,
+    "updated_at": "2026-11-05T17:38:01Z",
+    "what": "관리자 신고 게시글 목록·원문 상세·개별 신고 목록 조회 API 3종, 신고 상태 DB 컬럼 추가를 위한 V4 마이그레이션과 관련 테스트를 추가했다. 조회수 증가 없이 원문을 읽는 구조다.",
+    "why": "관리자가 신고된 게시글을 검색·확인하고 개별 신고를 살펴볼 수 있도록 하기 위함이며, 숨김 게시글도 조회 가능해야 한다는 요구가 PR 본문에 명시되어 있다."
+  },
+  "BackEnd/18": {
+    "evidence_paths": [
+      "youth-guide-api/src/main/java/com/youthguide/api/home/service/CalendarExclusionService.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/home/repository/MemberExamSessionExclusionRepository.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/home/repository/CalendarQueryRepository.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/home/controller/CalendarController.java"
+    ],
+    "head_sha": "31298ad644524277f0d15603341de49ae938b891",
+    "how": "hideExamSession은 존재 확인 후 native INSERT ON DUPLICATE KEY로 멱등 처리, show는 delete. CalendarQueryRepository SQL의 SELECT 절에 certificateName이 두 번 나타나 중복 컬럼 오류 가능성 있음. 쿼리 내 제외 조건 자체는 diff에 없어 확인 불가.",
+    "model": "claude-haiku-5-5",
+    "partial": false,
+    "prompt_version": 2,
+    "updated_at": "2026-11-09T04:13:08Z",
+    "what": "회차 숨김(PUT)·해제(DELETE) 엔드포인트, MemberExamSessionExclusion 엔티티와 복합키, 리포지토리, CalendarExclusionService, EXAM_SESSION_NOT_FOUND 에러코드, 캘린더 응답 events[]에 examSessionId 추가.",
+    "why": "PR 본문에 따르면 사용자가 원하지 않는 시험 회차를 홈 캘린더에서 숨기거나 다시 보이게 하기 위함. 조회 쿼리의 제외 조건은 기존에 있었고 쓰기 API만 추가. 동기는 본문에 명시됨."
+  },
+  "BackEnd/19": {
+    "evidence_paths": [
+      "youth-guide-api/src/main/java/com/youthguide/api/home/controller/CalendarController.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/home/service/CalendarService.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/home/dto/UpcomingScheduleResponse.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/home/repository/CalendarQueryRepository.java",
+      "youth-guide-api/src/test/java/com/youthguide/api/home/service/CalendarServiceUpcomingTest.java"
+    ],
+    "head_sha": "d3a120ee18d63b4916844c4a0a842019f9f821b3",
+    "how": "오늘부터 90일 범위로 findEventsInRange를 호출하고 dDay는 시작일까지 남은 일수(진행 중이면 0), inProgress는 시작일이 오늘 이전 또는 당일인지로 계산한다. 정렬은 진행 중이면 종료일, 아니면 시작일 기준이다. diff가 일부만 제공되어 쿼리 본문의 나머지 조건은 확인하지 못했다.",
+    "model": "claude-haiku-5-5",
+    "partial": false,
+    "prompt_version": 2,
+    "updated_at": "2026-11-09T12:59:15Z",
+    "what": "CalendarController에 GET /upcoming 엔드포인트와 CalendarService.getUpcomingSchedules, UpcomingScheduleResponse DTO(dDay·inProgress 포함)를 추가했다. CalendarQueryRepository에서 중복 certificateName 컬럼을 제거했다.",
+    "why": "홈 화면에서 관심 자격증의 가까운 일정을 바로 보여주기 위해 조회 API가 필요하다는 목적이 PR 본문에 명시되어 있다. 기존 월별 조회 쿼리를 재사용해 최신 revision·숨긴 회차 제외를 유지한다."
+  },
+  "BackEnd/2": {
+    "evidence_paths": [
+      "youth-guide-api/src/main/java/com/youthguide/api/certificate/domain/Certificate.java"
+    ],
+    "head_sha": "2b626c1ff33149f72fa22b9c17a6ef09f1604f6a",
+    "how": "JPA 어노테이션으로 DB 컬럼을 매핑하고 DB 구조 변경은 없다. 기동 오류 없음만 확인 계획이며 조회 매핑 검증은 목록 API PR에서 진행 예정이라 실제 매핑 동작은 이 diff만으로 확정할 수 없다. 응답 DTO 분리 등 사용 규칙은 리뷰어 안내에 따른다.",
+    "model": "claude-haiku-5-5",
+    "partial": false,
+    "prompt_version": 2,
+    "updated_at": "2026-10-10T02:43:40Z",
+    "what": "Certificate 엔티티를 신규 추가했다. certificate 테이블과 1:1 매핑되며 id(IDENTITY), displayName 필드를 갖고, created_at·updated_at은 insertable/updatable=false로 읽기 전용이다. displayName만 받는 생성자를 제공한다.",
+    "why": "PR 본문에 따르면 자격증 목록·검색 API(WBS 04-01)의 선행 작업이며, 시험후기 등 다른 기능에서 참조할 수 있도록 엔티티를 먼저 분리해 올리는 목적이다."
+  },
+  "BackEnd/20": {
+    "evidence_paths": [
+      "youth-guide-api/src/main/java/com/youthguide/api/admin/controller/AdminReportCommandController.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/admin/service/AdminReportCommandService.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/admin/repository/AdminReportCommandRepository.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/admin/repository/AdminAuditRepository.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/admin/dto/AdminReportDecisionRequest.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/admin/dto/AdminPostVisibilityRequest.java",
+      "youth-guide-api/src/main/resources/db/migration/V8__add_admin_report_actions_and_audit.sql",
+      "youth-guide-api/src/test/java/com/youthguide/api/admin/controller/AdminReportCommandControllerTest.java",
+      "youth-guide-api/src/test/java/com/youthguide/api/admin/repository/AdminReportCommandMySqlTest.java"
+    ],
+    "head_sha": "a610aad85cfd15af9af63c71826e24d9499bb1e1",
+    "how": "게시글 행과 선택 신고를 잠근 뒤 PENDING 신고만 변경하고 lock_version을 증가. 업무 변경과 감사 이력 INSERT를 같은 트랜잭션으로 묶어 실패 시 전체 롤백. 일부 파일만 제공되어 DTO/컨트롤러 외 서비스·저장소 세부는 diff로 확인 불가.",
+    "model": "claude-haiku-5-5",
+    "partial": true,
+    "prompt_version": 2,
+    "updated_at": "2026-11-05T17:37:59Z",
+    "what": "신고 처리·기각 API(POST /reports/{postId}/decisions)와 게시글 숨김·복구 API(PUT /reports/{postId}/visibility)를 구현. 신고 처리 정보 컬럼, admin_audit_log, V8 마이그레이션, 낙관적 버전 관리와 잠금을 포함. 작성자의 코드상 기여는 명령 서비스·저장소·DTO 구성.",
+    "why": "관리자가 신고를 처리·기각하고 게시글을 숨김·복구할 수 있는 명령 API가 필요하고, 처리 사유·운영자·시각을 남기는 운영 이력 저장이 함께 요구됨. 동기는 PR 본문에 명시되어 있음."
+  },
+  "BackEnd/21": {
+    "evidence_paths": [
+      "youth-guide-api/src/main/java/com/youthguide/api/certificate/controller/CertificateListController.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/certificate/controller/HomeCertificateSearchController.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/certificate/dto/CertificatePageResponse.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/certificate/dto/HomeCertificateSearchResponse.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/certificate/repository/CertificateRepository.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/certificate/service/CertificateListService.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/certificate/service/HomeCertificateSearchService.java"
+    ],
+    "head_sha": "b353e1a3b9957d2c7cfe4b3b24a486a84890b25a",
+    "how": "HomeCertificateSearchService와 CertificateListService가 입력 검증 후 Repository 쿼리 호출. 검색은 CASE 정렬로 정확일치·접두·포함 순서 적용, 목록은 Page 결과를 CertificatePageResponse로 변환. SecurityConfig 미수정. 이스케이프 로직이 두 서비스에 중복되어 있음. 테스트 코드와 SecurityConfig 변경분은 diff에 없어 동작은 PR 본문 기준으로만 확인.",
+    "model": "claude-haiku-5-5",
+    "partial": false,
+    "prompt_version": 2,
+    "updated_at": "2026-11-01T15:11:52Z",
+    "what": "검색 API(/search, 최대 10건, 정렬 우선순위, limit 1~10)와 목록 API(페이지 크기 10, keyword 부분검색, 안정 정렬) 추가, 응답 DTO·서비스·컨트롤러·Repository 쿼리 추가. LIKE 와일드카드 이스케이프 처리 포함.",
+    "why": "홈 화면 검색창에서 자격증 이름으로 바로 찾는 기능과 목록 페이징 조회(CERT-01) 필요. 로그인 없이 조회 가능한 공개 경로 사용. 작성 근거는 PR 본문에 명시됨."
+  },
+  "BackEnd/22": {
+    "evidence_paths": [
+      "youth-guide-api/src/main/java/com/youthguide/api/personalization/controller/MyCertificateInterestController.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/personalization/service/CertificateInterestService.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/personalization/repository/MemberCertificateInterestRepository.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/personalization/dto/CertificateInterestResponse.java"
+    ],
+    "head_sha": "d92fa5ea4af771077b829d5210fa2fccc2d77e63",
+    "how": "PUT은 자격증 존재 여부를 확인한 뒤 insertIfAbsent를 호출하고, DELETE는 deleteSelection으로 지운다. 목록은 member_certificate_interest와 certificate를 조인해 최근 등록 순으로 반환한다. diff가 일부만 제공돼 SecurityConfig·테스트 본문과 실행 결과는 확인하지 못했다.",
+    "model": "claude-haiku-5-5",
+    "partial": true,
+    "prompt_version": 2,
+    "updated_at": "2026-11-01T11:35:03Z",
+    "what": "관심 자격증 GET 목록, PUT 등록, DELETE 해제 엔드포인트와 CertificateInterestService, 리포지토리, 엔티티, DTO, 응답 래퍼 ListResponse를 추가했다. 등록은 INSERT ON DUPLICATE KEY UPDATE로 처리했다.",
+    "why": "관심 자격증을 최초 로그인 단계, 마이페이지, 추천 API에서 함께 쓰기 위해 목록·등록·해제 API가 필요하다는 점이 PR 본문에 명시돼 있다. 중복 등록 시 처음 등록 시각 유지와 동시 요청 처리도 동기로 제시됐다."
+  },
+  "BackEnd/23": {
+    "evidence_paths": [
+      "youth-guide-api/src/main/java/com/youthguide/api/user/service/VerificationMailSender.java",
+      "youth-guide-api/src/main/resources/application.yaml"
+    ],
+    "head_sha": "682cb3a346e2e769dee5bca2245fbad33c150c55",
+    "how": "생성자에 fromName을 주입하고 helper.setFrom(from, fromName)으로 이름을 인코딩해 설정. 예외 처리에 MessagingException, UnsupportedEncodingException을 추가했고 MailException 처리는 유지. 메일 미설정 시 콘솔 출력 경로는 그대로. 실제 발송 결과는 diff로 확인되지 않음.",
+    "model": "claude-haiku-5-5",
+    "partial": false,
+    "prompt_version": 2,
+    "updated_at": "2026-11-01T12:01:46Z",
+    "what": "VerificationMailSender를 SimpleMailMessage에서 UTF-8 MimeMessageHelper로 바꿔 보내는 사람을 \"청년 길잡이 <주소>\"로 설정. application.yaml에 app.mail.from-name(환경변수 MAIL_FROM_NAME, 기본값 청년 길잡이) 추가.",
+    "why": "인증 메일의 보내는 사람이 주소만 표시되어 수신자가 서비스 메일임을 알기 어려운 문제를 해결하려는 목적(WBS 06.03). PR 본문에 명시됨."
+  },
+  "BackEnd/24": {
+    "evidence_paths": [
+      "youth-guide-api/src/main/java/com/youthguide/api/ncs/controller/NcsQueryController.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/ncs/service/NcsQueryService.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/global/config/SecurityConfig.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/global/exception/ErrorCode.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/ncs/dto/NcsCategoryResponse.java",
+      "youth-guide-api/src/test/java/com/youthguide/api/ncs/controller/NcsQueryControllerTest.java"
+    ],
+    "head_sha": "ff83f10bc12d80767bbcfadb4246599bd355b80e",
+    "how": "읽기 전용 조회이며 ID는 문자열로 변환하고 계층은 parentCategoryId로 표현한다. 버전 없으면 NCS_RELEASE_NOT_FOUND를 던진다. 서비스 테스트 파일 diff가 잘려 있어 세부 검증은 확인 불가하고, 실제 테스트 실행 결과는 worklog상 미실행이다.",
+    "model": "claude-haiku-5-5",
+    "partial": true,
+    "prompt_version": 2,
+    "updated_at": "2026-11-07T12:32:30Z",
+    "what": "GET /api/v1/ncs/releases(버전 목록)와 /releases/{id}/categories(분류 목록) 엔드포인트, 서비스·리포지토리·DTO, 404 에러코드, SecurityConfig 공개 설정, 컨트롤러·서비스 테스트를 추가했다.",
+    "why": "명세 NCS-01/02에 따라 직무 선택(12.02)과 추천(08.07)에 쓸 NCS 버전·분류 조회가 필요하다는 목적이 PR 본문에 명시되어 있다."
+  },
+  "BackEnd/25": {
+    "evidence_paths": [
+      "youth-guide-api/src/main/java/com/youthguide/api/personalization/controller/MyAcquiredCertificateController.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/personalization/service/CertificateHoldingService.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/personalization/repository/MemberCertificateHoldingRepository.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/personalization/dto/AcquiredCertificateCreateRequest.java"
+    ],
+    "head_sha": "f91cbf854ffde78dadef3409ad0afe49b00c2f9d",
+    "how": "CertificateHoldingService가 날짜·자격증 존재를 검사한 뒤 리포지토리 native upsert(ON DUPLICATE KEY UPDATE acquired_on)로 저장한다. diff가 일부만 제공되어 테스트 코드와 나머지 파일의 실행 결과는 확인 불가하다.",
+    "model": "claude-haiku-5-5",
+    "partial": true,
+    "prompt_version": 2,
+    "updated_at": "2026-11-08T12:31:05Z",
+    "what": "ACQ-01~03(목록 조회·등록·삭제) API와 취득일 반영 흐름(V13 컬럼 사용, acquiredDate 요청·응답)을 추가했다. 재등록 시 취득일만 갱신하는 upsert와 미래 날짜 거부가 포함된다.",
+    "why": "최초 로그인·마이페이지에서 사용자가 취득한 자격증을 등록·조회·삭제할 수 있어야 한다는 WBS 12.03 요구에 따른 것이다. 취득일 컬럼 추가 전까지 취득일은 제외했다."
+  },
+  "BackEnd/26": {
+    "evidence_paths": [
+      "youth-guide-api/src/main/java/com/youthguide/api/global/exception/GlobalExceptionHandler.java",
+      "youth-guide-api/src/test/java/com/youthguide/api/global/exception/GlobalExceptionHandlerTest.java"
+    ],
+    "head_sha": "a317a108f1457f8ff28750a03a674e9c380062a8",
+    "how": "기존 405 처리와 같은 방식으로 응답 객체를 직접 생성하며 ErrorCode·DB·SecurityConfig는 변경 없음. 테스트 실행 결과는 diff에 없어 미확인, 실제 Gradle 실행은 필요.",
+    "model": "claude-haiku-5-5",
+    "partial": false,
+    "prompt_version": 2,
+    "updated_at": "2026-11-02T05:09:37Z",
+    "what": "NoHandlerFoundException·NoResourceFoundException을 404 NOT_FOUND 응답으로 처리하는 handleNotFound 메서드를 GlobalExceptionHandler에 추가하고, 이를 검증하는 GlobalExceptionHandlerTest를 작성함.",
+    "why": "없는 API 주소 호출 시 GlobalExceptionHandler에 전용 처리가 없어 Exception 처리로 넘어가 500 INTERNAL_ERROR가 응답되던 문제. 프론트가 실제 서버 오류로 오인하는 동기가 PR 본문에 명시됨."
+  },
+  "BackEnd/27": {
+    "evidence_paths": [
+      "youth-guide-api/docs/worklogs/WBS-12-06-REVIEW-REPORT__codex__20261101T145017Z.md"
+    ],
+    "head_sha": "cde74de9520eb593b2362f78fd5a209e82262b2d",
+    "how": "CommunityPostQueryRepository에 count 쿼리를 추가해 댓글 조회 서비스에 연결했고, 쓰기 서비스는 잠금 후 검사로 차단 시 댓글 Repository에 접근하지 않는다. 단위·Controller·Repository 테스트와 전체 자동 테스트·assemble 통과를 기록했으나 MySQL opt-in 가시성 검증은 미실행이다. diff는 기록 문서만 제공되어 코드 동작은 기록 설명 범위에서만 확인된다.",
+    "model": "claude-haiku-5-5",
+    "partial": false,
+    "prompt_version": 2,
+    "updated_at": "2026-11-01T15:54:51Z",
+    "what": "댓글 조회 전 viewer별 게시글 가시성 검사를 추가하고, 댓글·대댓글 작성·수정·삭제 시 게시글 잠금 후 hidden_at과 신고 이력을 확인해 보이지 않는 게시글은 POST_NOT_FOUND 404로 차단하도록 구현했다.",
+    "why": "PR #11 리뷰에서 댓글 API가 게시글의 전체 숨김(hidden_at)과 신고자 개인 숨김 조건을 확인하지 않는다는 문제가 지적되어 이를 보완하는 작업이다."
+  },
+  "BackEnd/28": {
+    "evidence_paths": [
+      "youth-guide-api/src/main/java/com/youthguide/api/admin/repository/AdminReportCommandRepository.java",
+      "youth-guide-api/src/test/java/com/youthguide/api/admin/repository/AdminReportCommandMySqlTest.java",
+      "youth-guide-api/src/test/resources/admin-reports/baseline.sql"
+    ],
+    "head_sha": "2e7f6444e8e0a54c4a588ec493b32dddeb23f4a4",
+    "how": "UPDATE 문에서 updated_at을 자기 값으로 지정해 자동 갱신을 억제하는 방식. 테스트 DDL을 실제 ON UPDATE 설정과 맞춤. diff는 일부 파일 수준이며 decide 등 다른 쿼리 경로의 영향은 확인되지 않음.",
+    "model": "claude-haiku-5-5",
+    "partial": false,
+    "prompt_version": 2,
+    "updated_at": "2026-11-05T17:35:23Z",
+    "what": "AdminReportCommandRepository.updatePost에 updated_at = updated_at 설정을 추가해 조치 시 수정 시각을 유지. 테스트 스키마에 ON UPDATE 설정을 반영하고 신고 처리 후 시각 보존을 검증하는 assert를 추가.",
+    "why": "관리자가 신고를 처리하거나 게시글을 숨김·복구할 때 MySQL의 ON UPDATE 설정으로 본문 수정 시각(updated_at)이 바뀌는 문제를 막으려는 PR 본문 및 커밋 제목의 목적이 확인됨. 실제 운영 DB 영향 범위는 근거 부족."
+  },
+  "BackEnd/29": {
+    "evidence_paths": [
+      "youth-guide-api/docs/SHARED_DB_FLYWAY.md",
+      "youth-guide-api/src/main/resources/db/migration/V2__integrity_guards.sql",
+      "youth-guide-api/src/main/resources/db/migration/V3__mapping_review.sql",
+      "youth-guide-api/src/test/java/com/youthguide/api/admin/repository/RestoredSchemaFlywayTest.java"
+    ],
+    "head_sha": "2e7ace43c5c0c390eb94a38f855885360545ff15",
+    "how": "V2·V3의 적용 이력 보존과 V4~V8 순차 적용을 문서로 정리했고, 복원 DB에서 Flyway 적용·validate와 기존 테스트 실행 결과가 기록되어 있습니다. 전체 SQL 본문 일부만 제공되어 V3 이후 트리거 및 V4~V8 세부 내용은 확인하지 못했습니다.",
+    "model": "claude-haiku-5-5",
+    "partial": true,
+    "prompt_version": 2,
+    "updated_at": "2026-11-05T17:37:35Z",
+    "what": "기존 V2·V3 원본은 보존하고, 댓글(V4), 신고 사유·숨김(V5), 관리자 등록(V6), 신고 상태(V7), 신고 조치·운영 이력(V8) SQL을 추가하며 MySQL 테스트의 버전 참조를 수정했습니다.",
+    "why": "공용 DB에 V2·V3 이력이 이미 있어 관리자 기능의 V2·V3 마이그레이션이 Flyway 검증에 실패하므로, 기존 SQL을 V4~V8로 재배치해 이력과 충돌을 해결하려는 목적으로 보입니다."
+  },
+  "BackEnd/3": {
+    "evidence_paths": [
+      "youth-guide-api/src/main/java/com/youthguide/api/certificate/domain/Certificate.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/certificate/domain/CertificateSourceKey.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/certificate/domain/ExamEventRevision.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/certificate/controller/AdminSyncController.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/certificate/controller/CertificateQueryController.java",
+      "youth-guide-api/.gitignore"
+    ],
+    "head_sha": "95f64f9b326ad71b62160c8ae06f1238f19e2aca",
+    "how": "Certificate.of/rename, CertificateSourceKey.link 등 도메인 메서드로 생성·갱신하며 ImportRunRecorder는 REQUIRES_NEW로 이력을 남김. 일정은 등급 기준으로 연결하고 dryRun 기본값 true. diff가 일부만 제공되어 서비스 구현과 쿼리 로직은 확인 불가.",
+    "model": "claude-haiku-5-5",
+    "partial": true,
+    "prompt_version": 2,
+    "updated_at": "2026-10-10T09:26:56Z",
+    "what": "Q-Net 종목 목록을 certificate/certificate_source_key로, 시험일정을 exam_session/exam_event/exam_event_revision으로 동기화하고 목록·검색·상세 조회 API 및 dev 동기화 엔드포인트를 추가. 출처 추적용 global/ingest 엔티티도 신설.",
+    "why": "Q-Net 공공 API의 자격증 목록·시험일정을 DB에 동기화하고 조회 API를 제공하기 위함. WBS 04-01, 04-02 요구사항과 실데이터 연동이 목적으로 PR 본문에 명시됨."
+  },
+  "BackEnd/30": {
+    "evidence_paths": [
+      "youth-guide-api/src/main/java/com/youthguide/api/admin/controller/AdminAuditQueryController.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/admin/service/AdminAuditQueryService.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/admin/repository/AdminAuditQueryRepository.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/admin/dto/AdminAuditLogSearch.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/global/exception/ErrorCode.java",
+      "youth-guide-api/src/main/resources/db/migration/V9__add_admin_audit_log_created_index.sql",
+      "youth-guide-api/src/test/java/com/youthguide/api/admin/repository/AdminAuditQueryMySqlTest.java"
+    ],
+    "head_sha": "85678f773c96233230f9f32ae426e21ebcf84da0",
+    "how": "기존 관리자 세션 인가를 그대로 쓰고 action·targetType은 화이트리스트로 검증, 기간은 최대 366일·size 최대 100 제한, 정렬은 created_at DESC·audit_id DESC로 안정화했다. 공용 DB에는 미적용이다. Swagger UI는 local 프로필 한정 별도 커밋이다. diff가 일부만 제공되어 서비스·리포지토리 세부 구현과 테스트 본문은 검토 범위에서 확인하지 못했다.",
+    "model": "claude-haiku-5-5",
+    "partial": true,
+    "prompt_version": 2,
+    "updated_at": "2026-11-06T21:16:28Z",
+    "what": "GET /api/v1/admin/audit-logs(목록·조건 검색·페이지)와 GET /api/v1/admin/audit-logs/{auditId}(상세)를 구현했다. 목록은 beforeState/afterState를 제외하고, 상세는 JSON 객체와 result·reason을 포함한다. 없는 ID는 404 AUDIT_LOG_NOT_FOUND를 반환하도록 새 ErrorCode를 추가했다. 인덱스용 V9 마이그레이션을 추가했다.",
+    "why": "운영자가 신고 처리·숨김 등 관리자 조치 이력을 조건 검색하고 변경 전후 값을 확인하기 위한 조회 API가 필요하다(WBS 13.20, PRD §5.8). 선행 13.03에서 admin_audit_log가 저장된다."
+  },
+  "BackEnd/31": {
+    "evidence_paths": [
+      "youth-guide-api/docs/features/WBS-13-03-REPORT-ACTIONS.md",
+      "youth-guide-api/docs/FEATURE_STATUS.md",
+      "youth-guide-api/docs/CURRENT_STATE.md"
+    ],
+    "head_sha": "9d0726c7716c35532a19bb50f76f4780e99889cb",
+    "how": "변경 파일은 모두 문서이며 코드 동작에는 영향이 없다. 재검증 수치(243개 중 227 통과 등)는 PR 본문 기재값이고 diff에 실행 로그는 없어 확인 범위는 문서 내용 일치 여부에 한정된다. 기존 테스트 수치는 작성 당시 표기로 구분됐다.",
+    "model": "claude-haiku-5-5",
+    "partial": false,
+    "prompt_version": 2,
+    "updated_at": "2026-11-06T21:16:31Z",
+    "what": "13.03 기능 문서의 마이그레이션 경로를 V8로 갱신하고 V4→V8 배포 순서와 옛 번호 경고를 추가했으며, integration_status를 MERGED(0007192)로 바꾸고 FEATURE_STATUS·CURRENT_STATE의 상태와 next_action을 맞췄다. 코드 변경은 없다.",
+    "why": "PR #29로 마이그레이션이 V4~V8로 재배치됐으나 13.03 기능 문서는 V5 경로와 V1~V5 배포 순서를 유지하고 PR #20을 미병합 초안으로 표시해, 문서만 따르면 잘못된 Flyway 순서로 배포될 위험이 있어 이를 바로잡으려는 목적이다."
+  },
+  "BackEnd/32": {
+    "evidence_paths": [
+      "youth-guide-api/.gitignore",
+      "youth-guide-api/src/main/resources/application-local.yaml",
+      "youth-guide-api/src/main/resources/application-dev.yaml",
+      "youth-guide-api/src/test/java/com/youthguide/api/global/config/DatasourceTimeZoneConfigTest.java",
+      "youth-guide-api/docs/features/WBS-13-13-REPORTS-READ.md",
+      "youth-guide-api/docs/FEATURE_STATUS.md",
+      "youth-guide-api/docs/CURRENT_STATE.md"
+    ],
+    "head_sha": "3f8b18bc6771c3b0e9675db60a7edf0abaad5585",
+    "how": "DatasourceTimeZoneConfigTest가 local·dev 두 YAML의 spring.datasource.url에 UTC 옵션이 있고 serverTimezone이 없는지 검사한다. 평문 키는 diff에서 [REDACTED]로 보이나 git 이력에는 남아 있어 회전이 필요하다. 전체 테스트 결과는 PR 본문 수치이며 diff만으로는 재현을 확인할 수 없다. diff는 일부 파일의 hunk만 제공되어 다른 변경은 확인되지 않는다.",
+    "model": "claude-haiku-5-5",
+    "partial": false,
+    "prompt_version": 2,
+    "updated_at": "2026-11-06T21:16:34Z",
+    "what": "local 프로필의 DB 비밀번호와 Q-Net 키 2개를 환경변수 플레이스홀더로 교체하고 secret 파일을 gitignore에 등록했다. dev JDBC URL을 UTC 세션 강제 옵션으로 바꾸고 회귀 테스트를 추가했다. 13.13 문서와 상태 파일을 MERGED·V5~V8 순서로 갱신했다.",
+    "why": "교차검증에서 드러난 로컬 프로필 평문 비밀값(Critical), dev DB 세션 시간대 불일치로 인한 createdAt/latestReportedAt 오차(Required), 13.13 문서와 jh 상태 간 불일치(Required)를 해결하려는 목적이다. 세 항목 모두 본문과 diff에 근거가 있다."
+  },
+  "BackEnd/33": {
+    "evidence_paths": [
+      "youth-guide-api/src/main/java/com/youthguide/api/admin/controller/AdminMemberQueryController.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/admin/service/AdminMemberQueryService.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/admin/support/MemberMasker.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/admin/domain/RestrictionState.java",
+      "youth-guide-api/src/main/resources/db/migration/V10__create_member_restriction.sql",
+      "youth-guide-api/src/main/java/com/youthguide/api/global/config/ClockConfig.java"
+    ],
+    "head_sha": "f153519d0ad3e42cbed70af583e4da9bfa21957f",
+    "how": "q는 login_name_key·nickname_key 앞부분 일치(와일드카드 이스케이프), email은 정확 일치만, restricted는 lifted_at NULL·ends_at>현재 기준. 신고 조회는 기존 /reports 호출. 제한 state는 서버 계산. 마이그레이션 번호 V10이 로컬 DB 기존 이력과 충돌 위험이 있다고 PR에 명시. 입력 diff가 일부만 제공되어 컨트롤러·서비스 전체 로직은 확인 불가.",
+    "model": "claude-haiku-5-5",
+    "partial": true,
+    "prompt_version": 2,
+    "updated_at": "2026-11-06T21:16:36Z",
+    "what": "관리자 회원 목록·상세·신고 내역·제한 내역 조회 API 4종(GET /api/v1/admin/members 계열), MemberMasker 기반 개인정보 마스킹, V10 member_restriction 마이그레이션(읽기 전용), Clock 빈 추가. 테스트 337개 중 실패 0건이라 보고됨.",
+    "why": "회원 조회 API 필요성: 운영자가 개인정보를 마스킹한 상태로 회원을 찾고 제한·신고 내역을 확인하기 위함(PRD §5.3, WBS 13.14). 목적은 PR 본문에 명시됨."
+  },
+  "BackEnd/34": {
+    "evidence_paths": [
+      "youth-guide-api/src/main/java/com/youthguide/api/admin/controller/AdminMemberRestrictionController.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/admin/service/AdminMemberRestrictionService.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/admin/service/CommunityWriteGuard.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/admin/repository/MemberRestrictionRepository.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/review/service/CommunityPostCommandService.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/review/service/CommunityPostCommentCommandService.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/admin/controller/AdminAuditQueryController.java",
+      "youth-guide-api/docs/SPEC-13-15-MEMBER-RESTRICTIONS.md"
+    ],
+    "head_sha": "7f35a9fb6500401c9e87fd73cda19c93e47e0f9e",
+    "how": "제한 생성은 member 행 FOR UPDATE로 직렬화 후 INSERT와 audit append를 한 트랜잭션에서 수행하고, 작성 진입점은 EXISTS 조회로 차단한다. 화이트리스트 상수와 review 서비스 생성자 변경은 공개 동작에 영향을 준다. 제공된 diff는 일부(문서·일부 파일)라 구현 세부 검증에 한계가 있다.",
+    "model": "claude-haiku-5-5",
+    "partial": true,
+    "prompt_version": 2,
+    "updated_at": "2026-11-06T21:16:39Z",
+    "what": "회원 제한 생성·해제 API 2종과 CommunityWriteGuard(제한 중 게시글·댓글·대댓글 403 차단), 운영 이력 MEMBER 타깃 추가, 오류 코드 5종, 마이그레이션 없이 V10 재사용. review 서비스 3개 메서드 첫 줄에 guard 호출 추가.",
+    "why": "관리자 회원 이용 제한 기능(WBS 13.15)이 필요한 이유는 신고 처리 후 작성자에게 7일·30일 커뮤니티 작성 제한을 걸고 해제할 수 있어야 한다는 운영 요구(PRD §5.4, §1 연속 시나리오)이다. 근거는 SPEC-13-15 §1·§2에 명시됨."
+  },
+  "BackEnd/35": {
+    "evidence_paths": [
+      "youth-guide-api/src/main/java/com/youthguide/api/review/controller/MyCommunityPostQueryController.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/review/repository/CommunityPostQueryRepository.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/review/service/CommunityPostQueryService.java",
+      "youth-guide-api/src/test/java/com/youthguide/api/review/controller/CommunityPostQuerySecurityTest.java"
+    ],
+    "head_sha": "d8a353051cf0d24bc643930d04ab1d44580ea18a",
+    "how": "Controller가 인증 정보를 Service에 전달하고 Repository 신규 쿼리로 조회 후 기존 toPageResponse로 DTO를 변환해 기존 집계 방식을 재사용한다. 제공된 diff는 일부이며 Repository 테스트·통합 테스트 파일 등은 포함되지 않아 해당 부분의 검증 범위는 확인하지 못했다. 테스트 통과 수치는 PR 본문과 작업 기록 기준이다.",
+    "model": "claude-haiku-5-5",
+    "partial": true,
+    "prompt_version": 2,
+    "updated_at": "2026-11-06T19:27:03Z",
+    "what": "GET /api/v1/me/community-posts 엔드포인트를 추가하고, LoginMember의 memberId로 작성자를 제한하며 EXAM_REVIEW·hidden_at IS NULL 조건과 최신순 정렬을 적용하는 native 쿼리(findPageByAuthorMemberId)와 Service 메서드를 구현했다. size는 최대 100으로 검증한다.",
+    "why": "PR 본문에 따르면 마이페이지에서 로그인 사용자가 본인이 작성한 시험후기 목록을 조회할 수 있도록 하기 위함(WBS 07.05)이다. 관리자 숨김 및 삭제 게시글 제외 정책을 반영한다."
+  },
+  "BackEnd/36": {
+    "evidence_paths": [
+      "youth-guide-api/src/main/java/com/youthguide/api/admin/service/AdminAccessService.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/admin/service/AdminReportCommandService.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/admin/service/CommunityWriteGuard.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/admin/service/AdminMemberRestrictionService.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/admin/service/AdminAuditQueryService.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/global/config/SecurityConfig.java",
+      "youth-guide-api/src/main/resources/db/migration/V9__add_admin_audit_log_created_index.sql",
+      "youth-guide-api/src/main/resources/db/migration/V10__create_member_restriction.sql"
+    ],
+    "head_sha": "125a46d940510e9a5467e118102eb51202796eed",
+    "how": "SecurityConfig가 /api/v1/admin 경로를 AdminAccessService로 판정하고, 신고 처리는 FOR UPDATE 잠금과 lock_version 비교로 동시 수정을 막으며 admin_audit_log에 이력을 남긴다. CommunityWriteGuard는 작성 서비스에서 제한 여부를 확인하는 구조로 보인다. 일부 diff만 제공되어 호출 관계의 완전한 검증은 불가하다.",
+    "model": "claude-haiku-5-5",
+    "partial": true,
+    "prompt_version": 2,
+    "updated_at": "2026-11-06T19:49:30Z",
+    "what": "관리자 접근 검증(AdminAccessService), 신고 조회·처리·게시글 숨김(AdminReportQuery/CommandService), 회원 조회·이용 제한(AdminMember*, CommunityWriteGuard), 운영 이력 조회(AdminAuditQueryService) 컨트롤러·서비스·리포지토리와 V9·V10 마이그레이션이 추가됨. diff 일부만 제공되어 세부 구현은 확인 범위 밖이다.",
+    "why": "PR 본문에 따르면 관리자 접근 검증·신고 처리·회원 이용 제한·운영 이력 조회 등 운영 기능 구현과 develop 역머지가 목적이다. 또한 Flyway 파일 번호 재배치(V2~V10)로 인한 공용 DB 이력 정합성 확보가 함께 다뤄진다."
+  },
+  "BackEnd/37": {
+    "evidence_paths": [],
+    "head_sha": "99c880cf9d3f2d049a50ceeb1b3c094439321a58",
+    "how": "변경은 문서 파일에 한정되며 실행 코드나 빌드 영향은 없음. 7 스펙의 Planner 추출과 승인 묶음, 8 스펙의 Q2·Q3 결정은 본문에 제시만 되어 있고 diff가 제공되지 않아 실제 문서 내용과의 일치 여부는 확인 불가. changed_files가 비어 있어 변경 파일 목록도 검증하지 못함.",
+    "model": "claude-haiku-5-5",
+    "partial": false,
+    "prompt_version": 2,
+    "updated_at": "2026-11-06T22:15:14Z",
+    "what": "docs/SPEC-ADMIN.md §0 능력 지도를 갱신해 13.14·13.15·13.20 완료를 반영하고 남은 모듈의 base를 develop으로 명시함. 17·18 스펙은 PROPOSED 상태 보관을 명시함. 코드 변경은 없고 문서 변경만 포함됨.",
+    "why": "jh가 #36으로 develop에 병합된 뒤 남은 관리자 모듈(S0·6·7·8·10)의 설계 문서가 정리되지 않아 진행 순서와 선행 조건을 한눈에 파악하기 어려운 상황이라는 PR 본문 설명에 근거함. 코드 변경 목적은 명시되어 있으나 실제 구현 필요성에 대한 추가 근거는 입력에 없음."
+  },
+  "BackEnd/38": {
+    "evidence_paths": [],
+    "head_sha": "3727a784eb05797de1b5a5a9503408844479c436",
+    "how": "PR 설명 기준으로 `/api/v1/dev/**`를 기존 관리자 권한 검사에 포함하고 CSRF 예외를 제거해 비로그인·일반 회원·CSRF 누락 요청을 차단합니다. 실제 diff가 없어 구현 여부는 확인할 수 없습니다.",
+    "model": "gpt-6-luna",
+    "partial": false,
+    "prompt_version": 2,
+    "updated_at": "2026-11-06T22:14:43Z",
+    "what": "변경 파일 목록과 diff가 제공되지 않아 실제 코드 기여를 확인할 수 없습니다. PR 본문은 SecurityConfig와 보안 테스트 2개 파일 및 문서 기록을 변경했다고 설명합니다.",
+    "why": "공개 상태였던 공공데이터 동기화 경로가 인증·CSRF 없이 호출되어 API 할당량과 데이터 무결성에 위험이 있어 관리자 전용으로 잠그려는 보안 변경입니다."
+  },
+  "BackEnd/39": {
+    "evidence_paths": [],
+    "head_sha": "596eb7fe9c2b1eab5f8ad354c6eee7760dfc5149",
+    "how": "REPEATABLE_READ 읽기 전용 트랜잭션으로 수치와 이력을 한 스냅샷에서 조회. 제한 회원은 COUNT(DISTINCT member_id)와 µs 절단된 Clock 기준 판정. diff 미제공으로 쿼리·서비스 코드의 실제 동작은 검증하지 못함.",
+    "model": "claude-haiku-5-5",
+    "partial": false,
+    "prompt_version": 2,
+    "updated_at": "2026-11-06T22:15:04Z",
+    "what": "GET /api/v1/admin/overview 읽기 전용 API 추가. 수치 3개를 요청 시점에 계산하고 AdminAuditQueryService를 재사용해 최근 이력 10건을 반환. latestImports는 13.18까지 제외. 변경 파일 목록이 제공되지 않아 구체 구현 기여는 확인 불가.",
+    "why": "관리자 첫 화면에서 미처리 신고·숨김 후기·유효 제한 회원 수와 최근 운영 조치 10건을 한 번에 보려는 목적. PR 본문에 WBS 13.21 명세(PRD §5.9)와 선행 기능(13.03, 13.15, 13.20) 근거가 명시됨."
+  },
+  "BackEnd/4": {
+    "evidence_paths": [
+      "youth-guide-api/src/main/java/com/youthguide/api/global/config/SecurityConfig.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/global/exception/GlobalExceptionHandler.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/review/controller/CommunityPostQueryController.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/review/service/CommunityPostQueryService.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/review/repository/CommunityPostQueryRepository.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/review/support/LikePatternEscaper.java"
+    ],
+    "head_sha": "9d96b80498dce1537ae0241c3ef4ab6cdc87e759",
+    "how": "Controller가 EXAM_REVIEW로 고정된 Service를 호출하고 Repository가 community_post와 연관 테이블을 native JOIN합니다. SecurityConfig에서 시험후기 GET만 공개합니다. 제공된 diff가 일부뿐이라 Repository·Service 세부 로직은 확인 범위 밖입니다.",
+    "model": "claude-haiku-5-5",
+    "partial": true,
+    "prompt_version": 2,
+    "updated_at": "2026-10-11T03:15:18Z",
+    "what": "목록(page/size, 최신순), 제목·본문·자격증명 검색(LIKE escape), 상세 조회 API와 POST_NOT_FOUND 404 처리를 추가했고, 공개 GET 허용과 page<0·size<1 공통 400 처리(GlobalExceptionHandler, SecurityConfig 변경)가 포함됩니다.",
+    "why": "PR 본문상 목록/검색/상세 조회 API 구현(WBS 09.01)과 게시글 유형 EXAM_REVIEW 내부 고정이 목적이며, page·size 검증은 리뷰 대응 변경으로 보입니다. 리뷰 지적의 구체 원문은 입력에 없어 세부 동기는 근거 부족입니다."
+  },
+  "BackEnd/40": {
+    "evidence_paths": [],
+    "head_sha": "0d657d9f034869e7aa0b8221085674cfadac1374",
+    "how": "변경 파일과 diff가 비어 있어 SQL·서비스·컨트롤러 동작과 기존 코드와의 연결은 검증할 수 없다. PR 본문의 테스트 결과(단위·MySQL 격리 테스트)는 보고 내용일 뿐 이 분석에서 확인되지 않았다.",
+    "model": "claude-haiku-5-5",
+    "partial": false,
+    "prompt_version": 2,
+    "updated_at": "2026-11-06T22:14:53Z",
+    "what": "관리자용 자격증 조회 API 4개(목록·상세·sessions·changes)를 추가한다고 기술되어 있다. 변경 파일 목록과 diff가 제공되지 않아 작성자의 구체적 코드 기여는 확인할 수 없다.",
+    "why": "운영자가 이름으로 자격증을 찾아 출처 키·회차·일정 변경 이력을 확인할 읽기 전용 조회 수단이 필요하다는 점이 PR 본문에 명시되어 있다(WBS 13.16, 스펙 PRD-ADMIN §5.5 기준). 근거는 PR 본문과 스펙 참조에 한정된다."
+  },
+  "BackEnd/41": {
+    "evidence_paths": [
+      "youth-guide-api/docs/SPEC-13-17-IMPORT-PREVIEW.md",
+      "youth-guide-api/docs/SPEC-13-18-IMPORT-EXECUTION.md",
+      "youth-guide-api/docs/SPEC-ADMIN.md"
+    ],
+    "head_sha": "ff7765154b8175817a637a6710b1676e83f2f999",
+    "how": "문서 변경만 있으며 코드 동작은 확인되지 않는다. 13.17 §4.1, §4.2 예외 경로, 테스트 기대값과 13.18 §3, §4 설계가 같은 규칙을 가리키도록 교차 수정된 것을 diff에서 확인할 수 있다. 스펙 상태는 PROPOSED 그대로이며 승인과 실제 구현 검증은 확인되지 않았다.",
+    "model": "claude-haiku-5-5",
+    "partial": false,
+    "prompt_version": 2,
+    "updated_at": "2026-11-06T22:14:01Z",
+    "what": "SPEC-ADMIN §0 진행 규칙을 develop 기준 병렬 진행으로 정리하고 overview는 latestImports만 8 PR로 미뤘다. SPEC-13-17에서는 FETCH_FAILED 시 import_run_id를 기록하고 큐 포화 예외를 afterCommit 안에서 삼켜 202를 유지하도록 했다. SPEC-13-18에서는 GET /imports/runs의 previewId를 request_context 기반으로 통일하고 apply 큐 포화 처리를 같은 방식으로 맞췄다.",
+    "why": "PR 본문과 스펙 diff에 따르면 PR #37 교차검증에서 나온 Required 2건과 Optional 1건을 반영하기 위한 문서 정리다. 진행 규칙 문구 충돌(base 브랜치, overview 시작 시점), 실패한 수집 실행의 미리보기 연결 방식, 실행 큐 포화 시 응답 처리 규칙이 목적이다."
+  },
+  "BackEnd/42": {
+    "evidence_paths": [
+      "youth-guide-api/src/test/java/com/youthguide/api/admin/controller/AdminMeSecurityTest.java",
+      "youth-guide-api/docs/SPEC-13-00-DEV-SYNC-LOCKDOWN.md",
+      "youth-guide-api/docs/features/WBS-13-00-DEV-SYNC-LOCKDOWN.md"
+    ],
+    "head_sha": "5829607047e2346bdfb3f9ca3bd68202a6751d63",
+    "how": "CertificateController를 WebMvc 슬라이스에 올리고 QnetApiService·QnetResponseParser를 모의해 외부 호출 없이 검증. 보안 동작 변경은 없고 테스트·문서만 바뀜. 실행 결과는 PR 본문 기재 기준이며 diff에 테스트 로그는 없음.",
+    "model": "claude-haiku-5-5",
+    "partial": false,
+    "prompt_version": 2,
+    "updated_at": "2026-11-06T22:14:09Z",
+    "what": "AdminMeSecurityTest에 /api/v1/dev/qnet/** GET 3개의 401·403·관리자 200 테스트를 추가하고, 스펙에 동기화 POST와 Q-Net 진단 GET을 구분해 보호 대상으로 적었으며, 문서 변경 수를 6개로 정정함.",
+    "why": "PR #38 교차검증의 Optional 2건·Nit 1건 반영 필요. Q-Net 진단 GET이 관리자 보호 대상이지만 테스트가 없었고, 스펙 보호 범위·변경 파일 수 기록이 실제 diff와 달랐음."
+  },
+  "BackEnd/43": {
+    "evidence_paths": [
+      "youth-guide-api/docs/PRD-ADMIN.md",
+      "youth-guide-api/docs/SPEC-ADMIN.md",
+      "youth-guide-api/docs/features/WBS-13-21-OVERVIEW.md",
+      "youth-guide-api/src/test/java/com/youthguide/api/admin/repository/AdminOverviewTransactionMySqlTest.java"
+    ],
+    "head_sha": "7e4c1c725edf2b9897d03e1a68d10c78344ae9f9",
+    "how": "문서 변경은 계약 문구와 쿼리 수 정정이며 코드 동작은 바뀌지 않는다. 테스트는 수치 쿼리 직후 다른 연결이 이력을 커밋해도 프록시 경유 응답에 새 행이 보이지 않고, 프록시 없는 대조군에서는 보임을 확인한다. 실제 서비스 코드 diff는 제공되지 않아 격리 수준 강제 변경 시 실패 여부는 본문 보고에 의존한다.",
+    "model": "claude-haiku-5-5",
+    "partial": false,
+    "prompt_version": 2,
+    "updated_at": "2026-11-06T22:14:18Z",
+    "what": "PRD §5.9에 13.21 응답에는 latestImports가 없고 13.18에서 추가된다고 명시했고, SPEC-ADMIN §5.6의 쿼리 수를 13.21 기준 4개·최종 5개로 정정했다. 또 AdminOverviewTransactionMySqlTest로 프록시 경유 REPEATABLE-READ 스냅샷 동작을 검증한다.",
+    "why": "PR #39 교차검증 Required 1건(PRD §5.9·SPEC-ADMIN §5.6의 latestImports 계약 불일치)과 운영 개요 트랜잭션 스냅샷 보장 미검증 문제를 바로잡으려는 목적이다."
+  },
+  "BackEnd/44": {
+    "evidence_paths": [
+      "youth-guide-api/src/main/java/com/youthguide/api/admin/controller/AdminCertificateQueryController.java",
+      "youth-guide-api/src/test/java/com/youthguide/api/admin/controller/AdminCertificateQueryControllerTest.java",
+      "youth-guide-api/src/test/java/com/youthguide/api/admin/service/AdminCertificateQueryServiceTest.java",
+      "youth-guide-api/docs/SPEC-ADMIN.md",
+      "youth-guide-api/docs/SPEC-13-16-CERTIFICATES-READ.md"
+    ],
+    "head_sha": "2d2319ef3e08b2d69a830119469a28b9e796de29",
+    "how": "컨트롤러는 q를 원본 그대로 서비스에 전달하고, 서비스가 strip 후 길이를 한 번만 검사한다. 변경 파일 목록과 diff가 모두 제공되어 서비스 구현 본체는 diff에 없으므로, 검사 로직의 세부는 테스트 기대값으로만 확인된다. 출처 키 이력의 상한 없음은 후속 검토로 스펙에 기록됐다.",
+    "model": "claude-haiku-5-5",
+    "partial": false,
+    "prompt_version": 2,
+    "updated_at": "2026-11-06T22:14:27Z",
+    "what": "컨트롤러의 @Size를 제거하고, 서비스에서 strip 후 code point 기준 100자 검사로 일원화했다. 공백 포함 100자·이모지 100자 허용, 101자 400을 검증하는 테스트를 추가했고, SPEC-ADMIN §5.3 문서를 출처 키 전체 기준으로 정정했다.",
+    "why": "PR 본문에 따르면 컨트롤러 @Size(max=100)가 원본 UTF-16 길이로 먼저 거부해, 양끝 공백을 제외하면 100자 이하인 검색어나 보충 평면 문자가 400이 되는 문제가 있었다. 같은 문제는 PR #46에서 회원 조회에도 수정됐다."
+  },
+  "BackEnd/45": {
+    "evidence_paths": [
+      "youth-guide-api/src/main/java/com/youthguide/api/global/config/SecurityConfig.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/admin/controller/AdminCertificateQueryController.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/admin/controller/AdminOverviewController.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/admin/service/AdminCertificateQueryService.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/admin/service/AdminOverviewService.java",
+      "youth-guide-api/docs/SPEC-13-00-DEV-SYNC-LOCKDOWN.md",
+      "youth-guide-api/docs/SPEC-13-16-CERTIFICATES-READ.md",
+      "youth-guide-api/docs/SPEC-13-14-MEMBERS-READ.md",
+      "youth-guide-api/docs/FEATURE_STATUS.md",
+      "youth-guide-api/docs/CURRENT_STATE.md"
+    ],
+    "head_sha": "543853db896e29c44b6a5d28a2999059276be07f",
+    "how": "SecurityConfig에서 /api/v1/dev/**를 관리자 전용으로 바꾸고 CSRF 예외를 제거했다. 자격증·운영 개요 서비스와 리포지토리가 추가돼 관리자 API와 연결된다. 보고된 검증은 MySQL 테스트 480개 통과, 실패 1건(환경 의존 contextLoads)이다. diff가 일부만 제공돼 전체 충돌 해결 결과는 확인 범위 밖이다.",
+    "model": "claude-haiku-5-5",
+    "partial": true,
+    "prompt_version": 2,
+    "updated_at": "2026-11-07T16:18:53Z",
+    "what": "관리자 개발용 동기화 잠금(13.00), 자격증 조회(13.16), 운영 개요(13.21), 남은 모듈 스펙 지도 및 후속 수정을 한 브랜치에 모았다. 코드상 AdminCertificateQueryController·AdminOverviewController·SecurityConfig 등 관리자 API 구현이 포함된다.",
+    "why": "관리자 작업 PR 9개(#37~#46 계열)의 변경을 develop에 한 번에 병합하려고 통합한 PR이다. 네 PR이 같은 문서 표를 고쳐 충돌하므로 한 브랜치에서 해결했다는 목적이 본문에 명시돼 있다."
+  },
+  "BackEnd/46": {
+    "evidence_paths": [
+      "youth-guide-api/src/main/java/com/youthguide/api/admin/controller/AdminMemberQueryController.java",
+      "youth-guide-api/src/test/java/com/youthguide/api/admin/controller/AdminMemberQueryControllerTest.java",
+      "youth-guide-api/src/test/java/com/youthguide/api/admin/service/AdminMemberQueryServiceTest.java",
+      "youth-guide-api/docs/SPEC-13-14-MEMBERS-READ.md"
+    ],
+    "head_sha": "523249120272c264e8281fb6bd358e4c904492ef",
+    "how": "컨트롤러는 q·email을 그대로 service.getMembers에 전달하고, 서비스가 strip 후 code point 기준으로 2~100자·320자·형식을 검사함. 이 변경으로 기존 컨트롤러 테스트 중 원본 길이 400 기대 케이스는 제거됨. 전체 테스트 결과는 PR 본문 보고 기준이며 diff만으로는 실행 결과를 확인할 수 없음.",
+    "model": "claude-haiku-5-5",
+    "partial": false,
+    "prompt_version": 2,
+    "updated_at": "2026-11-06T22:15:24Z",
+    "what": "컨트롤러의 q·email @Size 제거로 길이 검사를 서비스 한 곳으로 모음. 컨트롤러 테스트는 원본 값이 그대로 서비스에 전달되는지 검증하고, 서비스 테스트는 공백 포함 100자와 보충 평면 100자 허용, 101자 거부를 검증. SPEC 입력 규칙도 갱신.",
+    "why": "관리자 회원 조회의 q·email이 strip 전 원본 길이로 컨트롤러에서 먼저 막혀, 스펙(strip 후 검사)과 어긋나 정상 입력이 400이 되는 문제가 있었음. PR 본문과 SPEC 변경에서 확인됨."
+  },
+  "BackEnd/47": {
+    "evidence_paths": [
+      "youth-guide-api/src/main/java/com/youthguide/api/home/service/CertificateRecommendService.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/home/repository/CertificateRecommendQueryRepository.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/certificate/domain/CertificateGrade.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/certificate/domain/Certificate.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/certificate/service/CertificateSyncService.java",
+      "youth-guide-api/src/main/resources/db/migration/V11__add_certificate_classification.sql",
+      "youth-guide-api/src/main/java/com/youthguide/api/home/controller/CertificateRecommendController.java"
+    ],
+    "head_sha": "0a631781b631fde9709ba46633eb1fc300f2e64e",
+    "how": "관심 자격증 기준 같은 종목·같은 중직무분야 후보를 등급순 정렬하고 부족분을 시험 일정순으로 보충, 관심·중복 제외. diff는 일부만 제공되어 컨트롤러 검증·쿼리 세부·테스트 본문 전체는 확인 불가. V11 미적용 DB에서는 Unknown column 오류 가능성이 PR에 명시됨.",
+    "model": "claude-haiku-5-5",
+    "partial": true,
+    "prompt_version": 2,
+    "updated_at": "2026-11-10T08:36:42Z",
+    "what": "GET /api/v1/home/recommendations 추가, V11 마이그레이션(series_nm, md_oblig_fld_cd, md_oblig_fld_nm), Certificate.classify, CertificateGrade enum, 추천 서비스·쿼리 리포지토리·DTO, 단위 테스트 2종이 변경 파일에 포함됨.",
+    "why": "홈 화면에서 로그인 회원에게 자격증을 추천하기 위해 등급·직무분야 정보가 필요해 certificate 테이블과 동기화 로직을 확장함. PR 본문에 팀 우선순위(관심 자격증→일정 가까운 순, 등급 높은 순)가 명시됨."
+  },
+  "BackEnd/48": {
+    "evidence_paths": [
+      "youth-guide-api/src/main/java/com/youthguide/api/admin/controller/AdminImportPreviewController.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/admin/service/AdminImportPreviewService.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/admin/service/ImportPreviewWorker.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/certificate/service/CertificateListPlanner.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/certificate/service/ExamSchedulePlanner.java",
+      "youth-guide-api/src/main/resources/db/migration/V12__create_import_preview.sql",
+      "youth-guide-api/src/main/java/com/youthguide/api/certificate/controller/AdminSyncController.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/global/config/AdminImportAsyncConfig.java"
+    ],
+    "head_sha": "d5ae620316bb215467c972fb1d0dbe8fdedab43c",
+    "how": "수락 시 같은 대상의 진행 중 작업을 FOR UPDATE로 확인해 409를 내고, 감사 로그와 함께 INSERT 후 afterCommit에 실행기로 제출한다. 워커는 수집→Planner 판정→한 트랜잭션 저장 순이며 실패 시 FETCH_FAILED로 기록한다. diff는 일부만 제공되어 워커·서비스의 세부 트랜잭션 경계와 Planner 추출 후 기존 sync() 동작 동일성은 본문 설명에 의존하며 직접 확인하지 못했다.",
+    "model": "claude-haiku-5-5",
+    "partial": true,
+    "prompt_version": 2,
+    "updated_at": "2026-11-08T01:46:36Z",
+    "what": "POST /api/v1/admin/imports/previews(202 비동기 수락)와 목록·상세·항목 조회 API, import_preview·import_preview_item 마이그레이션(V12), 판정 로직을 공유하는 CertificateListPlanner·ExamSchedulePlanner 추출, ImportPreviewWorker·AdminImportPreviewService 구현, /api/v1/dev/sync 컨트롤러 삭제가 포함된다.",
+    "why": "공공데이터(Q-Net) 자격증·시험일정을 서비스 반영 전 관리자가 미리보기로 검토하도록 하고, 기존 /api/v1/dev/sync 동기화 엔드포인트를 대체하기 위한 목적이다. 근거는 PR 본문의 SPEC-13-17 및 PRD §5.6 참조와 AdminSyncController 삭제에서 확인된다."
+  },
+  "BackEnd/49": {
+    "evidence_paths": [
+      "youth-guide-api/src/main/java/com/youthguide/api/admin/service/AdminImportExecutionService.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/admin/service/ImportApplyWorker.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/admin/repository/ImportApplyRepository.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/admin/repository/AdminImportRunQueryRepository.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/admin/service/AdminImportRunQueryService.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/admin/controller/AdminImportExecutionController.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/admin/repository/AdminOverviewRepository.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/admin/service/AdminOverviewService.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/global/exception/ErrorCode.java",
+      "youth-guide-api/src/test/java/com/youthguide/api/admin/repository/ImportApplyWorkerMySqlTest.java",
+      "youth-guide-api/src/test/java/com/youthguide/api/admin/service/AdminImportExecutionServiceTest.java"
+    ],
+    "head_sha": "7a5475245959ff8a16bb92418229b047e46a817f",
+    "how": "AdminImportExecutionService가 FOR UPDATE 선점과 상태·버전·stale 검사를 수행하고 afterCommit으로 Worker를 제출한다. Worker는 외부 API 없이 JDBC로 서비스 테이블에 쓴다. 전체 diff가 아닌 일부만 제공되어 SQL·트리거 동작과 Worker 세부 구현은 확인하지 못했다.",
+    "model": "claude-haiku-5-5",
+    "partial": true,
+    "prompt_version": 2,
+    "updated_at": "2026-11-08T01:47:08Z",
+    "what": "apply/retry API(202), 실행 이력 GET /imports/runs, overview latestImports 추가, ImportApplyWorker(한 트랜잭션 반영·충돌 시 전체 롤백), 새 ErrorCode 3종과 감사 action 2종을 구현했다. 마이그레이션은 없다.",
+    "why": "관리자 수집 미리보기를 서비스 데이터에 반영·재시도하고 실행 이력을 조회할 기능이 필요하다 (PRD §5.7·§5.9, SPEC-13-18). 동기 근거는 PR 본문과 스펙 참조로 확인되며, 13.21 overview의 latestImports 단계 계약 완성이 목적이다."
+  },
+  "BackEnd/5": {
+    "evidence_paths": [
+      "youth-guide-api/src/main/java/com/youthguide/api/user/domain/MemberInputPolicy.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/user/controller/MemberController.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/user/controller/EmailVerificationController.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/global/config/SecurityConfig.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/global/exception/ErrorCode.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/user/domain/Gender.java",
+      "youth-guide-api/build.gradle"
+    ],
+    "head_sha": "4e26f764c5c454dd030eaaba80015c73b0a7c834",
+    "how": "MemberInputPolicy.isValidPassword에서 3종 중 3가지 조건을 영문·숫자·특수문자 각 1개 이상으로 바꿨고, SignupRequest 및 signup 컨트롤러가 세션의 인증 키를 확인해 가입을 허용한다. diff 일부만 제공되어 MemberService 저장 로직, EmailVerificationService 구현, 테스트 결과는 확인 불가.",
+    "model": "claude-haiku-5-5",
+    "partial": true,
+    "prompt_version": 2,
+    "updated_at": "2026-10-10T13:15:12Z",
+    "what": "이메일 인증 API(세션 저장, 개발 시 콘솔 출력)와 MEM-01 가입 흐름 변경, 성별 enum·입력 정책 추가, 비밀번호 규칙을 영문·숫자·특수문자 모두 포함으로 수정, 메일 의존성 추가, 관련 오류 코드 및 보안 설정 추가.",
+    "why": "회원가입 화면 디자인에 맞춘 비밀번호 규칙 변경, 이메일 인증 후에만 가입, 이름·성별·생년월일 저장 등 06.03 범위 구현이 목적으로 PR 본문에 명시됨. 약관 동의는 회의 전이라 제외."
+  },
+  "BackEnd/50": {
+    "evidence_paths": [
+      "youth-guide-api/src/main/java/com/youthguide/api/admin/service/AdminImportExecutionService.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/admin/service/ImportApplyWorker.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/admin/repository/ImportApplyRepository.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/admin/repository/ImportPreviewRepository.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/admin/service/AdminImportRunQueryService.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/admin/service/AdminOverviewService.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/admin/controller/AdminImportExecutionController.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/global/exception/ErrorCode.java"
+    ],
+    "head_sha": "7a5475245959ff8a16bb92418229b047e46a817f",
+    "how": "선점은 FOR UPDATE 후 상태·버전 검사, 반영은 before 값 대조 후 certificate·source_key·exam 테이블 쓰기, 실패 시 APPLY_FAILED로 retry 가능. 테스트는 단위·WebMvc·격리 MySQL로 확인됐다고 기재. 공용 DB 트리거 동작과 연속 시나리오 화면 확인은 미검증.",
+    "model": "claude-haiku-5-5",
+    "partial": true,
+    "prompt_version": 2,
+    "updated_at": "2026-11-08T01:50:04Z",
+    "what": "AdminImportExecutionService로 apply/retry 선점(409 상태표·버전·STALE 검사), ImportApplyWorker로 NEW·CHANGED 항목을 한 트랜잭션 반영(충돌 시 전체 롤백), GET /imports/runs 이력 조회, overview latestImports 추가, ErrorCode 3종 추가.",
+    "why": "#49 재제출: 13.17 위 스택이 develop에 병합되지 않아 13.18 커밋 8개를 develop으로 올리려는 목적. 미리보기 항목을 서비스 데이터에 반영·재시도하고 실행 이력을 조회하는 기능 필요 (PRD §5.7·§5.9)."
+  },
+  "BackEnd/51": {
+    "evidence_paths": [
+      ".github/workflows/deploy.yml",
+      "deploy/Caddyfile",
+      "deploy/compose.yaml",
+      "youth-guide-api/Dockerfile",
+      "youth-guide-api/.dockerignore",
+      "youth-guide-api/src/main/resources/application-prod.yaml",
+      "youth-guide-api/docs/DEPLOY-AZURE.md"
+    ],
+    "head_sha": "37abee6271a675999b47c7c4998f1fad9b83a44c",
+    "how": "develop push 시 이미지 빌드 후 VM에 pull/up 및 헬스체크 수행. Caddy가 /api/* 만 앱으로 프록시. diff는 일부만 제공되어 Flyway·메일 빈 동작 등 실제 연결은 PR 본문 설명 기준으로만 판단함. 실행·헬스체크 결과는 미검증.",
+    "model": "claude-haiku-5-5",
+    "partial": true,
+    "prompt_version": 2,
+    "updated_at": "2026-11-08T07:05:29Z",
+    "what": "Dockerfile(멀티스테이지, 비root, 힙 384MiB), prod 프로필(Azure MySQL TLS, Flyway out-of-order), compose·Caddyfile(/api/*만 노출), deploy.yml(GHCR 빌드·SSH 배포·헬스체크) 추가. 기존 코드는 변경 없음.",
+    "why": "API 운영 배포를 AWS EC2 프리티어에서 Azure for Students로 옮기기 위함. 근거: PR 본문의 학생 구독 무료 VM 크기 차단(NotAvailableForSubscription) 및 EC2 공용 DB 이전 필요성 명시. 병합 후 첫 배포 자동화 구성."
+  },
+  "BackEnd/52": {
+    "evidence_paths": [
+      "youth-guide-api/src/main/resources/db/migration/V13__add_certificate_acquired_on.sql"
+    ],
+    "head_sha": "c8afb6c20326ef3226daa125d505addac46392fd",
+    "how": "ALTER TABLE ... ADD COLUMN acquired_on DATE NULL 한 문으로 구성되어 기존 데이터를 변경하지 않고 스키마만 확장한다. 엔티티 매핑이나 조회 로직 변경은 이 diff에 없어 연결 효과는 확인할 수 없다.",
+    "model": "claude-haiku-5-5",
+    "partial": false,
+    "prompt_version": 2,
+    "updated_at": "2026-11-08T12:06:55Z",
+    "what": "V13 Flyway 마이그레이션 파일을 추가해 member_certificate_holding 테이블에 DATE 타입의 nullable acquired_on 컬럼을 신설했다. 작성자는 PR 본문에 DB 등록 완료를 기록했다.",
+    "why": "PR 본문에 따르면 취득 자격증의 취득일을 저장하기 위해 member_certificate_holding 테이블에 acquired_on 컬럼을 추가하는 것이 목적이다. 기존 행은 값이 없으므로 NULL 허용으로 추가한다는 주석이 근거다."
+  },
+  "BackEnd/53": {
+    "evidence_paths": [
+      "youth-guide-api/src/main/java/com/youthguide/api/personalization/controller/MyJobPreferenceController.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/personalization/service/NcsPreferenceService.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/personalization/repository/MemberNcsPreferenceRepository.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/global/exception/ErrorCode.java"
+    ],
+    "head_sha": "e59070e3b2e10b2940207bc81ad05a40604976e3",
+    "how": "PUT은 기존 목적별 행을 삭제 후 중복 제거된 ID를 insert하고, 없는 분류나 버전 혼합이면 예외로 기존 선택을 유지함. 테스트 파일은 일부만 제공되어 실행 결과와 Gradle 테스트 통과 여부는 확인 불가함.",
+    "model": "claude-haiku-5-5",
+    "partial": true,
+    "prompt_version": 2,
+    "updated_at": "2026-11-08T17:37:14Z",
+    "what": "JOB-01~04 엔드포인트(GET/PUT job-interests, current-jobs)와 목적별 전체 교체 저장 서비스, 목적 enum, 요청 DTO, 오류 코드(NCS_CATEGORY_NOT_FOUND, NCS_RELEASE_MIXED)를 추가함. 기존 member_ncs_preference 테이블을 selection_purpose로 구분해 사용하며 DB 변경은 없음.",
+    "why": "관심 직무·현재 직무를 NCS 분류 ID로 저장·조회해야 하는 요구가 있음(WBS 12.02, 최초 로그인·마이페이지 공용). 문제 해결 배경은 PR 본문에 명시되어 있음."
+  },
+  "BackEnd/54": {
+    "evidence_paths": [
+      "youth-guide-api/src/main/java/com/youthguide/api/review/controller/MyCommunityPostQueryController.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/review/service/CommunityPostQueryService.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/review/repository/CommunityPostQueryRepository.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/review/dto/MyCommunityPostDetailResponse.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/review/dto/MyCommunityPostSummaryResponse.java",
+      "youth-guide-api/src/test/java/com/youthguide/api/review/repository/MyCommunityPostHiddenMySqlIntegrationTest.java"
+    ],
+    "head_sha": "85169f25792aa41100c3adad194626b1ab9aade7",
+    "how": "목록 쿼리에서 admin_audit_log 최신 POST_HIDE 사유를 상관 서브쿼리로 조회해 N+1을 피한다. 타인·없는·삭제된 글은 404로 처리한다. 전체 테스트 661건 통과와 로컬 MySQL 통합 테스트 7건 통과가 보고됐고, 운영 DB 검증은 없다. diff가 일부만 제공되어 컨트롤러·서비스 세부 구현은 확인 범위 밖이다.",
+    "model": "claude-haiku-5-5",
+    "partial": true,
+    "prompt_version": 2,
+    "updated_at": "2026-11-11T17:52:46Z",
+    "what": "작성자 목록에 숨김 글을 포함하고 hidden·hiddenReason 필드를 추가했으며, 작성자 전용 상세 조회 API를 신설했다. 공개 조회 로직은 변경하지 않았다.",
+    "why": "관리자가 숨긴 게시글을 작성자가 마이페이지에서 확인할 수 없어 숨김 사유를 알기 어려운 문제를 다룬다. PR 본문에 목적이 명시되어 있다."
+  },
+  "BackEnd/55": {
+    "evidence_paths": [
+      "youth-guide-api/src/test/java/com/youthguide/api/personalization/MyPersonalizationMySqlIntegrationTest.java",
+      "youth-guide-api/docs/features/WBS-07-05-07-06-MYPAGE-REUSE.md",
+      "youth-guide-api/docs/FEATURE_STATUS.md",
+      "youth-guide-api/docs/CURRENT_STATE.md"
+    ],
+    "head_sha": "b9bdb095dbda68a4be23aea2d96b1e923cc5fbfc",
+    "how": "테스트는 환경변수 RUN_MYSQL_INTEGRATION_TESTS가 켜졌을 때만 실행되며 트랜잭션 롤백으로 데이터를 정리한다. 기존 컨트롤러·서비스를 MockMvc로 호출하고 JdbcTemplate으로 DB를 직접 재확인한다. diff는 일부만 제공되어 테스트 본문의 세부 검증은 확인하지 못했다.",
+    "model": "claude-haiku-5-5",
+    "partial": true,
+    "prompt_version": 2,
+    "updated_at": "2026-11-11T18:01:37Z",
+    "what": "실제 MySQL 대상 통합 테스트 MyPersonalizationMySqlIntegrationTest.java 31건을 신규 추가했다. 기존 Java 구현, 스키마, Flyway는 변경하지 않았고, 문서 3종과 현황 문서 2종을 갱신했다.",
+    "why": "공식 WBS 07.05·07.06 기능을 신규 API 없이 기존 마이페이지 API로 재사용하므로, 실제 로컬 MySQL에서 계약대로 동작하는지 확인할 필요가 있다는 점이 PR 본문과 기능 문서에 명시되어 있다. 단, 시트상 07.06 추천 반영은 범위 밖이다."
+  },
+  "BackEnd/56": {
+    "evidence_paths": [
+      "youth-guide-api/src/main/java/com/youthguide/api/home/service/CertificateRecommendService.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/home/repository/CertificateRecommendQueryRepository.java",
+      "youth-guide-api/src/main/resources/db/migration/V15__create_ncs_certificate_mapping.sql",
+      "youth-guide-api/src/test/java/com/youthguide/api/home/service/CertificateRecommendServiceTest.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/home/domain/RecommendReason.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/personalization/repository/MemberCertificateHoldingRepository.java"
+    ],
+    "head_sha": "a95762a4d626aafcb9768313b566376e242c2cbf",
+    "how": "관심 직무→APPROVED 매핑→certificateId 후보를 재귀 CTE로 조회하고 등급순 정렬·중복 제거한다. 일정 쿼리는 COALESCE로 종료일 기준 필터·정렬한다. diff가 일부 파일(Repository 인터페이스 외 일부)로 제공되어 실제 DB 적용과 전체 흐름은 확인 범위 밖이다.",
+    "model": "claude-haiku-5-5",
+    "partial": false,
+    "prompt_version": 2,
+    "updated_at": "2026-11-14T13:15:12Z",
+    "what": "관심 직무(INTEREST_JOB) 추천 단계와 직무-자격증 매핑 테이블(V15), 취득 자격증 제외, 일정 단계의 진행중 포함 및 정렬 수정, 관련 테스트가 추가되었다.",
+    "why": "기존 추천에 관심 직무 단계가 빠져 있었고(10/31 회의 우선순위 미반영), 일정 단계는 진행중 일정을 놓치며 시작일 없는 일정이 맨 앞에 오는 문제가 있었다. PR 본문 기준 근거는 확인된다."
+  },
+  "BackEnd/57": {
+    "evidence_paths": [
+      "youth-guide-api/src/main/resources/db/migration/V14__create_member_inquiry.sql",
+      "youth-guide-api/src/main/java/com/youthguide/api/inquiry/controller/MyInquiryController.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/inquiry/service/InquiryCommandService.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/inquiry/service/InquiryQueryService.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/inquiry/domain/MemberInquiry.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/inquiry/validation/InquiryTextValidator.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/global/exception/ErrorCode.java"
+    ],
+    "head_sha": "da5a2007713d37a4b792d4fb665ec5fbbd479207",
+    "how": "작성자는 세션 memberId로 설정, 목록은 최신순·페이지네이션, 상세는 타인 문의 404 처리. 상태·답변 CHECK 제약과 member_id ON DELETE SET NULL FK 적용. diff가 일부만 제공되어 서비스·리포지토리 세부 구현은 확인할 수 없다.",
+    "model": "claude-haiku-5-5",
+    "partial": true,
+    "prompt_version": 2,
+    "updated_at": "2026-11-13T17:48:44Z",
+    "what": "INQ-01 문의 작성(POST /api/v1/me/inquiries), INQ-02 본인 목록 조회, INQ-03 본인 상세·답변 조회 API와 member_inquiry 테이블 Flyway V14, 입력 검증 및 관련 테스트가 추가되었다.",
+    "why": "회원이 마이페이지에서 1:1 문의를 작성·조회할 수 있도록 하고, 이를 위해 member_inquiry 테이블(V14)과 INQ-01~03 API를 도입하는 것이 목적이다. PR 본문과 SPEC-13-05 근거가 있다."
+  },
+  "BackEnd/58": {
+    "evidence_paths": [
+      "youth-guide-api/src/main/java/com/youthguide/api/admin/controller/AdminInquiryController.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/admin/service/AdminInquiryCommandService.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/admin/repository/AdminInquiryCommandRepository.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/admin/service/AdminOverviewService.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/admin/domain/AdminAuditAction.java",
+      "youth-guide-api/src/test/java/com/youthguide/api/admin/service/AdminInquiryCommandServiceTest.java",
+      "youth-guide-api/src/test/java/com/youthguide/api/admin/repository/AdminInquiryMySqlTest.java"
+    ],
+    "head_sha": "e609e92320db3ef9ee8d7b058a869d12da376d23",
+    "how": "조건부 UPDATE(status='OPEN' AND lock_version=?) 한 문장으로 동시 답변을 직렬화하고, 0행일 때만 재조회해 404/409 코드를 고른다. 이력 실패 시 답변도 롤백된다. 전체 diff 일부만 제공되어 컨트롤러·리포지토리 세부 구현은 확인 범위 밖이다. 테스트 13개 클래스 기존 실패는 이번 변경과 무관하다고 PR에 명시됨.",
+    "model": "claude-haiku-5-5",
+    "partial": true,
+    "prompt_version": 2,
+    "updated_at": "2026-11-23T16:36:18Z",
+    "what": "관리자 문의 목록·상세·답변 등록 API와 운영 개요 openInquiryCount를 추가. 마이그레이션 없이 V14 테이블을 재사용하며 답변 이력(INQUIRY_ANSWER)을 같은 트랜잭션에 남긴다.",
+    "why": "회원 1:1 문의가 모두 OPEN으로 남아 답변할 방법이 없어, 관리자 조회·답변 API가 필요했다. 동시 답변 충돌과 운영 이력 누락이 주요 위험으로 다뤄졌다."
+  },
+  "BackEnd/59": {
+    "evidence_paths": [
+      "youth-guide-api/src/test/resources/admin-members/baseline.sql",
+      "youth-guide-api/src/test/resources/admin-reports/baseline.sql",
+      "youth-guide-api/src/test/resources/admin-certificates/baseline.sql",
+      "youth-guide-api/src/test/java/com/youthguide/api/admin/repository/AdminReportCommandMySqlTest.java",
+      "youth-guide-api/src/test/java/com/youthguide/api/admin/repository/AdminCertificateQueryMySqlTest.java",
+      "youth-guide-api/src/test/java/com/youthguide/api/admin/repository/NcsImportMySqlTest.java",
+      "youth-guide-api/src/test/java/com/youthguide/api/admin/repository/RestoredSchemaFlywayTest.java"
+    ],
+    "head_sha": "2c863b4ee3e24a6c1cc9ffc2d5856d390a74b23b",
+    "how": "테스트 리소스와 기대값만 변경되고 실제 마이그레이션은 건드리지 않음. 추가 테이블 컬럼은 각 엔티티를 따르며 acquired_on은 V13이 추가하므로 제외. diff가 일부만 제공되어 V15 등 실제 마이그레이션 SQL과 baseline 정의 일치 여부, 그리고 PR 본문의 실행 결과(87개 통과)는 이 diff만으로는 검증할 수 없음.",
+    "model": "claude-haiku-5-5",
+    "partial": true,
+    "prompt_version": 2,
+    "updated_at": "2026-11-23T16:36:01Z",
+    "what": "admin-members, admin-reports, admin-certificates baseline.sql에 빠진 V1 테이블 4종을 추가하고, 13개 테스트의 migrationsExecuted 기대값을 V4~V17 기준으로 갱신. AdminReportCommandMySqlTest의 임시 certificate 생성 한 줄은 baseline으로 대체해 제거.",
+    "why": "develop 기준 관리자 MySQL 통합 테스트 13개 클래스가 setup 단계에서 실패. baseline에 V11~V15가 참조하는 테이블(certificate, member_certificate_holding, ncs_release, ncs_category)이 없고, 마이그레이션 기대 개수가 V12까지 기준으로 남아 있었음."
+  },
+  "BackEnd/6": {
+    "evidence_paths": [
+      "youth-guide-api/src/main/java/com/youthguide/api/review/service/CommunityPostCommandService.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/review/controller/CommunityPostCommandController.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/global/exception/GlobalExceptionHandler.java",
+      "youth-guide-api/src/test/java/com/youthguide/api/review/service/CommunityPostUpdateServiceTest.java",
+      "youth-guide-api/docs/features/WBS-09-02-VERSION-CONFLICT.md"
+    ],
+    "head_sha": "9bee96d12dd5d5edbf8a2558e2b9e59e0473a9e3",
+    "how": "CommunityPostCommandService.updatePost가 작성자 확인 후 버전이 다르면 updateContent 호출 전에 반환하고, JPA @Version 충돌 예외는 GlobalExceptionHandler에서 409로 변환된다. 단위 테스트는 필드·updatedAt 무변경을 검증하며, 실제 MySQL 동시 경쟁은 검증되지 않았고 일부 diff만 제공되어 컨트롤러 구현 세부는 확인하지 못했다.",
+    "model": "claude-haiku-5-5",
+    "partial": true,
+    "prompt_version": 2,
+    "updated_at": "2026-10-11T14:30:32Z",
+    "what": "POST /api/v1/community/posts 작성, PUT /api/v1/community/posts/{postId} 수정 API와 version 충돌 처리를 추가했다. 작성자·EXAM_REVIEW는 서버가 설정하며 수정 Service에서 요청 version과 현재 version을 비교한다.",
+    "why": "PR 본문에 따르면 시험후기 작성·수정 API와 version 기반 동시 수정 충돌 처리(409 VERSION_CONFLICT)가 필요했고, 작업 기록에는 요청 version과 엔티티 version을 명시적으로 비교해 불일치 시 필드 변경을 차단하려는 목적이 나타난다."
+  },
+  "BackEnd/60": {
+    "evidence_paths": [
+      "youth-guide-api/src/main/java/com/youthguide/api/admin/repository/ImportApplyRepository.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/admin/repository/ImportPreviewRepository.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/admin/service/ImportApplyWorker.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/admin/service/ImportPreviewWorker.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/certificate/service/CertificateListPlanner.java"
+    ],
+    "head_sha": "8303c8847a9c47c7f84933a7969ca8603a70a52c",
+    "how": "ImportApplyWorker는 before에 분류 키가 있을 때만 현재 DB와 비교하고, 키가 없는 옛 미리보기는 기존 분류를 유지한다. 테스트는 MySQL 8.4 기반 워커 테스트와 Planner 단위 테스트를 포함한다고 명시되어 있으나 diff가 일부만 제공되어 CertificateListPlanner 본문과 테스트 코드는 확인 불가.",
+    "model": "claude-haiku-5-5",
+    "partial": true,
+    "prompt_version": 2,
+    "updated_at": "2026-11-23T16:36:52Z",
+    "what": "CertificateListPlanner에 분류 포함 판정(planWithClassification)을 추가하고, 미리보기 조회·판정, 반영 INSERT/UPDATE가 분류 3컬럼을 함께 다루도록 변경. CHANGED 반영 시 현재 값이 before와 같을 때만 갱신하고 다르면 충돌로 롤백.",
+    "why": "관리자 반영으로 적재된 자격증이 V11 분류(등급·중직무분야)를 비워 홈 추천 정렬과 같은 분야 단계가 깨지는 문제를 해결하려는 목적. 근거: PR 본문의 문제 설명과 sync() 호출처 부재 기술."
+  },
+  "BackEnd/61": {
+    "evidence_paths": [
+      "youth-guide-api/src/main/java/com/youthguide/api/admin/service/NcsStandardPlanner.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/admin/service/NcsMappingPlanner.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/admin/service/NcsApiClient.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/admin/service/WorknetLodClient.java",
+      "youth-guide-api/src/main/resources/db/migration/V16__add_ncs_import_targets.sql",
+      "youth-guide-api/src/main/java/com/youthguide/api/admin/service/ImportPreviewWorker.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/admin/service/ImportApplyWorker.java"
+    ],
+    "head_sha": "060c64bcc36ef66c9ee8a017fca485ae21266a53",
+    "how": "NCS 클라이언트·플래너·LOD 클라이언트·워커를 추가하고 V16으로 CHECK와 테이블을 갱신한다. 수집·판정·반영은 트랜잭션 단위로 처리하며 기존 차수와 매핑은 보존한다. 실제 API 호출과 V16의 운영 적용은 PR 범위 밖이라 검증되지 않았고, 제공된 diff는 일부라 전체 구현은 확인하지 못했다.",
+    "model": "claude-haiku-5-5",
+    "partial": true,
+    "prompt_version": 2,
+    "updated_at": "2026-11-16T05:01:34Z",
+    "what": "관리자 미리보기·반영 틀에 NCS_STANDARD(NCS001~005 수집, ncs_release·ncs_category·ncs_competency_unit 적재)와 NCS_CERTIFICATE_MAPPING(워크넷 LOD, 자격증마다 상위 10개 세분류) 대상을 추가했다. V16 마이그레이션과 설정을 포함한다.",
+    "why": "NCS 기준정보와 직무–자격증 매핑이 적재되지 않아 직무 선택 목록(NCS-02)과 관심 직무 추천(#56)이 빈 결과였다는 문제가 PR 본문에 명시돼 있다. 근거: 본문의 '지금은 경로가 없어서 늘 빈 결과'."
+  },
+  "BackEnd/62": {
+    "evidence_paths": [
+      "youth-guide-api/src/main/java/com/youthguide/api/review/service/CommunityPostCommandService.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/review/service/CommunityPostCommentCommandService.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/global/exception/ErrorCode.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/admin/service/CommunityWriteGuard.java",
+      "youth-guide-api/docs/SPEC-13-15-FIX-COMMUNITY-FULL-BLOCK.md"
+    ],
+    "head_sha": "d9c0723b8cffa7e5fddaf6955bff87144a9839f9",
+    "how": "각 메서드 첫 줄에 writeGuard.check(memberId)를 호출해 권한 판정을 내용 처리보다 앞세운다. 오류 코드·상태는 유지해 프론트 호환을 보존한다. diff가 일부만 제공되어 테스트 파일 변경 내용과 CommunityWriteGuard 주석 변경 세부는 확인하지 못했다.",
+    "model": "claude-haiku-5-5",
+    "partial": true,
+    "prompt_version": 2,
+    "updated_at": "2026-11-23T16:37:15Z",
+    "what": "게시글 수정·삭제·좋아요·신고와 댓글 수정·삭제 서비스 진입점 첫 줄에 CommunityWriteGuard.check를 추가했고, 오류 메시지를 커뮤니티 활동 전반을 포괄하도록 변경했다. review 패키지 서비스 2개와 테스트도 함께 수정했다.",
+    "why": "회원 정지 시 커뮤니티 전체 차단이라는 11/7 회의 결정을 반영하기 위해, 제한 회원이 수정·삭제·좋아요·신고만 가능했던 문제를 바로잡는다는 목적이 PR 본문과 스펙에 명시되어 있다."
+  },
+  "BackEnd/63": {
+    "evidence_paths": [
+      "youth-guide-api/src/main/java/com/youthguide/api/home/controller/CalendarController.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/home/dto/HiddenExamSessionResponse.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/home/repository/MemberExamSessionExclusionRepository.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/home/repository/projection/HiddenExamSessionProjection.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/home/service/CalendarExclusionService.java",
+      "youth-guide-api/src/test/java/com/youthguide/api/home/service/CalendarExclusionServiceTest.java"
+    ],
+    "head_sha": "37373bab209160a5cb33a8ccdccb2901d2becde3",
+    "how": "본인 숨김만 조회하고 created_at 내림차순 정렬, 관심 여부는 LEFT JOIN으로 판정. 서비스에서 Instant로 변환. 복구는 기존 삭제 API 재사용. 두 테스트 모두 projection을 mock으로 대체해 쿼리 자체는 검증되지 않음. diff에 hideExamSession의 시간대 변경 포함.",
+    "model": "claude-haiku-5-5",
+    "partial": false,
+    "prompt_version": 2,
+    "updated_at": "2026-11-29T11:56:11Z",
+    "what": "GET /exclusions 조회 엔드포인트, HiddenExamSessionResponse DTO, findHiddenSessions 네이티브 쿼리와 projection, getHiddenExamSessions 서비스 메서드, 목록 조회 테스트 2개를 추가함.",
+    "why": "숨긴 회차를 모아 보고 다시 표시할 수 있도록 하려는 목적. PR 본문에 명시된 목적으로, 기존 숨김 해제 API만으로는 숨긴 목록을 확인할 수 없어 조회 API가 필요하다는 근거가 있음."
+  },
+  "BackEnd/64": {
+    "evidence_paths": [
+      "youth-guide-api/src/main/java/com/youthguide/api/onboarding/controller/MyOnboardingController.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/onboarding/repository/MemberOnboardingRepository.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/onboarding/dto/OnboardingUpdateRequest.java",
+      "youth-guide-api/src/main/resources/db/migration/V17__create_member_onboarding.sql"
+    ],
+    "head_sha": "1ebf0ee32155b0b65d59b11f9ccbe99e846e093b",
+    "how": "행이 없으면 NOT_STARTED, PUT 본문 없으면 COMPLETED로 처리한다. 리포지토리 upsert SQL의 IF 조건으로 완료 상태 보존을 구현했다. diff가 일부만 제공되어 V17 SQL 전체와 서비스 세부 로직, 테스트 실행 결과는 확인하지 못했다.",
+    "model": "claude-haiku-5-5",
+    "partial": true,
+    "prompt_version": 2,
+    "updated_at": "2026-11-18T02:37:05Z",
+    "what": "member_onboarding 테이블(V17, 기존 회원 COMPLETED 채움), ONB-01 GET·ONB-02 PUT 컨트롤러·서비스·DTO와 단위 테스트를 추가했다. 완료는 되돌리지 않도록 리포지토리 SQL로 처리했다.",
+    "why": "프론트가 브라우저 저장소로만 온보딩 여부를 판단해 다른 기기에서 상태를 알 수 없어, 서버에 온보딩 완료·건너뛰기 상태를 저장하고 조회하는 API가 필요했다(PR 본문, WBS 07.03)."
+  },
+  "BackEnd/65": {
+    "evidence_paths": [
+      "youth-guide-api/src/main/java/com/youthguide/api/user/controller/MyAccountController.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/global/security/SessionLoginHandler.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/user/domain/Member.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/user/repository/MemberPasswordRepository.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/global/exception/ErrorCode.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/user/dto/LoginNameChangeRequest.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/user/dto/PasswordChangeRequest.java"
+    ],
+    "head_sha": "fdf021691c1aa076abb9979067d1c0d2f47831fd",
+    "how": "컨트롤러가 서비스 호출 후 세션을 새 로그인 정보로 갱신한다. Member.changeLoginName이 비교키를 재계산하고, 비밀번호는 네이티브 UPDATE로 갱신한다. 서비스 로직과 Gradle 테스트 실행 결과는 diff에 없어 확인하지 못했다.",
+    "model": "claude-haiku-5-5",
+    "partial": true,
+    "prompt_version": 2,
+    "updated_at": "2026-11-18T02:32:21Z",
+    "what": "PUT /api/v1/me/login-name과 PUT /api/v1/me/password를 추가했다. 비밀번호 변경은 changed_at도 함께 갱신하고, 변경 후 지금 기기 세션 로그인을 유지하도록 SessionLoginHandler.refresh를 도입했다. ErrorCode CURRENT_PASSWORD_MISMATCH도 추가했다.",
+    "why": "현재 비밀번호 확인 후 아이디·비밀번호를 바꿀 수 있는 API가 필요했다. 마이페이지 화면은 있었지만 서버 API가 없어 동작하지 않았다는 PR 본문 근거가 있다. 이메일 인증 대신 현재 비밀번호 확인을 택한 이유도 본문에 명시돼 있다."
+  },
+  "BackEnd/66": {
+    "evidence_paths": [
+      "youth-guide-api/src/main/java/com/youthguide/api/user/controller/AccountRecoveryController.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/user/service/AccountRecoveryService.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/global/config/SecurityConfig.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/user/repository/MemberRepository.java",
+      "youth-guide-api/src/test/java/com/youthguide/api/user/service/AccountRecoveryServiceTest.java",
+      "youth-guide-api/src/test/java/com/youthguide/api/user/controller/AccountRecoveryControllerTest.java"
+    ],
+    "head_sha": "e91bcf7db09798bf1974e55cf3e41d0a743047b6",
+    "how": "계정 존재 여부와 무관하게 발송은 204를 반환하고 세션에 목적별 인증 상태를 저장한다. 재설정 인증은 1회 사용 후 삭제. 비밀번호 저장은 기존 updatePasswordHash를 재사용. 테스트 실행은 이 환경에서 확인되지 않았고 diff가 일부만 제공되어 Service 세부 로직은 검증 범위 밖이다.",
+    "model": "claude-haiku-5-5",
+    "partial": true,
+    "prompt_version": 2,
+    "updated_at": "2026-11-18T06:24:40Z",
+    "what": "아이디 찾기·비밀번호 재설정용 API 4개(인증번호 발송·확인, 아이디 조회, 비밀번호 재설정)와 Controller·Service·DTO·Purpose 추가, SecurityConfig 비로그인 허용, MemberRepository.findByEmailKey, 메일 발송 메서드 추가. 단위 테스트 17개 작성.",
+    "why": "회원가입 시 로그인하지 않은 사용자가 아이디·비밀번호를 잊었을 때 본인 확인 후 복구할 수단이 필요하다는 WBS 12.01 요구사항. PR 본문에 근거 명시."
+  },
+  "BackEnd/67": {
+    "evidence_paths": [
+      "youth-guide-api/src/main/java/com/youthguide/api/admin/service/NcsApiClient.java",
+      "youth-guide-api/src/test/java/com/youthguide/api/admin/service/NcsApiClientTest.java",
+      "youth-guide-api/docs/features/WBS-05-01-NCS-IMPORT.md"
+    ],
+    "head_sha": "1807709706c94906ec756ddfed8ad1d41814a790",
+    "how": "03 분기는 call() 파싱 직후 추가되어 기존 예외 경로를 보존함. 테스트는 NCS002 03 응답 후 calls=2 확인. 전체 수집 end-to-end 및 다른 오류 여부는 미검증이라 배포 후 확인 필요.",
+    "model": "claude-haiku-5-5",
+    "partial": false,
+    "prompt_version": 2,
+    "updated_at": "2026-11-19T05:28:36Z",
+    "what": "NcsApiClient.call()이 resultCode 03이면 빈 body를 반환해 하위 0건으로 처리하고, 00·03 외 코드는 실패 유지. NcsApiClientTest에 03 응답 시 수집 지속 테스트 추가, D19 결정 기록.",
+    "why": "NCS API가 하위 분류 없는 상위 코드 조회 시 resultCode=03 NODATA_ERROR를 반환해 미리보기(#2)가 전체 실패함. PR 본문과 운영 VM 실측 표로 근거 확인됨."
+  },
+  "BackEnd/68": {
+    "evidence_paths": [
+      "youth-guide-api/src/main/java/com/youthguide/api/user/controller/MyAccountController.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/user/domain/Member.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/user/dto/NicknameChangeRequest.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/user/service/MemberAccountService.java",
+      "youth-guide-api/src/test/java/com/youthguide/api/user/controller/MyAccountControllerTest.java",
+      "youth-guide-api/src/test/java/com/youthguide/api/user/service/MemberAccountServiceTest.java"
+    ],
+    "head_sha": "41fdb3354fc67f51c785b1ff4f3c012a6d8d2abf",
+    "how": "같은 닉네임 비교키면 변경 없이 200, 형식은 회원가입 정책 재사용, 세션 갱신 없음. 전체 diff가 아니라 일부만 제공되어 MemberInputPolicy·리포지토리 existsByNicknameKey 구현은 확인 불가. Gradle 테스트는 실행 안 됨(사용자 환경 필요).",
+    "model": "claude-haiku-5-5",
+    "partial": true,
+    "prompt_version": 2,
+    "updated_at": "2026-11-20T13:06:07Z",
+    "what": "PUT /api/v1/me/nickname API 추가: NicknameChangeRequest DTO, Member.changeNickname, MemberAccountService.changeNickname(사전 중복 확인+유니크 키 예외 변환), MyAccountController 엔드포인트, 단위 테스트 추가. DB 변경 없음.",
+    "why": "마이페이지에서 로그인한 회원이 닉네임을 바꿀 수 있도록 하는 것이 목적(WBS 12.07). PR 본문에 근거 명시됨."
+  },
+  "BackEnd/69": {
+    "evidence_paths": [
+      "youth-guide-api/src/main/java/com/youthguide/api/home/domain/RecommendReason.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/home/repository/CertificateRecommendQueryRepository.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/home/service/CertificateRecommendService.java",
+      "youth-guide-api/src/test/java/com/youthguide/api/home/service/CertificateRecommendServiceTest.java"
+    ],
+    "head_sha": "8ebb6daaa188b3c6e32717b27a167c32316f2e8f",
+    "how": "추천 후보를 사유별로 모아 점수를 합산해 정렬하고, 일정 자격증으로 부족분을 채운다. diff가 일부만 제공되어 쿼리 파일 전체와 테스트 결과는 확인하지 못함.",
+    "model": "claude-haiku-5-5",
+    "partial": true,
+    "prompt_version": 2,
+    "updated_at": "2026-11-25T07:17:14Z",
+    "what": "RecommendReason에 가중치(1000/500/100/10) 추가, CertificateRecommendService를 가중치 합산·등급·일정 순 정렬로 변경, 쿼리 저장소에 NCS 공유 자격증 조회 추가, 중직무분야 조회 제거, 관련 테스트 수정.",
+    "why": "홈 자격증 추천을 단계별 채우기에서 사유별 가중치 합산 정렬로 바꾸고, 직무 판단을 중직무분야에서 NCS 매핑으로 교체하려는 목적이 PR 본문에 명시됨."
+  },
+  "BackEnd/7": {
+    "evidence_paths": [
+      "youth-guide-api/src/main/java/com/youthguide/api/review/controller/CommunityPostCommandController.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/review/service/CommunityPostCommandService.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/review/repository/CommunityPostCommandRepository.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/global/exception/GlobalExceptionHandler.java",
+      "youth-guide-api/src/test/java/com/youthguide/api/review/service/CommunityPostDeleteServiceTest.java"
+    ],
+    "head_sha": "297de28f26afa5dc28118a2b5f22dad79a954dda",
+    "how": "잠금 조회 후 작성자·version을 검증하고 like→metric→report→post 순서로 삭제하며 @Transactional 경계에서 처리한다. diff가 일부만 제공되어 Service·Repository 본문과 실제 DB 동작은 확인하지 못했고, 실제 MySQL 삭제·롤백은 검증되지 않았다.",
+    "model": "claude-haiku-5-5",
+    "partial": true,
+    "prompt_version": 2,
+    "updated_at": "2026-10-12T01:44:28Z",
+    "what": "DELETE /api/v1/community/posts/{postId} API, 작성자 검증, X-Expected-Post-Version 헤더 검증, 연관 행 선삭제 후 게시글 삭제, 공통 오류 매핑(400/403/404/409)을 구현했다. 기여는 Controller·Service·Repository와 GlobalExceptionHandler, 관련 테스트 및 문서 갱신이다.",
+    "why": "시험후기 게시글 삭제 기능과 연관 데이터(좋아요·조회수 metric·신고) 정리를 위해 작성자 본인 확인 및 version 충돌 방지가 필요하다는 목적이 PR 본문에 명시되어 있다."
+  },
+  "BackEnd/70": {
+    "evidence_paths": [
+      "youth-guide-api/src/main/java/com/youthguide/api/certificate/repository/CertificateRepository.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/certificate/service/CertificateListService.java"
+    ],
+    "head_sha": "807cc8d04a247c843af950bfe1d9c21ab9c17510",
+    "how": "Repository 쿼리에서 CASE로 순위를 매기고 displayName, id 순으로 정렬. 다만 service의 searchByDisplayName 호출 줄에 PageRequest.of(page, PAGE_SIZE)가 있어 기존 pageable 변수가 무시되는 등 page/size 처리 일관성은 diff만으로 확인 불가. countQuery는 정렬 무관하므로 정상. diff 일부만 제공되어 다른 호출부 영향은 확인 불가.",
+    "model": "claude-haiku-5-5",
+    "partial": false,
+    "prompt_version": 2,
+    "updated_at": "2026-11-26T19:23:40Z",
+    "what": "검색어 정확일치→접두일치→포함 순, 동일 그룹 내 이름순으로 정렬하도록 CertificateRepository.searchByDisplayName에 ORDER BY CASE를 추가하고 exact 파라미터를 받도록 변경. CertificateListService는 검색 시 정렬 없는 PageRequest를 전달하도록 수정.",
+    "why": "PR 본문에 '정보' 검색 시 '공간정보…'가 '정보처리기사'보다 먼저 나오는 문제가 명시되어 있어 정렬 개선의 동기는 확인됨. 홈 자동완성과 정렬 규칙을 맞추려는 목적도 기재됨."
+  },
+  "BackEnd/71": {
+    "evidence_paths": [
+      "youth-guide-api/src/main/java/com/youthguide/api/admin/service/WorknetLodClient.java",
+      "youth-guide-api/src/test/java/com/youthguide/api/admin/service/WorknetLodClientTest.java",
+      "youth-guide-api/docs/features/WBS-05-01-NCS-IMPORT.md"
+    ],
+    "head_sha": "1c18aeda19a18c7d826191c697c4798535e08ede",
+    "how": "get()이 NotFound·HttpServerErrorException을 잡아 sleeper로 대기 후 재호출, 재시도 소진 시 재던짐. 운영 빈은 @Autowired 공개 생성자로 sleep 기본값 사용. API·DB·화면 변경 없음. 단위 테스트는 통과 확인됐으나 실제 LOD로 전체 수집 end-to-end는 미검증, 15초 넘는 404 구간에는 여전히 실패 가능.",
+    "model": "claude-haiku-5-5",
+    "partial": false,
+    "prompt_version": 2,
+    "updated_at": "2026-11-21T13:50:15Z",
+    "what": "WorknetLodClient에 404·5xx 재시도(1·2·4·8초, 최대 5회) 추가, 끝까지 실패 시 마지막 예외 그대로 던짐, 그 밖의 4xx는 재시도 없음. 대기 함수를 생성자로 주입 가능하게 해 테스트에서 실제로 쉬지 않도록 함. 테스트 3개와 결정 D20 추가.",
+    "why": "운영 매핑 미리보기가 워크넷 LOD의 간헐적 404 에러 페이지로 매번 실패(#5·#6·#7). 자격증 약 600개를 연속 호출하는데 재시도가 없어 한 번의 404로 수집 전체가 실패. 운영·로컬 양쪽에서 같은 주소·헤더로 200과 404가 섞여 나옴을 확인."
+  },
+  "BackEnd/72": {
+    "evidence_paths": [
+      "youth-guide-api/docs/TERMS-PRIVACY-DRAFT.md"
+    ],
+    "head_sha": "f41c9faf82c63facf1134fdd4ff6e1ec7aca5a18",
+    "how": "문서 자체만 변경되며 실행 코드는 없다. 다만 문서가 전제하는 서버 검사(만 14세, 접속 기록 보관, 관리자 조회 기록)가 현재 코드에 없음을 명시하고 있어 구현과 공개 시점을 맞춰야 한다. 제공된 diff는 일부만 포함되어 전체 문서 내용과 실제 이력 커밋 범위는 이 분석에서 확인하지 못했다.",
+    "model": "claude-haiku-5-5",
+    "partial": true,
+    "prompt_version": 2,
+    "updated_at": "2026-11-29T13:20:01Z",
+    "what": "약관 전문, 가입 동의 화면, 수집 항목별 근거, 개인정보처리방침(위탁·국외 이전 표 포함), 법령 검토 메모와 남은 개발·확인 과제를 담은 문서 1개(TERMS-PRIVACY-DRAFT.md)를 추가했다. 코드 변경은 포함되지 않고 문서만 변경되었다.",
+    "why": "회원가입 약관·개인정보 동의·처리방침 초안을 팀 확인용으로 정리하고, 11/21·11/24 회의와 PR #74~#79 결정을 반영하기 위함이다. 공개 전 법률 검토 필요성이 명시되어 있다."
+  },
+  "BackEnd/73": {
+    "evidence_paths": [
+      ".github/workflows/deploy.yml"
+    ],
+    "head_sha": "f2463e01f4789653a7526f1f2d3c81055b27eaeb",
+    "how": "SITE_ADDRESS 설정과 무관하게 앱 상태만 확인하는 구조. wget 종료코드로 성공을 판정하며 HTTP 상태 코드 세부값은 로그에 남지 않음. 실제 배포 실행 결과는 diff만으로 확인 불가.",
+    "model": "claude-haiku-5-5",
+    "partial": false,
+    "prompt_version": 2,
+    "updated_at": "2026-11-23T17:17:14Z",
+    "what": "deploy.yml health check만 수정: Caddy 컨테이너 안에서 http://app:8080을 wget으로 호출하도록 변경. 재시도 30회×5초와 실패 시 앱 로그 출력은 유지.",
+    "why": "health check가 http://localhost를 호출해 HTTPS 전환 후 Caddy의 308 리다이렉트를 실패로 판정함. 앱은 정상 기동됨(PR 본문 근거)."
+  },
+  "BackEnd/74": {
+    "evidence_paths": [
+      "youth-guide-api/build.gradle",
+      "youth-guide-api/src/main/java/com/youthguide/api/global/config/SecurityConfig.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/global/config/SocialLoginProperties.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/global/security/SessionLoginHandler.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/global/security/SocialLoginFailureHandler.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/global/exception/ErrorCode.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/user/social/SocialClientRegistrations.java",
+      "youth-guide-api/src/main/resources/db/migration/V18__create_member_social_account.sql",
+      "youth-guide-api/src/test/java/com/youthguide/api/global/security/SocialLoginSecurityTest.java"
+    ],
+    "head_sha": "0b10eb97eb4249861ccedce1f7b9283d97f85b57",
+    "how": "SecurityConfig가 키가 있는 서비스만 oauth2Login에 등록하고, 성공 처리에서 SessionLoginHandler.loginAs로 아이디 로그인과 같은 LoginMember 세션을 만든다. 제공된 diff는 일부 파일(서비스·컨트롤러 본체, 테스트 대부분)이 잘려 있어 실제 가입 로직과 예외 처리 동작은 이 범위에서 끝까지 검증할 수 없다. 실제 세 서비스 로그인은 확인되지 않았다.",
+    "model": "claude-haiku-5-5",
+    "partial": true,
+    "prompt_version": 2,
+    "updated_at": "2026-11-24T09:24:22Z",
+    "what": "카카오·네이버·구글 소셜 로그인 시작·콜백 설정, 켜진 서비스 목록·가입 대기·소셜 가입 API, 소셜 연결용 member_social_account(V18) 마이그레이션, /api/v1/me에 socialProvider·hasPassword 추가를 구현했다. SocialClientRegistrations·SocialProfileParser 등 작성자 기여가 diff에서 확인된다.",
+    "why": "소셜 계정으로 가입·로그인하려는 요구에서 시작했다(팀 회의 2026-11-24 결정: 기존 가입 화면 재사용, 아이디·비밀번호 없는 소셜 회원 A안, 세 서비스 동시 구현). 이메일 인증을 생략할 수 있는 조건도 PR 본문에 명시돼 있다."
+  },
+  "BackEnd/75": {
+    "evidence_paths": [
+      "youth-guide-api/src/main/java/com/youthguide/api/user/service/MemberWithdrawalService.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/user/controller/MemberWithdrawalController.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/global/security/WithdrawnMemberSessionFilter.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/global/config/SecurityConfig.java",
+      "youth-guide-api/src/main/resources/db/migration/V19__add_member_withdrawn_at.sql",
+      "youth-guide-api/src/main/java/com/youthguide/api/global/security/SocialLoginSuccessHandler.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/global/security/SocialLoginFailureHandler.java",
+      "youth-guide-api/src/test/java/com/youthguide/api/user/service/MemberWithdrawalServiceTest.java"
+    ],
+    "head_sha": "0d7c18868d8e4cdc52632585f4bd2beae5070fb8",
+    "how": "member 행은 익명화해 유지하고 개인 정보 관련 테이블 행을 삭제하며, WithdrawnMemberSessionFilter가 요청마다 withdrawn_at을 확인해 다른 기기 세션을 끊음. 소셜 재인증 분기는 Success/FailureHandler에 추가됨. 슬라이스·MySQL 테스트는 미실행, diff 일부만 제공되어 서비스 구현 전체는 확인 불가.",
+    "model": "claude-haiku-5-5",
+    "partial": true,
+    "prompt_version": 2,
+    "updated_at": "2026-11-26T02:47:58Z",
+    "what": "DELETE /api/v1/me 탈퇴 API, 소셜 재인증 시작 API, V19(member.withdrawn_at), 탈퇴 서비스·컨트롤러·세션 필터·재인증 성공/실패 처리와 단위 테스트를 추가함.",
+    "why": "회원 탈퇴 요구(약관 제12조: 본인 확인, 개인정보 삭제, 글은 탈퇴한 회원으로 유지)와 소셜 회원 재인증 필요성이 PR 본문·WBS 문서에 명시되어 있음."
+  },
+  "BackEnd/76": {
+    "evidence_paths": [
+      "youth-guide-api/src/main/java/com/youthguide/api/review/domain/CommunityPost.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/review/repository/CommunityPostCommandRepository.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/global/exception/ErrorCode.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/global/exception/GlobalExceptionHandler.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/review/dto/CommunityPostAuthorResponse.java"
+    ],
+    "head_sha": "c5a7254851db35cc4cfd4fe0dafdf61bbb66ffd6",
+    "how": "후기 작성 시 생년월일로 연령대를 저장하고 조회 쿼리에서 작성자 공개 설정으로 표시를 가린다. 제공된 diff는 일부뿐이라 서비스·컨트롤러 본문과 V20 SQL은 확인하지 못했다. MySQL 테스트는 실행되지 않았다.",
+    "model": "claude-haiku-5-5",
+    "partial": true,
+    "prompt_version": 2,
+    "updated_at": "2026-11-26T19:34:26Z",
+    "what": "프로필 사진 PUT·GET·DELETE, 연령대 공개 토글 API와 후기 작성자 ageBand 응답 필드를 추가했다. 사진은 DB 테이블에 저장하고 형식은 파일 시그니처로 판별하며, V20 마이그레이션을 포함한다.",
+    "why": "마이페이지에서 프로필 사진을 올리고 시험 후기에 연령대 표시 여부를 고르려는 WBS 12.07 요구를 반영했다. 근거는 PR 본문의 11/21 회의 결정과 사용자 요청이다."
+  },
+  "BackEnd/77": {
+    "evidence_paths": [
+      "youth-guide-api/src/main/java/com/youthguide/api/review/controller/CommunityAuthorImageController.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/review/service/CommunityAuthorImageService.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/review/repository/CommunityPostQueryRepository.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/review/repository/CommunityPostCommentQueryRepository.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/global/config/SecurityConfig.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/review/service/CommunityPostCommentQueryService.java"
+    ],
+    "head_sha": "21242228093d9b8d12b5f3c3246f65d6fd15c533",
+    "how": "EXISTS 서브쿼리로 사진 여부를 계산하고, 삭제된 댓글은 false로 처리한다. 작성자 번호는 노출하지 않으며 숨김·신고 글은 404로 막는다. diff가 일부만 제공돼 테스트 실행 결과와 나머지 파일 세부는 확인하지 못했다.",
+    "model": "claude-haiku-5-5",
+    "partial": true,
+    "prompt_version": 2,
+    "updated_at": "2026-11-29T16:49:57Z",
+    "what": "후기 목록·상세 author에 hasProfileImage, 댓글·답글에 authorHasProfileImage를 추가하고, 글·댓글 번호로 작성자 사진을 조회하는 두 API와 공개 경로 등록을 구현했다. 서비스·repository·컨트롤러가 함께 바뀌었다.",
+    "why": "시험 후기·댓글에 작성자 프로필 사진을 보여주기 위해 응답 필드와 조회 API를 추가했다는 목적이 PR 본문에 명시돼 있다. 기존 #76 API가 본인 사진만 조회 가능해 다른 회원 후기에 기본 이미지만 나왔다는 문제도 기술돼 있다."
+  },
+  "BackEnd/78": {
+    "evidence_paths": [
+      "youth-guide-api/src/main/java/com/youthguide/api/review/repository/CommunityPostQueryRepository.java",
+      "youth-guide-api/src/test/java/com/youthguide/api/user/repository/ProfileImageAgeBandMySqlTest.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/user/service/MemberAgeBandService.java",
+      "youth-guide-api/docs/features/WBS-12-07-PROFILE-IMAGE-AGE-BAND.md"
+    ],
+    "head_sha": "d9f2f85fcd301727d6b266838f8b14b41237fd0e",
+    "how": "viewerMemberId가 null이면 EXISTS가 거짓이 되어 비회원에게 연령대가 null로 나간다. 테스트는 공개 조합 4가지를 검증하지만 MySQL 전용 환경이 필요해 실행 결과는 PR에 확인되지 않음. diff 일부만 제공되어 findMyDetail 변경이 본문 설명(내 글 미변경)과 일치하는지는 확인 불가. 자세한 차이는 이 diff만으로 단정하기 어려움.",
+    "model": "claude-haiku-5-5",
+    "partial": false,
+    "prompt_version": 2,
+    "updated_at": "2026-11-29T12:29:32Z",
+    "what": "후기 목록(findPage)·상세(findDetail) 쿼리의 authorAgeBand 식에 보는 사람의 age_band_public 공개 여부를 EXISTS 조건으로 추가. 내 글 목록·상세(findMyDetail)도 같은 식으로 바뀌었으나 본문은 내 글은 바꾸지 않았다고 기술.",
+    "why": "시험 후기 연령대가 작성자가 공개만 켜면 누구에게나 보였던 문제를 고치기 위함. PR 본문에 서로 공개한 회원끼리만 보이게 한다는 목적이 명시되어 있고, 2026-11-29 사용자 결정(D7)도 문서에 기록됨."
+  },
+  "BackEnd/79": {
+    "evidence_paths": [
+      "youth-guide-api/src/main/java/com/youthguide/api/user/domain/ImageMetadataStripper.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/user/domain/ProfileImageType.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/user/service/ProfileImageService.java",
+      "youth-guide-api/src/test/java/com/youthguide/api/user/domain/ImageMetadataStripperTest.java",
+      "youth-guide-api/src/test/java/com/youthguide/api/user/service/ProfileImageServiceTest.java"
+    ],
+    "head_sha": "0cd4cfbca1e5b62b7cffd8919ecfecc4d6278900",
+    "how": "픽셀은 재인코딩하지 않고 세그먼트·청크 단위로 복사·생략한다. 구조가 깨진 파일은 IllegalArgumentException을 BusinessException(400 또는 404)으로 변환한다. get이 메서드 시그니처를 유지해 #77 쪽 코드 변경 없이 제거된 사본이 나간다. 실제 휴대폰 사진으로 GPS 제거를 검증하지 않았고, DB 원본의 위치 정보는 내보낼 때만 지워져 남아 있다.",
+    "model": "claude-haiku-5-5",
+    "partial": true,
+    "prompt_version": 2,
+    "updated_at": "2026-11-29T16:37:00Z",
+    "what": "ImageMetadataStripper를 추가해 JPEG Exif·XMP·IPTC·주석, PNG 텍스트 청크, WebP EXIF·XMP를 제거하고 JPEG 방향만 최소 Exif로 남긴다. ProfileImageService는 저장 시(upload)와 내보내기 시(get) 모두 제거를 적용한다.",
+    "why": "프로필 사진이 비회원에게도 공개되는데 휴대폰 사진에는 촬영 위치(GPS) 등 메타데이터가 있어 집 위치 같은 정보가 노출될 수 있다는 문제를 해결하려는 PR이다. #77 병합 전 필요하다고 명시."
+  },
+  "BackEnd/8": {
+    "evidence_paths": [
+      "youth-guide-api/src/main/java/com/youthguide/api/review/controller/CommunityPostCommandController.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/review/service/CommunityPostCommandService.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/review/repository/CommunityPostCommandRepository.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/review/dto/CommunityPostLikeResponse.java",
+      "youth-guide-api/src/test/java/com/youthguide/api/review/service/CommunityPostLikeServiceTest.java"
+    ],
+    "head_sha": "5e211106ff699d835b91229cd635ae294f19483e",
+    "how": "LoginMember로 회원을 식별하고 EXAM_REVIEW 게시글을 잠근 뒤 복합키 존재 여부로 분기해 DML을 실행하고 같은 트랜잭션에서 count를 반환한다. 기존 목록·상세 쿼리는 수정되지 않았다. diff가 일부만 제공되어 Service·Repository 세부 구현은 검증 범위 밖이며, 실제 MySQL 통합 검증은 수행되지 않았다는 기록이 있다.",
+    "model": "claude-haiku-5-5",
+    "partial": true,
+    "prompt_version": 2,
+    "updated_at": "2026-10-12T01:56:08Z",
+    "what": "PUT·DELETE /api/v1/community/posts/{postId}/likes/me 엔드포인트, 게시글 PESSIMISTIC_WRITE 잠금, community_post_like 조건부 INSERT·DELETE, 현재 COUNT 응답(CommunityPostLikeResponse)을 기존 명령 계층에 추가했다.",
+    "why": "시험후기 게시글에 로그인 사용자가 좋아요를 등록·취소하고 현재 집계를 받을 API가 필요하다는 요구가 PR 본문에 명시되어 있다. 반복 요청에도 같은 상태를 유지하도록 멱등 처리와 중복 방지가 목적이다."
+  },
+  "BackEnd/80": {
+    "evidence_paths": [
+      "youth-guide-api/src/main/java/com/youthguide/api/terms/service/TermsService.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/terms/controller/TermsController.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/terms/repository/MemberTermsAgreementRepository.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/global/config/SecurityConfig.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/global/exception/ErrorCode.java",
+      "youth-guide-api/src/main/resources/db/migration/V21__create_terms_agreement.sql"
+    ],
+    "head_sha": "f246d230fac7525cbdc751840a247437915d675e",
+    "how": "TermsService가 종류별 시행일 기준 최신 버전을 골라 동의 대상만 검증하고 저장함. SecurityConfig에서 terms 조회를 공개 처리. V21은 MySQL 실제 적용 미확인, 제공된 diff 범위 밖 코드 검토 한계 있음.",
+    "model": "claude-haiku-5-5",
+    "partial": true,
+    "prompt_version": 2,
+    "updated_at": "2026-11-29T13:48:49Z",
+    "what": "terms_document·member_terms_agreement 테이블(V21), GET /api/v1/terms/current, 가입 요청 agreedTermsIds 검증·저장, 탈퇴 시 동의 삭제, 관련 오류코드와 테스트가 추가됨. 일부 diff만 제공되어 MemberService 등 세부는 확인 불가.",
+    "why": "약관 동의를 어느 버전에 언제 했는지 저장해야 하는 요구(WBS 06.03)가 PR 본문과 기능 문서에 명시되어 있음. 필수 약관 누락 시 가입 거절, 탈퇴 시 동의 기록 삭제가 목적."
+  },
+  "BackEnd/9": {
+    "evidence_paths": [
+      "youth-guide-api/src/main/java/com/youthguide/api/review/service/CommunityPostCommentCommandService.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/review/service/CommunityPostCommentQueryService.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/review/domain/CommunityPostComment.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/review/controller/CommunityPostCommentController.java",
+      "youth-guide-api/src/main/resources/db/migration/V1__create_community_post_comment.sql",
+      "youth-guide-api/src/main/java/com/youthguide/api/review/service/CommunityPostCommandService.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/review/repository/CommunityPostCommentQueryRepository.java"
+    ],
+    "head_sha": "a03cc5c3f26ba5bff26a3a935f53ed3e01e0d3ae",
+    "how": "CommunityPostCommentCommandService가 EXAM_REVIEW 게시글을 잠그고 대상 댓글을 검증해 parent_comment_id를 root로, reply_to_comment_id를 실제 대상으로 저장한다. 수정·삭제는 @Version과 요청 version을 함께 확인하며, 삭제는 자식 대댓글 유무에 따라 물리 삭제 또는 tombstone 처리한다. 실제 MySQL 적용과 FK·잠금 동작은 diff만으로 확인할 수 없어 미검증이다. 제공된 diff가 일부이므로 Controller·Repository 세부 구현은 한계가 있다.",
+    "model": "claude-haiku-5-5",
+    "partial": true,
+    "prompt_version": 2,
+    "updated_at": "2026-10-17T12:11:54Z",
+    "what": "댓글 조회·작성·대댓글 작성·수정·삭제 API와 CommunityPostComment 엔티티, 최상위 기준 페이징 및 대댓글 일괄 조회, commentCount 집계, 게시글 삭제 시 댓글 정리, V1 Flyway migration을 추가했다. 대댓글은 root 아래 1단계로 평탄화해 저장한다.",
+    "why": "시험후기 게시글에 댓글과 1단계 대댓글을 달 수 있도록 하고, 댓글 수를 게시글 응답에 노출하기 위한 목적이다. 요구 정책(255자 제한, 비로그인 조회, 본인 권한, 삭제 정책)이 PR 본문에 명시되어 있다."
+  },
+  "FrontEnd/1": {
+    "evidence_paths": [
+      "youth_guide/package.json",
+      "youth_guide/vite.config.js",
+      "youth_guide/.oxlintrc.json",
+      "youth_guide/src/main.jsx",
+      "youth_guide/src/App.jsx",
+      "youth_guide/src/components/Layout.jsx",
+      "youth_guide/src/pages/Home.jsx",
+      "youth_guide/src/pages/Login.jsx",
+      "youth_guide/src/pages/ReviewList.jsx"
+    ],
+    "head_sha": "b682110ff0e4f2023e7d6102e86e9f3fc80593de",
+    "how": "package.json 기준 React 19, react-router-dom 기반 라우팅, Vite 빌드, Oxlint 린트 구성. diff는 일부만 제공되어 페이지 내부 로직, 인증 처리, 데이터 연동 방식은 확인 불가. 실행이나 빌드 결과도 검증되지 않음.",
+    "model": "claude-haiku-5-5",
+    "partial": true,
+    "prompt_version": 2,
+    "updated_at": "2026-09-27T20:07:29Z",
+    "what": "Vite+React 기반 youth_guide 프로젝트 전체를 신규 추가함. 설정 파일(.gitignore, .oxlintrc.json, vite.config.js, package.json), 진입점(index.html, main.jsx, App.jsx), 페이지(Home, Login, SignUp, ReviewList, ReviewDetail, ReviewWrite, CertificationDetail), 공통 Layout, 스타일과 에셋이 포함됨.",
+    "why": "PR 본문이 비어 있고 커밋 메시지도 없어 도입 목적을 확인할 근거가 부족하다. 다만 신규 프로젝트 추가 PR로 보이며 구체적 문제 설명은 확인되지 않아 동기 근거 부족."
+  },
+  "FrontEnd/10": {
+    "evidence_paths": [
+      "youth_guide/src/pages/FirstLogin.jsx",
+      "youth_guide/src/api/onboarding.js",
+      "youth_guide/src/styles/FirstLogin.css",
+      "youth_guide/src/App.jsx"
+    ],
+    "head_sha": "633c8efb7f2acde9194492c1e375e4204c136cd8",
+    "how": "FirstLogin.jsx에서 단계 상태를 유지하고, 취득 자격증은 팝업 확인 시에만 목록에 반영한다. api/onboarding.js의 조회·저장 함수는 미구현 상태로 두며 fetch는 호출하지 않는다. diff가 일부만 제공되어 FirstLogin.jsx 전체 로직과 App.jsx 라우팅 변경 효과는 확인하지 못했다.",
+    "model": "claude-haiku-5-5",
+    "partial": true,
+    "prompt_version": 2,
+    "updated_at": "2026-10-16T17:41:39Z",
+    "what": "온보딩 단계를 현재 직무·관심 직무·취득 자격증·관심 자격증 순으로 구성했다. 직무 행 전체 클릭 선택, 취득일 팝업, 단계 간 선택 상태 유지, 버튼·검색창 간격을 조정했다. 온보딩 API 연결 함수는 요청 없이 NOT_IMPLEMENTED를 반환하도록 onboarding.js에 분리했다.",
+    "why": "PR 본문에 따르면 최초 로그인 온보딩 화면의 UI 개선과 추후 백엔드 API 연동 구조 준비가 목적이다. 백엔드 명세가 확정되지 않아 저장 요청은 보내지 않는다. 관련 이슈는 없다."
+  },
+  "FrontEnd/11": {
+    "evidence_paths": [
+      "youth_guide/src/App.jsx",
+      "youth_guide/src/components/Header.jsx",
+      "youth_guide/src/data/certifications.js",
+      "youth_guide/src/pages/certification/CertificationList.jsx",
+      "youth_guide/src/pages/certification/CertificationDetail.jsx",
+      "youth_guide/src/pages/auth/SignUp.jsx"
+    ],
+    "head_sha": "179428404750cb7093c03dbee5783e91a1544fb6",
+    "how": "Header는 useSearchParams로 q 파라미터를 읽고 submit 시 navigate한다. List는 q 기준 필터와 6건 단위 페이지네이션을, Detail은 certId로 데이터를 조회한다. 제공된 diff가 일부만이라 CSS·Layout 등 나머지 파일 효과는 확인 불가. 목록 항목 렌더링 끝부분이 잘려 있어 전체 검증 불가.",
+    "model": "claude-haiku-5-5",
+    "partial": true,
+    "prompt_version": 2,
+    "updated_at": "2026-10-24T14:09:37Z",
+    "what": "자격증 임시 데이터(data/certifications.js) 추가, CertificationList·CertificationDetail 페이지 구현, Header 검색어를 /certifications?q= 로 연결, pages를 auth·home·certification·review·mypage·onboarding으로 분리하고 import 경로 수정, 회원가입 성별 항목 제거.",
+    "why": "PR 본문에 따르면 홈 검색 결과 목록과 상세 페이지 UI 구현 및 pages 폴더를 기능 단위로 묶는 구조 리팩토링이 목적이다. 그 외 구체적 문제 제기는 확인되지 않아 세부 동기는 근거 부족."
+  },
+  "FrontEnd/12": {
+    "evidence_paths": [
+      "youth_guide/src/pages/review/ReviewDetail.jsx",
+      "youth_guide/src/utils/authStore.js",
+      "youth_guide/src/utils/reviewPolicyStore.js",
+      "youth_guide/src/utils/reviewStore.js",
+      "youth_guide/src/App.jsx",
+      "youth_guide/package.json"
+    ],
+    "head_sha": "24387d97a65ba55c148cc35165ff2b72052dbeb2",
+    "how": "상태는 reviewStore의 로컬 데이터와 mock 정책 저장소에 저장되며 API 호출 위치는 TODO로 표시됨. 삭제된 댓글은 답글이 남아 있을 때만 '삭제된 댓글입니다.'로 유지됨. diff가 일부만 제공되어 신고 모달 등 나머지 렌더링과 CSS 변경의 동작은 확인하지 못함.",
+    "model": "claude-haiku-5-5",
+    "partial": true,
+    "prompt_version": 2,
+    "updated_at": "2026-10-26T08:45:46Z",
+    "what": "ReviewDetail.jsx에 댓글 작성·수정·삭제, 1단계 대댓글(@닉네임 자동입력), 조회수 1인1회, 좋아요 토글, 신고 흐름을 구현하고 authStore·reviewPolicyStore·reviewStore 및 App.jsx 수정 경로를 추가함.",
+    "why": "시험후기 상세 화면에 비로그인 조회, 댓글·대댓글, 조회수, 좋아요, 신고 정책을 적용하되 로그인·후기 API가 없어 localStorage 기반 mock으로 동작시키려는 목적이 PR 본문에 명시되어 있음."
+  },
+  "FrontEnd/13": {
+    "evidence_paths": [
+      "youth_guide/src/pages/onboarding/FirstLogin.jsx",
+      "youth_guide/src/styles/FirstLogin.css",
+      "youth_guide/src/styles/Login.css",
+      "youth_guide/src/styles/FindId.css",
+      "youth_guide/src/styles/FindPassword.css",
+      "youth_guide/src/styles/ChangeId.css",
+      "youth_guide/src/styles/ChangePassword.css",
+      "ai_team_docs/docs/worklogs/firstlogin-browse-001__jb__20261015T044220Z.md",
+      "ai_team_docs/docs/worklogs/firstlogin-cert-toggle-001__jb__20261015T150015Z.md"
+    ],
+    "head_sha": "ea6a3293cd14ffd52bfc159beb4e9c7d56c28f6e",
+    "how": "FirstLogin.jsx의 LevelBrowser와 관련 CSS가 분류 탐색과 선택 상태를 담당하며, 현재 직무와 관심 직무의 선택은 독립 상태로 관리된다. 직무 소분류 데이터는 없고 자격증은 목업이며 API는 호출하지 않는다. 제공된 diff가 일부뿐이라 FirstLogin.jsx의 전체 상태 로직은 확인 범위 밖이다.",
+    "model": "claude-haiku-5-5",
+    "partial": true,
+    "prompt_version": 2,
+    "updated_at": "2026-10-25T16:52:24Z",
+    "what": "온보딩 직무 선택을 3단 분류 구조로 바꾸고, 선택된 자격증 버튼을 회색 취소로 구분하며 상세보기를 제거했다. 인증 화면 5종의 빈 세로 스크롤도 CSS로 줄였다. 로고 연결, 취득 자격증 날짜 모달, 최초 로그인 네 단계의 검색 제거도 포함된다.",
+    "why": "PR 본문에 따르면 NCS 분류체계에 맞춰 직무 선택을 대분류·중분류·소분류로 바꾸고, 자격증 카드의 사용성(상태별 취소 버튼, 상세보기 제거)과 불필요한 스크롤을 개선하려는 목적이다. 관련 이슈는 없다."
+  },
+  "FrontEnd/14": {
+    "evidence_paths": [
+      "youth_guide/src/pages/admin/api/index.js",
+      "youth_guide/src/pages/admin/labels.js",
+      "youth_guide/src/pages/admin/live/hooks.js",
+      "youth_guide/src/pages/admin/live/ReportsPage.jsx",
+      "youth_guide/src/pages/admin/live/MembersPage.jsx",
+      "youth_guide/src/pages/admin/live/ImportsPage.jsx",
+      "youth_guide/src/pages/admin/live/AuditPage.jsx",
+      "youth_guide/src/pages/admin/live/OverviewPage.jsx",
+      "youth_guide/src/pages/admin/live/CertificatesPage.jsx",
+      "youth_guide/src/App.jsx",
+      "youth_guide/src/pages/admin/AdminApp.jsx"
+    ],
+    "head_sha": "f041188ddf18becf1153db27d49a62341f0efbc3",
+    "how": "api/index.js가 기존 apiRequest로 세션·CSRF를 처리하고, live 화면들이 useQuery·useFilters 훅으로 늦은 응답 무시와 URL 필터 유지를 수행한다. 데이터 수집의 수집 성공→반영 경로는 Q-Net 키 부재로 실서버 미검증이며, 제공된 diff가 일부뿐이라 전체 구현 확인에는 한계가 있다.",
+    "model": "claude-haiku-5-5",
+    "partial": true,
+    "prompt_version": 2,
+    "updated_at": "2026-11-08T03:02:45Z",
+    "what": "관리자 페이지(/admin/*) 6개 메뉴(개요·신고·회원·자격증·데이터 수집·운영 기록)를 실제 /api/v1/admin API에 연결하고, 권한 확인(401/403)·409 충돌 재조회·쓰기 재전송 금지 등 공통 처리를 추가했다. 근거: admin/live 화면 파일과 api/index.js, adminModel 관련 변경.",
+    "why": "관리자 메뉴가 가상 데이터·메모리 저장소에 머물러 있어, 백엔드 develop에 병합된 관리자 API를 실제로 연결하기 위해 작업했다. 근거: PR 본문의 목적 및 가상 데이터 화면 삭제 설명."
+  },
+  "FrontEnd/15": {
+    "evidence_paths": [
+      "youth_guide/src/pages/mypage/MyPage.jsx",
+      "youth_guide/src/styles/MyPage.css"
+    ],
+    "head_sha": "e8c920bb411bb86db8c4fe17982bd97220679663",
+    "how": "IntersectionObserver로 섹션 가시성을 감지해 활성 메뉴를 바꾸고, 관심·취득 목록은 useState 필터로 로컬 제거한다. 후기는 getReviews를 현재 사용자 id로 거르며 서버 연동은 아직 없다. 제공된 diff가 일부라 CSS 전체와 실제 라우트 연결 여부는 확인하지 못했다.",
+    "model": "claude-haiku-5-5",
+    "partial": true,
+    "prompt_version": 2,
+    "updated_at": "2026-10-30T09:12:05Z",
+    "what": "회원정보 표시, 관심·취득 자격증 임시 목록(화면 내 해제·취소), 로컬 후기 기반 내가 쓴 글 섹션, 스크롤 연동 왼쪽 메뉴 하이라이트를 MyPage.jsx에 구현했고 MyPage.css로 스타일을 추가했다.",
+    "why": "PR 본문에 따르면 마이페이지를 실제 화면으로 구현하기 위한 작업이며, 백엔드 API가 없어 임시 데이터로 채웠다는 목적이 명시되어 있다."
+  },
+  "FrontEnd/16": {
+    "evidence_paths": [
+      "youth_guide/src/styles/tokens.css",
+      "youth_guide/src/index.css",
+      "youth_guide/src/pages/auth/Login.jsx",
+      "youth_guide/src/pages/auth/SignUp.jsx",
+      "youth_guide/src/pages/auth/FindId.jsx",
+      "youth_guide/src/pages/auth/FindPassword.jsx",
+      "youth_guide/src/pages/onboarding/FirstLogin.jsx",
+      "youth_guide/src/pages/home/Home.jsx",
+      "youth_guide/src/components/Header.jsx"
+    ],
+    "head_sha": "db9976f18a4b1fe25ff5bbf69d85abbd7d433412",
+    "how": "색상·글꼴은 CSS 변수와 화면별 스타일을 수정했고 기능·API 로직은 유지되었다. diff가 일부만 제공되어 화면별 JSX 변경 전체는 확인할 수 없으며 기능 동작은 미검증이다.",
+    "model": "claude-haiku-5-5",
+    "partial": true,
+    "prompt_version": 2,
+    "updated_at": "2026-10-30T10:36:17Z",
+    "what": "공통 토큰(tokens.css)과 Pretendard/빗썸고딕 글꼴, 틸→스카이 색상 교체, 홈·로그인·회원가입·아이디/비밀번호 찾기·온보딩 화면 레이아웃 변경, 관심 자격증 단계 상세보기 링크 제거가 포함된다.",
+    "why": "PR 본문에 따르면 공통 글꼴·색상 체계 정리와 홈·인증·온보딩 화면의 UI 일관성 개선이 목적이다. 관심 자격증 단계의 상세보기 링크 제거 이유는 본문에 명시되어 있지 않다."
+  },
+  "FrontEnd/17": {
+    "evidence_paths": [
+      "youth_guide/src/styles/MyPage.css"
+    ],
+    "head_sha": "c78ed0b1c6840b1f63c493ede8847efca61f70d2",
+    "how": "CSS 변수 참조로 전역 토큰 연결. 토큰 정의가 tokens.css에 실제 존재하는지는 제공 diff에 없어 확인 불가. 일부 색(#cfe0ff 등)은 여전히 하드코딩되어 완전한 토큰화는 아님. diff는 CSS만 포함되어 JSX 동작 변경은 판단 불가.",
+    "model": "claude-haiku-5-5",
+    "partial": false,
+    "prompt_version": 2,
+    "updated_at": "2026-10-31T22:34:48Z",
+    "what": "MyPage.css에서 하드코딩된 색상 대부분을 --color-primary 등 전역 토큰 var()로 교체하고 일부 색은 새 팔레트 값으로 변경. 레이아웃·섹션 구조 자체는 CSS 변경에 포함되지 않음.",
+    "why": "PR 본문에 따르면 마이페이지를 한 페이지에 모든 영역을 표시하는 구조로 리디자인하고, 색상을 tokens.css 전역 팔레트에 맞추기 위함. 다만 이슈 링크(closes #)는 비어 있어 별도 문제 배경은 근거 부족."
+  },
+  "FrontEnd/18": {
+    "evidence_paths": [
+      "youth_guide/src/api/onboarding.js",
+      "youth_guide/src/utils/onboardingFlag.js",
+      "youth_guide/src/pages/auth/SignUp.jsx",
+      "youth_guide/src/pages/auth/Login.jsx",
+      "youth_guide/src/pages/onboarding/FirstLogin.jsx",
+      "youth_guide/src/data/interestCertificateCatalog.js"
+    ],
+    "head_sha": "d2e4001ae2da9f392d5b8c0c5e3e9c555135e9b7",
+    "how": "api/onboarding.js가 apiRequest로 각 엔드포인트를 호출하고 404/405는 NOT_IMPLEMENTED로 처리해 미구현 API에서도 화면이 멈추지 않음. 관심 자격증은 서버 목록과 비교해 추가·해제. 표시는 브라우저 로컬에만 있어 다른 기기 로그인 시 온보딩으로 가지 않음. diff가 일부만 제공된 것은 아니지만 apiRequest·client 모듈과 백엔드 응답 형식은 확인되지 않아 실제 응답 호환성은 검증 범위 밖임.",
+    "model": "claude-haiku-5-5",
+    "partial": false,
+    "prompt_version": 2,
+    "updated_at": "2026-11-08T17:37:32Z",
+    "what": "온보딩 API 클라이언트를 WBS 주소(NCS, CERT-01, JOB-02/04, ACQ-02/03, INT-01~03, ONB-02)에 연결. 가입 시 localStorage 표시(onboardingFlag.js)를 저장하고 로그인 시 1회 /firstlogin 이동. 서버 자격증에는 분류 필터를 적용하지 않도록 수정.",
+    "why": "가입 직후 첫 로그인 시 온보딩(직무·자격증 선택)으로 보내고, 선택 내용을 WBS 명세 주소의 백엔드 API로 저장하기 위함. 온보딩 완료 상태 API(ONB-01/02)는 아직 없어 가입 직후 1회만 이동하도록 함."
+  },
+  "FrontEnd/19": {
+    "evidence_paths": [
+      "youth_guide/src/components/HomeRollingBanner.jsx",
+      "youth_guide/src/data/homeRollingBannerMock.js",
+      "youth_guide/src/pages/home/Home.jsx",
+      "youth_guide/src/pages/review/ReviewList.jsx",
+      "youth_guide/src/styles/ReviewList.css",
+      "youth_guide/src/styles/HomeRollingBanner.css",
+      "youth_guide/src/utils/homeRollingBanner.js"
+    ],
+    "head_sha": "e25bb9c4e86b6b347955d65e8c8fa708b52ae5e2",
+    "how": "배너는 Home.jsx에서 후기 섹션 뒤에 렌더되며 자동 전환과 CTA 링크를 가진다. 일정·후기·관심 자격증 데이터는 API 미구현 시 예시 mock을 쓴다. 후기 페이지는 CSS 중심 변경이고 diff가 일부만 제공되어 ReviewList.jsx의 검색·페이지 로직 변경 여부는 확인 불가하다. 실제 API 연동과 로그인 세션 화면은 worklog 기준 미확인이다.",
+    "model": "claude-haiku-5-5",
+    "partial": true,
+    "prompt_version": 2,
+    "updated_at": "2026-11-02T05:10:12Z",
+    "what": "홈 하단 5장 롤링 배너(HomeRollingBanner.jsx, 예시 데이터 homeRollingBannerMock.js)와 시험 후기 목록 UI(ReviewList.jsx/css, 일러스트 PNG 교체, 배경·검색·페이지네이션 스타일 조정)를 추가·수정했다. 기능 로직은 유지한다고 기술되어 있다.",
+    "why": "PR 본문에 따르면 홈에서 주요 자격증 일정과 게시물을 빠르게 확인하고, 시험 후기 페이지의 가독성과 디자인 일관성을 높이기 위한 목적이다. 롤링 배너 추가와 후기 페이지 UI 개선이 목적이다."
+  },
+  "FrontEnd/2": {
+    "evidence_paths": [
+      ".github/PULL_REQUEST_TEMPLATE.md",
+      "youth_guide/.gitignore"
+    ],
+    "head_sha": "6edd31554ee479000d86d8acbc63599c11ea85e0",
+    "how": "템플릿은 PR 작성 시 자동 적용되는 마크다운 구조로 코드 동작 영향 없음. .gitignore 삭제로 node_modules, dist, 로그, 에디터 파일이 git 추적 대상이 될 수 있어 상위 설정 유무는 diff만으로 확인 불가. 의도 여부 검토 필요.",
+    "model": "claude-haiku-5-5",
+    "partial": false,
+    "prompt_version": 2,
+    "updated_at": "2026-09-28T08:52:15Z",
+    "what": "PR 템플릿(.github/PULL_REQUEST_TEMPLATE.md)을 새로 추가해 개요·관련 이슈·작업 내용·테스트 방법·체크리스트 섹션을 정의. youth_guide/.gitignore를 삭제해 해당 디렉터리의 Vite 기본 ignore 규칙이 제거됨.",
+    "why": "PR 본문이 비어 있고 제목 외 동기 근거 부족. 다만 PR 템플릿 파일 추가는 작업 흐름 표준화 목적으로 보임."
+  },
+  "FrontEnd/20": {
+    "evidence_paths": [
+      "youth_guide/vercel.json"
+    ],
+    "head_sha": "7b71978745d5205f1883245f8107319e76f0250c",
+    "how": "정규식 source의 negative lookahead로 /api/ 이외 경로를 index.html로 보내는 단순 SPA 폴백 설정이다. 배포 후 하위 경로 새로고침 동작은 PR 본문 기준 테스트 예정이며, 실제 배포 검증 결과는 diff만으로 확인할 수 없다.",
+    "model": "claude-haiku-5-5",
+    "partial": false,
+    "prompt_version": 2,
+    "updated_at": "2026-11-08T09:10:59Z",
+    "what": "youth_guide/vercel.json을 새로 추가하여 /api로 시작하지 않는 모든 경로를 /index.html로 rewrite하도록 설정했다. /api 경로는 백엔드 배포 주소 확정 전이라 비워 두었다.",
+    "why": "PR 본문에 따르면 React 라우터 하위 주소(/mypage, /firstlogin 등)에서 새로고침하거나 직접 접근 시 Vercel이 404를 반환하는 문제를 막기 위함이며, WBS 13.10 배포 준비 작업이다."
+  },
+  "FrontEnd/21": {
+    "evidence_paths": [
+      "youth_guide/vercel.json",
+      "youth_guide/src/utils/authStore.js",
+      "youth_guide/src/pages/auth/Login.jsx",
+      "youth_guide/package.json",
+      "youth_guide/package-lock.json",
+      "youth_guide/index.html",
+      ".gitignore",
+      "youth_guide/README.md"
+    ],
+    "head_sha": "e4a5e31c6bb38b69c1f914e6054de36ce93bafc4",
+    "how": "diff 일부만 제공되어 authStore.js·Login.jsx·vercel.json 본문은 확인 불가해 실제 동작과 CSP/rewrite 적용 효과는 검증할 수 없음. package-lock.json 변경은 의존성 버전 상승을 보여주나 취약점 해소 여부는 npm audit 결과를 직접 확인해야 함. README에는 백엔드 도메인 치환 필요와 CSP 확장 주의가 명시되어 있음.",
+    "model": "claude-haiku-5-5",
+    "partial": true,
+    "prompt_version": 2,
+    "updated_at": "2026-11-08T10:55:22Z",
+    "what": "dompurify·vite 패치 버전 업, mockAuth를 DEV 가드로 제한, 로그인 에러 메시지를 상태코드별 일반 문구로 변경, pretendard CDN 버전 고정, vercel.json(SPA rewrite·API 프록시·보안 헤더) 신규 추가, .gitignore에 .env·.vercel 추가, README 배포 가이드 작성.",
+    "why": "Vercel 무료 플랜 배포를 앞두고 보안 점검에서 발견된 취약점(의존성 critical/high 권고, 프로덕션 번들의 mockAuth 노출, 서버 에러 메시지 직접 노출, 폰트 CDN 미고정 등)을 정리하기 위한 목적으로 보임."
+  },
+  "FrontEnd/22": {
+    "evidence_paths": [
+      "youth_guide/src/App.jsx",
+      "youth_guide/src/components/HomeFooter.jsx",
+      "youth_guide/src/components/InterestCertificatePicker.jsx",
+      "youth_guide/src/components/ScrollToTop.jsx",
+      "youth_guide/src/pages/interests/InterestCertificates.jsx",
+      "youth_guide/src/pages/home/Home.jsx",
+      "youth_guide/src/utils/homeSections.js"
+    ],
+    "head_sha": "93a87bb25a94073876eb9f1b472148b949388b83",
+    "how": "App.jsx 라우팅으로 페이지 연결, ScrollToTop으로 이동 시 스크롤 초기화, 인증은 세션 확인 후 등록 버튼만 로그인으로 보냄. 저장 API 부재로 등록 성공 동작은 미확인. diff가 일부만 제공되어 Home·Login 등 세부 연결 검증에 한계가 있음.",
+    "model": "claude-haiku-5-5",
+    "partial": true,
+    "prompt_version": 2,
+    "updated_at": "2026-11-08T11:48:56Z",
+    "what": "홈 하단 푸터, 정책 페이지 3종, /interests/certifications 독립 페이지, 관심 자격증 선택 공통 컴포넌트, 스크롤 초기화 기능을 추가함. 작성자 코드상 기여는 InterestCertificates 페이지와 Picker 구성으로 확인됨.",
+    "why": "푸터 정보 제공과 독립된 관심 자격증 등록 화면 접근 경로 필요. 최초 로그인과 분리된 진입점 제공이 목적으로 PR 본문과 worklog에 명시됨."
+  },
+  "FrontEnd/23": {
+    "evidence_paths": [
+      "youth_guide/vercel.json"
+    ],
+    "head_sha": "617d72f009bd320af0e38ea91f8bb7db5b2f47ff",
+    "how": "Vercel이 /api 요청을 서버 측에서 해당 IP로 프록시하므로 브라우저에는 같은 출처로 보임. diff는 해당 한 줄만 확인되며 rewrite 순서나 다른 라우트와의 상호작용은 파일 일부만 제공되어 확인 불가. 평문 http 사용에 따른 보안 부담과 머지 후 실배포 동작은 검증 근거 없음.",
+    "model": "claude-haiku-5-5",
+    "partial": false,
+    "prompt_version": 2,
+    "updated_at": "2026-11-08T10:43:16Z",
+    "what": "vercel.json의 /api/:path* rewrite 목적지를 자리표시자 https 도메인에서 http://20.196.81.125/api/:path* 로 변경. 백엔드 도메인·HTTPS 준비 전 임시 IP 사용.",
+    "why": "#21에서 넣은 vercel.json의 백엔드 주소 자리표시자(BACKEND_DOMAIN_TO_REPLACE)를 실제 서버 주소로 치환해 배포 사이트에서 API가 동작하도록 하려는 목적. WBS 13.10 및 #21 후속 작업으로 명시됨."
+  },
+  "FrontEnd/24": {
+    "evidence_paths": [
+      "youth_guide/README.md"
+    ],
+    "head_sha": "ab304705f28306f87fae31931eda2aa387ac8e6e",
+    "how": "코드 동작 변경은 없고 vercel.json 실제 설정은 diff에 포함되지 않아 목적지 일치 여부는 확인 불가. 쿠키 확인 날짜와 Caddy 자동 인증서 주장도 이 diff만으로는 검증되지 않음.",
+    "model": "claude-haiku-5-5",
+    "partial": false,
+    "prompt_version": 2,
+    "updated_at": "2026-11-15T12:07:29Z",
+    "what": "README의 API 프록시 설명을 실제 HTTP 주소 기준으로 갱신하고, 쿠키 Domain 속성 부재 확인 날짜, 평문 전송 위험, Caddy 기반 HTTPS 전환 방법을 추가. 문서 파일 1개만 변경.",
+    "why": "PR #21, #23으로 /api rewrite 목적지가 http://20.196.81.125로 확정되어 README의 'HTTPS 필수' 기술과 어긋나 문서를 맞추려는 목적. 평문 HTTP 구간의 보안 위험도 명시하려는 의도로 보임."
+  },
+  "FrontEnd/25": {
+    "evidence_paths": [
+      "youth_guide/src/api/mypage.js",
+      "youth_guide/src/pages/mypage/MyPage.jsx"
+    ],
+    "head_sha": "4279ab257fdd1431231e31574e59c5ef4cd3e272",
+    "how": "마운트 시 두 목록을 병렬 조회해 상태에 반영하고, 삭제는 API 성공 후에만 목록에서 제거하며 실패 시 안내 문구를 띄움. 분류 정보는 서버에 없어 표시하지 않음. 상세 페이지 연결은 예시 데이터 기반이라 미확인. 로컬 실행 결과는 본문 기재 외 diff로는 검증 불가.",
+    "model": "claude-haiku-5-5",
+    "partial": false,
+    "prompt_version": 2,
+    "updated_at": "2026-11-08T18:59:45Z",
+    "what": "mypage.js에 INT-01/03, ACQ-01/03 호출 함수를 추가하고, MyPage.jsx에서 서버 목록 조회·취득일 표시(YYYY.MM.DD 취득)·해제/취소 시 서버 삭제 후 화면 반영·로딩/실패 안내를 구현함.",
+    "why": "온보딩에서 선택한 관심·취득 자격증이 마이페이지에 예시 데이터로만 보여, 서버 데이터 기반 표시와 서버 반영 해제·취소가 필요했음. PR 본문에 WBS 07.07 일부로 명시됨."
+  },
+  "FrontEnd/26": {
+    "evidence_paths": [
+      "youth_guide/src/api/certificates.js",
+      "youth_guide/src/pages/certification/CertificationDetail.jsx",
+      "youth_guide/src/pages/certification/CertificationList.jsx"
+    ],
+    "head_sha": "59b1ddfcdd723a66c78a5a9e4cd061b13504b322",
+    "how": "숫자 ID만 서버 자격증으로 분기하고 예시 ID는 기존 Mock 화면을 유지한다. 목록은 페이지당 상세를 Promise.allSettled로 병렬 요청해 일정 실패를 격리한다. 마이페이지 변경분과 ACQ 연결 diff는 제공되지 않아 그 동작은 확인할 수 없다.",
+    "model": "claude-haiku-5-5",
+    "partial": true,
+    "prompt_version": 2,
+    "updated_at": "2026-11-08T18:58:00Z",
+    "what": "api/certificates.js에 목록·상세·관심 조회·등록·해제 API와 회차 선택 유틸을 추가했다. CertificationList는 서버 목록과 페이지별 상세 일정을, CertificationDetail은 서버 자격증의 회차 일정과 관심 등록 토글을 구현했다.",
+    "why": "마이페이지·자격증 목록·상세 화면의 예시 데이터를 서버 API(INT-01~03, ACQ-01·03, CERT-01·02)로 연결하려는 목적이 PR 본문과 API 래퍼 주석에서 드러난다. 목록 응답에 일정이 없어 상세를 추가 요청하는 이유도 명시되어 있다."
+  },
+  "FrontEnd/27": {
+    "evidence_paths": [
+      "youth_guide/src/api/calendar.js",
+      "youth_guide/src/pages/home/Home.jsx",
+      "youth_guide/src/styles/Home.css"
+    ],
+    "head_sha": "7eadda66b7d2b7947291befb74661e19adaa7472",
+    "how": "viewDate 변경 시 useEffect가 재조회하며 LOADING/READY/FAILED 상태를 관리한다. 서버 kind를 접수·시험·발표로 매핑하고 날짜는 로컬 Date로 만든다. Home.css는 링크 버튼 스타일만 추가한다. 백엔드 변경은 없다. 실제 API 응답과 화면 동작은 diff만으로 검증할 수 없다.",
+    "model": "claude-haiku-5-5",
+    "partial": false,
+    "prompt_version": 2,
+    "updated_at": "2026-11-08T19:18:50Z",
+    "what": "calendar.js에 CAL-01 호출 함수 getMyCalendarEvents를 추가하고, Home.jsx에서 내 캘린더 모드일 때 보고 있는 달 기준으로 서버 일정을 조회·표시하도록 바꿨다. 예시 표기 제거, 안내 문구 변경, '+ 관심 자격증 추가' 링크 전환도 포함한다.",
+    "why": "홈 내 캘린더가 예시 데이터만 보여주던 문제를 해소하기 위해, 로그인 회원의 관심 자격증 실제 시험 일정을 연결하려는 목적이 PR 본문(WBS 08.03 일부)에 명시되어 있다."
+  },
+  "FrontEnd/28": {
+    "evidence_paths": [
+      "youth_guide/src/pages/home/Home.jsx",
+      "youth_guide/src/styles/Home.css",
+      "youth_guide/src/utils/scrollReveal.js",
+      "youth_guide/src/components/HomeRollingBanner.jsx",
+      "youth_guide/src/styles/HomeRollingBanner.css"
+    ],
+    "head_sha": "0ae3edf7aec90b50a101583bde240e6a7d6c0e15",
+    "how": "Home.jsx에서 setupScrollReveal로 지정 셀렉터에 reveal 클래스를 붙이고, Home.css의 reveal/is-visible 전환과 keyframes·@property로 효과를 구현했다. 개발용 라벨 조건문도 함께 제거됐다. diff가 일부만 제공되어 scrollReveal.js 본문 전체와 나머지 연결부는 확인하지 못했다.",
+    "model": "claude-haiku-5-5",
+    "partial": true,
+    "prompt_version": 2,
+    "updated_at": "2026-11-08T20:57:24Z",
+    "what": "스크롤 등장 효과(scrollReveal.js), 상단 그림 카드 떠오름 애니메이션, 자격증 카드 hover 원형 효과, 장식 별 추가, 개발용 라벨 제거, 캡션 문구·테두리 정리가 포함된다. 작성자는 Home.jsx 기여 및 CSS 전반을 담당했다.",
+    "why": "시연을 앞두고 홈 화면을 다듬기 위한 변경이며, 화면에 남아 있던 개발용 안내 라벨 제거가 명시적 동기다."
+  },
+  "FrontEnd/29": {
+    "evidence_paths": [
+      "youth_guide/src/pages/mypage/MyPage.jsx",
+      "youth_guide/src/styles/MyPage.css"
+    ],
+    "head_sha": "5d87d892ccad8ffb92ffd8742cc8c8fda9d61db6",
+    "how": "MyPage.jsx의 pageRef에 scrollReveal을 연결해 reveal·is-visible 클래스를 부여하고, MyPage.css에서 opacity·transform 전환을 정의한다. 전역 테두리 변수 대신 고정 색을 써 다른 화면 영향은 줄었으나 확인되지 않은 부분이 있다.",
+    "model": "claude-haiku-5-5",
+    "partial": false,
+    "prompt_version": 2,
+    "updated_at": "2026-11-08T21:42:38Z",
+    "what": "마이페이지 환영 문구·통계·섹션에 setupScrollReveal로 스크롤 등장 효과를 적용하고, reveal 전환 CSS와 reduced-motion 대응을 추가했다. --mypage-border 색상도 #eef4ff로 변경했다.",
+    "why": "PR 본문은 이미지만 있고 동기 설명이 없다. 코드상 홈과 같은 스크롤 등장 효과 적용이 목적으로 보이나 명시적 근거는 부족하다."
+  },
+  "FrontEnd/3": {
+    "evidence_paths": [
+      "youth_guide/src/pages/Login.jsx",
+      "youth_guide/src/styles/Login.css"
+    ],
+    "head_sha": "b5e423a0787352a0a93edddc5606b117664ec44b",
+    "how": "Login.jsx는 useState로 입력 상태를 관리하고 maxLength={20}을 적용하며, handleSubmit은 API 호출 없이 안내 문구만 설정한다. 브라우저 상호작용과 API 연동은 확인되지 않았고 diff가 일부만 제공되어 전체 영향은 확인할 수 없다.",
+    "model": "claude-haiku-5-5",
+    "partial": true,
+    "prompt_version": 2,
+    "updated_at": "2026-10-01T00:37:46Z",
+    "what": "로그인 페이지 UI(아이디·비밀번호 입력, 비밀번호 최대 20자 제한, 로그인 상태 유지 체크박스, 로그인 버튼 클릭 시 서버 미연결 안내 메시지, 아이디/비밀번호 찾기 버튼)를 Login.jsx에 구현하고 스타일을 styles/Login.css로 분리했다. 회원가입 버튼은 Login.jsx에 있으나 PR 본문과 LOGIN.md의 범위 설명은 다르다.",
+    "why": "로그인 화면 UI를 기존 디자인에 맞춰 구현하기 위한 작업이며, 백엔드 API가 아직 연결되지 않아 실제 인증 처리는 제외한다고 PR 본문에 명시되어 있다. 동기는 근거 있음."
+  },
+  "FrontEnd/30": {
+    "evidence_paths": [
+      "youth_guide/src/components/ProfileAvatar.jsx",
+      "youth_guide/src/components/Header.jsx",
+      "youth_guide/src/pages/mypage/MyPage.jsx",
+      "youth_guide/src/styles/ProfileAvatar.css",
+      "youth_guide/src/styles/Header.css"
+    ],
+    "head_sha": "2ac301d8bda00f712f30f927109840b7f83569ac",
+    "how": "profileKey를 해시해 12색 중 하나를 고르고 SVG 마스코트를 그린다. variant=\"hidden\"은 현재 화면에 연결되지 않음. diff는 일부만 제공되어 빌드·브라우저 동작은 확인 불가. memberId 없으면 loginName 기준.",
+    "model": "claude-haiku-5-5",
+    "partial": false,
+    "prompt_version": 2,
+    "updated_at": "2026-11-10T15:08:00Z",
+    "what": "ProfileAvatar 컴포넌트 신규 추가(회원 식별값 해시로 12색 배정, 히든 변형 정의), 헤더 프로필 버튼과 마이페이지 사이드바의 이니셜을 ProfileAvatar로 교체, 관련 CSS와 작업 기록 문서 추가.",
+    "why": "기본 이니셜 아바타를 마스코트 프로필로 교체해 시각적 정체성을 주려는 목적. PR 본문에 임시 적용이라고 명시됨. 기능 요구의 구체적 배경 근거는 부족."
+  },
+  "FrontEnd/31": {
+    "evidence_paths": [
+      "youth_guide/src/pages/review/ReviewDetail.jsx"
+    ],
+    "head_sha": "8a0d0cb4437f62c60efd6ac866b6852dcd76befa",
+    "how": "ProfileAvatar에 profileKey와 size를 넘기는 단순 치환이라 기존 텍스트 아바타 대신 마스코트가 렌더링된다. 다만 diff에 ProfileAvatar 컴포넌트 구현과 CSS 변경이 없어 size 처리와 기존 avatar 클래스 스타일과의 호환성은 확인할 수 없다. 로컬 동작 확인 체크리스트는 미체크 상태다.",
+    "model": "claude-haiku-5-5",
+    "partial": false,
+    "prompt_version": 2,
+    "updated_at": "2026-11-10T15:11:20Z",
+    "what": "ReviewDetail.jsx에서 후기 본문 작성자 아바타(28px)와 댓글 아바타(24px)의 일반 텍스트 아바타를 ProfileAvatar 컴포넌트로 교체하고 import를 추가했다. profileKey는 authorId를 우선하고 없으면 author를 사용한다.",
+    "why": "PR 본문에 따르면 #30에서 헤더·마이페이지에만 적용한 마스코트 프로필을 시험 후기 상세의 작성자·댓글 아바타에도 확장하려는 목적이다. 후기 데이터가 아직 mock이라 authorId가 실제 memberId와 달라 색이 어긋날 수 있다는 한계도 명시되어 있다."
+  },
+  "FrontEnd/32": {
+    "evidence_paths": [
+      "youth_guide/src/api/recommendations.js"
+    ],
+    "head_sha": "6149d4c14dd584e761242db1b8e210a21571068e",
+    "how": "apiRequest로 limit=6 파라미터 호출 후 certificateId·certificateName 유효 항목만 필터링해 카드로 매핑함. 상태 값은 READY/NO_MATCHES/ERROR로 분기되며 목업 대체는 하지 않음. 오류는 apiRequest 예외로 전파되어 호출측에서 처리. diff 일부만 제공되어 호출측 상태 처리 및 상세 이동 로직은 확인 불가.",
+    "model": "claude-haiku-5-5",
+    "partial": false,
+    "prompt_version": 2,
+    "updated_at": "2026-11-14T11:15:55Z",
+    "what": "추천 API 호출 함수 getRecommendedCertificates를 실제 GET /api/v1/home/recommendations 호출로 변경하고, 응답 항목을 홈 카드 형태로 변환하는 toApiRecommendationCard를 추가함. 빈 결과는 NO_MATCHES, 로그인 전은 목업 유지 로직을 구현함.",
+    "why": "기존 목업 추천을 실제 백엔드 추천 API(BE PR #47)로 교체해야 했음. PR 본문에 목업 대체 및 로그인/오류 상태 처리 요구가 명시됨. 관심 직무 NCS 데이터 없이도 관심 자격증 기준으로 동작하도록 설계."
+  },
+  "FrontEnd/33": {
+    "evidence_paths": [
+      "youth_guide/src/api/calendar.js",
+      "youth_guide/src/pages/home/Home.jsx",
+      "youth_guide/src/styles/Home.css"
+    ],
+    "head_sha": "0a4ebf9a3c7010021aae69eff6b56c392c8916b8",
+    "how": "삭제 시 회차 단위 숨김 후 목록에서 같은 examSessionId 일정을 필터링하고, 되돌리기는 reloadKey 증가로 월별 조회를 재호출한다. 본문이 2회차 삭제 시 3회차가 지워지지 않는다고 하나 diff만으로는 검증 불가하다. 전체 diff이나 API 응답 검증은 확인되지 않았다.",
+    "model": "claude-haiku-5-5",
+    "partial": false,
+    "prompt_version": 2,
+    "updated_at": "2026-11-14T11:16:08Z",
+    "what": "calendar.js에 숨김(PUT)·해제(DELETE) 함수와 examSessionId 매핑을 추가했고, Home.jsx에 삭제 확인·되돌리기·실패 안내 UI와 상태 처리를 넣었으며 Home.css에 스타일을 추가했다.",
+    "why": "PR 본문에 따르면 원하지 않는 시험 회차를 홈 내 캘린더에서 지우고 되돌릴 수 있게 하려는 목적이다. 숨김 API(08.02) 연결이 목적이며 문제 배경의 추가 근거는 제한적이다."
+  },
+  "FrontEnd/34": {
+    "evidence_paths": [
+      "youth_guide/src/components/ProfileAvatar.jsx",
+      "ai_team_docs/docs/worklogs/icon-profile-002__claude__20261110T213800Z.md"
+    ],
+    "head_sha": "7c95417794728eb330ba6751c3d2b67c60a6c71b",
+    "how": "eyeColor는 히든 프로필은 line, 기본은 star 색을 쓴다. 목 가림 rect는 카라 선 위가 아닌 목 안쪽 폭만 덮도록 좌표를 잡았다. diff가 해당 파일 일부 컨텍스트만 포함해 전체 렌더 결과와 다른 컴포넌트 영향은 확인 불가. 브라우저 확인은 기록상 미완료.",
+    "model": "claude-haiku-5-5",
+    "partial": false,
+    "prompt_version": 2,
+    "updated_at": "2026-11-10T21:47:08Z",
+    "what": "ProfileAvatar.jsx에서 눈을 그림자 색 세로 타원과 가장자리 반짝임 안광으로 교체, 눈동자 색 필드(eye) 제거, 목 영역을 얼굴색 사각형으로 덮어 선을 가림. 작업 기록 md 추가.",
+    "why": "기본 프로필 마스코트의 눈 표현을 도트 눈으로 바꾸고, 목과 카라 사이에 비치던 선을 가리기 위한 변경으로 보인다. 근거: 작업 기록 goal '디자인 캔버스 도트 눈 시안과 목·카라 선 제거를 사이트 컴포넌트에 반영'."
+  },
+  "FrontEnd/35": {
+    "evidence_paths": [
+      "youth_guide/src/components/ProfileAvatar.jsx"
+    ],
+    "head_sha": "f6fd17e71dd91733fc6308b2edb21e58b682ebb1",
+    "how": "pickProfileVariant가 색 배열 길이로 나머지를 구하므로 배열 길이 변경은 모든 회원의 색 매핑을 바꾼다. 눈 크기와 안광 좌표만 바꾸므로 렌더링 구조는 유지된다. diff는 이 파일 일부만 확인 가능하며 헤더·마이페이지 등 다른 사용처의 실제 화면은 검증하지 못했다.",
+    "model": "claude-haiku-5-5",
+    "partial": false,
+    "prompt_version": 2,
+    "updated_at": "2026-11-10T22:10:43Z",
+    "what": "PROFILE_VARIANTS에서 블루·아이스, 블루·스노우 두 조합을 제거해 10색으로 줄였다. 도트 눈 ry를 5.7에서 6.6으로 늘리고 안광 좌표를 y 1.0씩 위로 옮겼다.",
+    "why": "PR 본문에 따르면 #34 후속으로 기본 프로필 색 조합을 12색에서 10색으로 줄이고 도트 눈을 세로로 길게 다듬으려는 목적이다. 색 개수 변경으로 기존 회원의 프로필 색이 바뀔 수 있음을 작성자가 명시했다."
+  },
+  "FrontEnd/36": {
+    "evidence_paths": [
+      "youth_guide/src/components/ProfileAvatar.jsx"
+    ],
+    "head_sha": "4fc16d39c989a41b808ce292194c8de6b0f5eda2",
+    "how": "pickProfileVariant 결과와 BASE를 병합해 색을 정하고, 히든 프로필은 별도 상수를 쓴다. 테두리 두께는 size 비례로 계산한다. 변경 파일은 이 컴포넌트 하나뿐이며 CSS나 호출부 변경은 diff에 없어 영향 범위는 확인되지 않는다. 시각 결과는 실행하지 않아 검증되지 않았다.",
+    "model": "claude-haiku-5-5",
+    "partial": false,
+    "prompt_version": 2,
+    "updated_at": "2026-11-12T06:04:18Z",
+    "what": "ProfileAvatar.jsx에서 색 조합을 10개에서 6개로 축소하고, 얼굴·선·음영 색을 공통 BASE로 분리했다. 별 얼굴을 새 형태로 그리고 음영 clipPath, 눈꺼풀, 입(ω)을 추가했으며 useId로 clipPath id 충돌을 막았다.",
+    "why": "PR 본문이 없고 커밋 제목이 [WIP]이므로 동기 근거 부족. 다만 코드상 기본 프로필 아바타의 색 조합을 6가지로 줄이고 디자인을 새 시안(굵은 선 플랫 아바타)으로 바꾸려는 의도가 보인다."
+  },
+  "FrontEnd/37": {
+    "evidence_paths": [
+      "youth_guide/src/api/client.js",
+      "youth_guide/src/api/review.js",
+      "youth_guide/src/pages/mypage/MyPage.jsx"
+    ],
+    "head_sha": "72c4e0777916f923dfa85756de1885851f690736",
+    "how": "apiRequest가 extraHeaders를 병합해 버전 헤더를 전달하고, MyPage는 마운트 시 getMyReviews를 호출해 목록과 totalElements를 상태로 보관한다. diff가 일부만 제공되어 ReviewWrite·ReviewDetail의 409·403 처리와 DOMPurify 정화는 검증할 수 없다. MyPage 들여쓰기 변경이 대량 포함돼 실제 로직 변경 파악이 어렵다.",
+    "model": "claude-haiku-5-5",
+    "partial": true,
+    "prompt_version": 2,
+    "updated_at": "2026-11-14T14:41:57Z",
+    "what": "api/review.js 신규 추가(후기·댓글·좋아요·신고·자격증 검색 API 함수), client.js에 추가 헤더 전달 기능 추가, MyPage.jsx의 내가 쓴 글을 서버 데이터(getMyReviews)로 교체했다. 나머지 ReviewList·ReviewWrite·ReviewDetail 연동 변경은 diff가 잘려 확인 불가.",
+    "why": "PR 본문에 따르면 시험후기 화면을 localStorage 대신 백엔드 API와 연결하기 위함이다. 목록·상세·작성·수정·삭제·댓글·좋아요·신고 연동을 목표로 한다."
+  },
+  "FrontEnd/38": {
+    "evidence_paths": [
+      "youth_guide/src/components/AuthLayout.jsx",
+      "youth_guide/src/styles/FirstLogin.css",
+      "youth_guide/src/data/mockCalendarEvents.js",
+      "youth_guide/src/pages/home/Home.jsx",
+      "youth_guide/src/styles/Home.css",
+      "youth_guide/src/pages/certification/CertificationDetail.jsx",
+      "youth_guide/src/pages/certification/CertificationList.jsx"
+    ],
+    "head_sha": "2316532bfff5a797f697c0a16ff4eb56aa3999a4",
+    "how": "mockCalendarEvents.js와 Home.jsx로 예시 탭은 API 호출 없이 고정 데이터를 쓴다. Header에서 돋보기를 제거하고 홈 추천 영역을 삭제했다. 실제 API 200 응답과 로그인 내 캘린더, 1280px 화면은 worklog상 확인되지 않아 PR 체크 항목과 함께 미검증으로 남는다. 제공된 diff는 일부라 전체 병합 충돌 해결은 확인할 수 없다.",
+    "model": "claude-haiku-5-5",
+    "partial": true,
+    "prompt_version": 2,
+    "updated_at": "2026-11-15T12:08:16Z",
+    "what": "온보딩 경로에서만 배경이 브라우저 전체 너비를 채우도록 AuthLayout과 FirstLogin.css를 수정했다. 홈 기본 탭은 고정 예시 일정 데이터로 바꾸고 내 캘린더 로직은 유지했다. 자격증 목록은 검색 API 실패 시 화면 목록에서 이름을 찾도록 했다.",
+    "why": "PR 본문에 따르면 최초 로그인 온보딩 배경이 공통 main의 1440px 제한 안에만 그려져 브라우저 가로 전체를 채우지 못하던 UI 문제가 동기다. 예시 캘린더 전환과 비로그인 관심 자격증 등록 확인창도 함께 다룬다."
+  },
+  "FrontEnd/39": {
+    "evidence_paths": [
+      "youth_guide/src/pages/admin/api/index.js",
+      "youth_guide/src/pages/admin/labels.js",
+      "youth_guide/src/pages/admin/api.test.js"
+    ],
+    "head_sha": "bf520de9a09a376f5b7aef0a2cf1baeb78bd44cc",
+    "how": "inquiries.answer는 reason 없이 answerBody(trim)와 expectedVersion만 전송하며, 기존 write는 변경되지 않음. errorPolicy는 INQUIRY_ALREADY_ANSWERED·INQUIRY_CLOSED를 refresh, INQUIRY_NOT_FOUND를 missing으로 분류. 화면 연결 코드가 없어 실제 동작은 후속 PR에서 확인 가능하며, 백엔드 계약(SPEC §4)과의 일치 여부는 diff만으로는 검증할 수 없음.",
+    "model": "claude-haiku-5-5",
+    "partial": false,
+    "prompt_version": 2,
+    "updated_at": "2026-11-15T12:09:00Z",
+    "what": "api/index.js에 문의 목록·상세·답변 함수와 사유 없는 쓰기용 writeRaw를 추가하고, labels.js에 문의 상태·유형·라벨, 오류 정책, 답변 입력 검사 inquiryAnswerError를 추가함. 관련 테스트 4건도 추가됨.",
+    "why": "관리자 1:1 문의 화면(WBS 13.07)을 위한 첫 단계로, 화면 없이 API 호출·라벨·오류 처리 규칙만 추가하는 목적이 PR 본문에 명시되어 있음."
+  },
+  "FrontEnd/4": {
+    "evidence_paths": [
+      "youth_guide/src/pages/Login.jsx",
+      "youth_guide/src/pages/SignUp.jsx",
+      "youth_guide/src/pages/FirstLogin.jsx",
+      "youth_guide/src/App.jsx"
+    ],
+    "head_sha": "566fdabef5dba959446ec23f3a31a6242d5f85fe",
+    "how": "fetch 상대 경로로 {loginName,password} 전송 후 HTTP 상태별 문구 분기. 백엔드 응답은 미확인(404 확인만 기재). FirstLogin은 서버 호출 없이 화면 상태만 관리. diff 일부만 제공되어 SignUp·FirstLogin 세부 로직은 한계가 있음.",
+    "model": "claude-haiku-5-5",
+    "partial": true,
+    "prompt_version": 2,
+    "updated_at": "2026-10-10T13:36:42Z",
+    "what": "Login.jsx에 AUTH-01 POST 요청·빈 값 검사·상태별 문구, SignUp.jsx에 MEM-01 요청과 입력 검증, FirstLogin.jsx에 관심·취득 자격증 mock UI가 추가됨. 토큰·세션 저장은 없음.",
+    "why": "로그인 API 연동(AUTH-01 제안값)과 회원가입 UI·검증, 최초 로그인 자격증 mock 페이지 추가 목적이 PR 본문에 명시됨. 백엔드 미구축으로 실서버 검증 근거는 없음."
+  },
+  "FrontEnd/40": {
+    "evidence_paths": [
+      "youth_guide/src/pages/admin/live/InquiriesPage.jsx",
+      "youth_guide/src/pages/admin/live/InquiryDetailPage.jsx",
+      "youth_guide/src/pages/admin/api/index.js",
+      "youth_guide/src/pages/admin/labels.js",
+      "youth_guide/src/pages/admin/api.test.js"
+    ],
+    "head_sha": "2b497d22fcf611ac3d0bd1b55071c786c32ebdf4",
+    "how": "api/index.js에서 답변 호출은 reason 없이 답변 본문과 버전만 전송하며, labels.js에서 409·404·5xx 오류를 재조회·목록 복귀·결과 미확인으로 분기한다. 상세 화면 전체 diff는 일부만 제공되어 답변 등록·재조회 동작은 확인하지 못했다.",
+    "model": "claude-haiku-5-5",
+    "partial": true,
+    "prompt_version": 2,
+    "updated_at": "2026-11-23T17:16:38Z",
+    "what": "문의 목록(상태·유형 필터, 주소 유지, 서버 페이지네이션)과 상세·답변 화면, 라우트, 사이드바 메뉴, 아이콘, 배지 색을 추가했다. 작성자는 답변 API 래퍼와 답변 입력 검사, 오류 정책 매핑을 포함해 기능 대부분을 구현했다.",
+    "why": "PR 본문에 따르면 관리자가 회원 1:1 문의를 목록에서 확인하고 상세에서 답변을 한 번 등록할 수 있도록 하는 것이 목적이며, WBS 13.07 및 백엔드 PR #58과 연결된다. 실서버 검증 전이라는 점도 명시되어 있다."
+  },
+  "FrontEnd/41": {
+    "evidence_paths": [
+      "youth_guide/src/pages/admin/AdminApp.jsx",
+      "youth_guide/scripts/admin-inquiries-browser-check.mjs",
+      "youth_guide/docs/ADMIN-FE-IMPLEMENTATION.md"
+    ],
+    "head_sha": "2a55637092d66ab9e960932014e3d3ca2a39e9f0",
+    "how": "AdminApp.jsx에서 신고 배지와 같은 방식으로 inquiries.list({status:'OPEN',size:1})를 조회해 totalElements를 표시하고 countRevision으로 갱신한다. 답변 요청은 answerBody·expectedVersion만 보낸다. 실서버 통합은 BE #58 병합 전이라 확인되지 않았고, 제공된 diff가 일부뿐이라 OverviewPage·AuditPage·InquiriesPage 등의 세부 구현은 검토 범위 밖이다.",
+    "model": "claude-haiku-5-5",
+    "partial": true,
+    "prompt_version": 2,
+    "updated_at": "2026-11-23T17:16:50Z",
+    "what": "개요에 '답변 대기 문의' 카드와 사이드바 '1:1 문의' 배지(OPEN 건수 1건 조회의 totalElements 사용), 운영 기록의 문의 대상 링크를 추가했다. 목록·상세·답변 화면과 모의 API 브라우저 점검 스크립트, 검증 기록도 포함한다.",
+    "why": "1:1 문의 답변 대기 현황을 운영 개요와 사이드바에서 바로 보고, 운영 기록에서 문의 상세로 이동하기 위해 WBS 13.07 기능을 마무리하는 PR이다. PR 본문에 목적이 명시되어 있다."
+  },
+  "FrontEnd/42": {
+    "evidence_paths": [
+      "youth_guide/src/pages/admin/labels.js",
+      "youth_guide/src/pages/admin/live/ImportsPage.jsx",
+      "youth_guide/src/pages/admin/api.test.js",
+      "youth_guide/scripts/admin-imports-browser-check.mjs"
+    ],
+    "head_sha": "cdd54a44b1af04f232e371d4b45696fce54f9c5b",
+    "how": "importNotice는 NCS_CERTIFICATE_MAPPING일 때만 안내문을 반환하고 ImportsPage가 이를 렌더링한다. NCS 대상은 CreateForm에서 연도 입력이 제외되는 기존 분기에 따라 연도 없이 전송된다. 라벨 값은 백엔드 브랜치 코드 기준이며 백엔드 병합 전 머지 시 서버 400 가능성이 PR에 명시되어 있다. diff가 일부만 제공되어 api.js 등 전체 요청 로직은 확인하지 못했다.",
+    "model": "claude-haiku-5-5",
+    "partial": true,
+    "prompt_version": 2,
+    "updated_at": "2026-11-16T05:02:07Z",
+    "what": "수집 대상·항목 종류 라벨 4+4건 추가, 직무–자격증 매핑 선택 시 선행 조건 안내(importNotice) 추가, 화면 설명 문구 확장, NCS 대상 연도 없는 요청 및 라벨 테스트와 브라우저 점검 항목 추가.",
+    "why": "관리자가 데이터 수집 화면에서 NCS 표준체계·직무–자격증 매핑을 고를 수 있어야 한다는 WBS 05.01 요구(백엔드 NCS 수집 추가에 맞춘 프론트 작업)가 PR 본문에 명시되어 있다."
+  },
+  "FrontEnd/43": {
+    "evidence_paths": [
+      "youth_guide/src/api/onboarding.js",
+      "youth_guide/src/pages/auth/Login.jsx",
+      "youth_guide/src/pages/onboarding/FirstLogin.jsx",
+      "youth_guide/src/utils/onboardingFlag.js"
+    ],
+    "head_sha": "a83364ec2b0acfd7658eb48e943f410f4d21dd50",
+    "how": "Login.jsx에서 getOnboardingStatus() 결과로 NOT_STARTED일 때만 온보딩 이동하고 null이면 기존 flag로 대체. FirstLogin.jsx는 loadSavedSelections()로 항목별 loadedSaved를 설정해 미로딩 항목은 skip 처리. 연결 대상 BE #64 미머지 시 404 경로만 확인 가능하며 실제 서버 응답과 로컬 동작은 diff만으로 검증 불가.",
+    "model": "claude-haiku-5-5",
+    "partial": false,
+    "prompt_version": 2,
+    "updated_at": "2026-11-18T02:39:23Z",
+    "what": "GET /api/v1/me/onboarding으로 서버 상태를 확인해 로그인 분기, 나중에 할게요(SKIPPED) 추가, 저장된 자격증·직무 선택 재로딩, 불러오지 못한 항목은 저장 생략, 직무 안내 문구 수정이 구현됨.",
+    "why": "로그인 판단이 브라우저 저장에만 의존하고, 온보딩 재진입 시 저장된 선택이 비어 보여 완료 때 기존 선택이 지워지는 문제가 diff와 PR 본문에 드러남. 근거 명확."
+  },
+  "FrontEnd/44": {
+    "evidence_paths": [
+      "youth_guide/src/App.jsx",
+      "youth_guide/src/api/account.js",
+      "youth_guide/src/pages/mypage/ChangeId.jsx",
+      "youth_guide/src/pages/mypage/ChangePassword.jsx"
+    ],
+    "head_sha": "bee43f30ccb26417da6f9a0b21af4b9f83a05a6b",
+    "how": "변경 성공 시 retryAuth로 아이디를 재조회하고 마이페이지로 이동하며, 오류 코드(CURRENT_PASSWORD_MISMATCH, DUPLICATE_LOGIN_NAME, INVALID_INPUT 등)를 필드별 메시지에 매핑한다. diff에 client.js·CSS·백엔드 명세는 포함되지 않아 apiRequest의 동작과 currentUser 제공 방식은 확인할 수 없다. 로그인 필요 라우트 보호가 상위 Route에 의존하는지도 diff만으로는 판단 불가.",
+    "model": "claude-haiku-5-5",
+    "partial": false,
+    "prompt_version": 2,
+    "updated_at": "2026-11-18T02:24:33Z",
+    "what": "api/account.js를 새로 추가해 changeLoginName·changePassword 요청 함수를 만들고, ChangeId.jsx는 이메일·인증번호 흐름을 제거하고 현재 비밀번호 입력 방식으로, ChangePassword.jsx는 실제 API 호출과 오류 코드별 처리로 바꿨다. App.jsx는 두 라우트의 DEV 조건을 제거했다.",
+    "why": "아이디·비밀번호 변경 화면이 백엔드 미연결 상태의 임시 값과 DEV 전용 라우트로만 동작해, 실제 API(PUT /api/v1/me/login-name, /api/v1/me/password)와 연결하고 라우트를 상시 노출하려는 목적으로 보인다. PR 본문상 커밋만 하고 머지는 별도 진행한다고 명시됨."
+  },
+  "FrontEnd/45": {
+    "evidence_paths": [
+      "youth_guide/src/data/mypageJobMock.js",
+      "youth_guide/src/pages/mypage/MyPage.jsx",
+      "youth_guide/src/styles/MyPage.css"
+    ],
+    "head_sha": "511dcbcc245e114e74331003c92f315ce76b6807",
+    "how": "빼기는 로컬 state에서만 필터링해 서버 호출이 없고, 목록 변경은 화면에만 반영된다. 모바일에서는 2열 그리드가 1열로 바뀐다. diff가 일부 파일만 포함되어 온보딩 라우트(/onboarding/certifications) 존재 여부와 API 연결 부분은 확인할 수 없다.",
+    "model": "claude-haiku-5-5",
+    "partial": false,
+    "prompt_version": 2,
+    "updated_at": "2026-11-18T06:11:57Z",
+    "what": "src/data/mypageJobMock.js에 예시 직무 데이터를 추가하고, MyPage.jsx에 '나의 직무' 섹션(현재·관심 직무 카드, 빼기 버튼, 온보딩 이동 링크, 메뉴 개수)을 넣고 이후 섹션 번호를 재정렬했으며, MyPage.css에 관련 스타일과 반응형 규칙을 추가했다.",
+    "why": "PR 본문에 따르면 마이페이지에 현재·관심 직무 화면을 미리 만들어야 하는 WBS 07.07 작업이 목적이며, 운영 NCS 직무 분류가 아직 반영되지 않아 예시 데이터로 화면만 구성한다고 명시되어 있다."
+  },
+  "FrontEnd/46": {
+    "evidence_paths": [
+      "youth_guide/src/api/mypage.js",
+      "youth_guide/src/pages/mypage/MyPage.jsx",
+      "youth_guide/src/styles/MyPage.css",
+      "youth_guide/src/data/mypageJobMock.js"
+    ],
+    "head_sha": "284c786c6de8505805decb7c7f346f50c313e9b8",
+    "how": "removeJob은 저장 중 중복 호출을 막고 실패 시 목록을 유지한다. 분류 조회 실패 시 경로 없이 이름만 표시한다. API 모듈에 직무 조회·PUT 함수와 분류 맵 함수를 추가했다. diff 전체가 제공되어 한계는 없으나 실제 서버 응답·저장 동작은 확인하지 않았다.",
+    "model": "claude-haiku-5-5",
+    "partial": false,
+    "prompt_version": 2,
+    "updated_at": "2026-11-20T19:53:49Z",
+    "what": "현재·관심 직무를 JOB-03·JOB-01로 불러오고, 상위 분류 경로는 NCS-02로 만든다. 빼기는 남은 목록을 JOB-04·02(PUT)로 저장 후 반영한다. 예시 데이터 파일과 안내 문구를 삭제하고 목록 여백 문제를 고쳤다.",
+    "why": "예시 데이터로 만든 마이페이지 「나의 직무」를 운영 NCS 직무 분류 적재에 맞춰 실제 API(JOB-01~04)에 연결할 목적이다. PR 본문에 명시됨."
+  },
+  "FrontEnd/47": {
+    "evidence_paths": [
+      "youth_guide/src/data/interestCertificateCatalog.js"
+    ],
+    "head_sha": "d8248c6699221076c73bb3ee1c5739da7a32cad1",
+    "how": "필터링 후 indexOf 위치 기준으로 sort하며 안정 정렬에 의존. 검색어가 없으면 기존 순서 그대로 반환. 온보딩과 마이페이지가 이 함수를 공유해 함께 적용됨. 실행 테스트 결과는 확인 범위 밖.",
+    "model": "claude-haiku-5-5",
+    "partial": false,
+    "prompt_version": 2,
+    "updated_at": "2026-11-21T13:16:51Z",
+    "what": "filterCertificates에서 검색어가 있을 때 이름 속 검색어 위치가 앞인 순서로 정렬하는 sortByMatchPosition 함수를 추가. 위치가 같으면 기존 순서 유지.",
+    "why": "\"정보\" 검색 시 공간정보 자격증이 먼저 노출되던 문제(11/21 요청)를 해결하기 위한 변경. PR 본문과 코드 주석에 검색어 위치 기준 정렬이 필요하다고 명시됨."
+  },
+  "FrontEnd/48": {
+    "evidence_paths": [
+      "youth_guide/vercel.json",
+      "youth_guide/README.md"
+    ],
+    "head_sha": "800fafc5545db7feffe670c0708e74412775af0e",
+    "how": "목적지가 https 도메인으로 바뀌어 308 리다이렉트 경로가 제거됨. 로컬에서 도메인 직접 호출 200 및 인증서 검증은 본문에 기재됐으나, 머지 후 배포 사이트의 실제 동작은 diff 범위 밖이라 확인되지 않음.",
+    "model": "claude-haiku-5-5",
+    "partial": false,
+    "prompt_version": 2,
+    "updated_at": "2026-11-22T02:55:32Z",
+    "what": "vercel.json의 /api/:path* rewrite 목적지를 http://20.196.81.125에서 https://youthguide-api.koreacentral.cloudapp.azure.com으로 변경하고, README의 백엔드 주소와 평문 HTTP 경고를 현재 HTTPS 상태에 맞게 수정함.",
+    "why": "백엔드 Caddy가 http 요청을 https로 308 리다이렉트하는데 vercel.json 목적지가 http IP라서 배포 사이트 API 호출이 모두 실패함. 급한 장애 대응 목적이 PR 본문에 명시됨."
+  },
+  "FrontEnd/49": {
+    "evidence_paths": [
+      "youth_guide/src/api/social.js",
+      "youth_guide/src/pages/auth/Login.jsx",
+      "youth_guide/src/pages/auth/SignUp.jsx",
+      "youth_guide/src/pages/auth/SocialCallback.jsx",
+      "youth_guide/src/pages/mypage/MyPage.jsx",
+      "youth_guide/src/App.jsx"
+    ],
+    "head_sha": "331722a38b13c98c82120f7a92e6d327bbfaf943",
+    "how": "화면은 서비스 이름이 아니라 emailLocked 응답과 값 유무로 분기한다. 소셜 가입 성공 시 /firstlogin으로 보내고, 만료 시 안내를 띄운다. diff가 일부만 제공되어 SignUp.jsx 이메일 잠금 후 제출 처리와 백엔드 응답 검증은 확인할 수 없다. 실제 세 서비스 가입·재로그인 흐름은 PR에서도 미확인으로 명시되어 있다.",
+    "model": "claude-haiku-5-5",
+    "partial": true,
+    "prompt_version": 2,
+    "updated_at": "2026-11-23T19:37:08Z",
+    "what": "Login.jsx에 켜진 서비스별 간편 로그인 버튼과 socialError 안내를 추가했다. SignUp.jsx는 social 파라미터가 있으면 소셜 모드로 아이디·비밀번호를 숨기고 가입 대기 정보를 미리 채운다. 새 SocialCallback 화면과 api/social.js를 추가했고, MyPage.jsx는 hasPassword가 false인 회원의 아이디·비밀번호 변경 메뉴를 숨긴다.",
+    "why": "PR 본문에 팀 회의(2026-11-24) 결정에 따라 카카오·네이버·구글 소셜 로그인과 가입 화면을 추가한다고 명시되어 있다. 소셜 회원은 아이디·비밀번호를 만들지 않고, 서비스가 인증한 이메일은 잠그고 인증을 건너뛴다."
+  },
+  "FrontEnd/5": {
+    "evidence_paths": [
+      "youth_guide/src/components/Header.jsx",
+      "youth_guide/src/components/AuthLayout.jsx",
+      "youth_guide/src/App.jsx",
+      "youth_guide/src/components/Layout.jsx",
+      "youth_guide/src/index.css",
+      "youth_guide/src/styles/Header.css",
+      "youth_guide/src/styles/tokens.css"
+    ],
+    "head_sha": "97746b0345d776f90f92cc11dd3de39249d1c6ca",
+    "how": "Header는 mockLogin 쿼리로 로그인 상태를 토글하고 드롭다운은 외부 클릭·Esc로 닫힘. AuthLayout은 isMinimal 헤더를 사용. 검색 제출과 /mypage 라우트는 미구현 상태. 제공된 diff가 일부(Header.css 잘림)라 나머지 스타일 검증 불가.",
+    "model": "claude-haiku-5-5",
+    "partial": true,
+    "prompt_version": 2,
+    "updated_at": "2026-10-03T12:52:57Z",
+    "what": "tokens.css 추가, index.css를 토큰 기반으로 정리, Header(검색·후기·로그인/프로필 드롭다운·모바일 대응) 구현, AuthLayout 추가 및 /login·/signup 라우트 분리, Layout nav를 Header로 교체. 작성자가 헤더·토큰·라우팅 구조를 구현함.",
+    "why": "공통 헤더·디자인 토큰 도입과 시안 기준 색상·폰트 통일, 인증 화면 헤더 분리를 목적으로 함. PR 본문에 명시된 목적으로, 시안 기준 통일이 근거."
+  },
+  "FrontEnd/50": {
+    "evidence_paths": [
+      "youth_guide/src/components/SocialButtons.jsx",
+      "youth_guide/src/pages/auth/Login.jsx",
+      "youth_guide/src/pages/auth/SignUp.jsx",
+      "youth_guide/src/styles/SignUp.css",
+      "youth_guide/src/styles/SocialButtons.css"
+    ],
+    "head_sha": "c86fa1f9ffecfbc7df981f9071e3184a24e2752c",
+    "how": "SocialButtons가 서버에서 켜진 서비스만 필터링해 렌더링하며 버튼은 페이지 이동 링크다. 백엔드 변경은 없다. 구분선은 CSS :has()로 제어해 버튼이 없으면 함께 숨는다. diff에 테스트 코드는 없고 빌드·화면 확인은 PR 본문 기록에만 의존한다.",
+    "model": "claude-haiku-5-5",
+    "partial": false,
+    "prompt_version": 2,
+    "updated_at": "2026-11-24T09:46:52Z",
+    "what": "소셜 버튼을 공용 컴포넌트 SocialButtons.jsx로 분리하고, 로그인 화면은 기존 동작을 유지한 채 회원가입 화면 상단에 '간편 회원가입' 버튼과 구분선을 추가했다. 소셜 가입 모드(?social=)에서는 버튼을 숨긴다.",
+    "why": "PR #49에서 소셜 버튼이 로그인 화면에만 있어 회원가입 화면(/signup)에서 소셜 가입 방법이 보이지 않던 문제를 해결하려는 변경이다."
+  },
+  "FrontEnd/51": {
+    "evidence_paths": [
+      "youth_guide/src/App.jsx",
+      "youth_guide/src/api/auth.js",
+      "youth_guide/src/api/accountRecovery.js",
+      "youth_guide/src/components/Layout.jsx",
+      "ai_team_docs/docs/worklogs/account-change-api-001__cursor-agent__20261119T121500Z.md",
+      "ai_team_docs/docs/worklogs/account-recovery-api-001__cursor-agent__20261119T123000Z.md"
+    ],
+    "head_sha": "e93a942a9ca1ecf568961ac8b7550fec78f1a67f",
+    "how": "apiRequest 래퍼로 PUT/DELETE/POST 엔드포인트를 호출하는 구조다. 다만 제공된 diff가 일부이며 ChangeId·FindId 등 화면 컴포넌트 본문과 CSS 대부분은 확인할 수 없어 실제 UI 연결과 회원 유형 분기 동작은 검증하지 못했다. 백엔드 응답 확인도 worklog 기준 로컬 서버 부재로 미완료다.",
+    "model": "claude-haiku-5-5",
+    "partial": true,
+    "prompt_version": 2,
+    "updated_at": "2026-11-29T10:58:58Z",
+    "what": "App.jsx에 완료 화면·닉네임 변경·회원탈퇴 라우트를 추가했고, auth.js와 신규 accountRecovery.js에 탈퇴·닉네임·아이디·비밀번호 변경 및 계정 찾기 API 함수를 작성했다. Layout.jsx는 hasPassword 변화를 사용자 비교에 반영하도록 수정했다.",
+    "why": "계정 관리 UI(아이디·비밀번호 찾기/변경, 닉네임 변경, 회원탈퇴)가 실제 백엔드 API와 연결되지 않아 목업 상태였고, 이를 API에 연동하고 로그인 유형별 처리를 맞추려는 목적으로 보인다."
+  },
+  "FrontEnd/52": {
+    "evidence_paths": [
+      "youth_guide/src/api/mypage.js",
+      "youth_guide/src/api/client.js",
+      "youth_guide/src/api/review.js",
+      "youth_guide/src/components/ProfileAvatar.jsx",
+      "youth_guide/src/components/Header.jsx",
+      "youth_guide/src/pages/mypage/MyPage.jsx",
+      "youth_guide/src/pages/review/ReviewDetail.jsx"
+    ],
+    "head_sha": "e42af36f1b6820a45ecdec7a32e027caea21b7b5",
+    "how": "mypage.js의 uploadProfileImage·deleteProfileImage·profileImageUrl과 client.js의 FormData 분기가 확인된다. 사진 버전 쿼리로 캐시를 우회한다. diff가 일부만 제공되어 MyPage·Header·ReviewDetail의 실제 표시 로직과 2MB 검사 위치는 확인할 수 없다. 백엔드 연동 결과와 콘솔 에러 여부는 근거가 없어 단정하지 않는다.",
+    "model": "claude-haiku-5-5",
+    "partial": true,
+    "prompt_version": 2,
+    "updated_at": "2026-11-29T09:42:06Z",
+    "what": "고른 사진을 PUT /api/v1/me/profile-image로 업로드하고 기본 이미지 전환은 DELETE로 처리. 헤더·마이페이지·후기 상세·댓글·답글에 작성자 사진 표시, apiRequest가 FormData를 보내도록 수정. 제공된 diff에 profile-image 호출 코드는 mypage.js에 있으나 화면 연결 코드는 일부만 보인다.",
+    "why": "PR 본문에 따르면 마이페이지 프로필 사진 변경 창(#51)을 BE #76 프로필 사진 API에 연결하는 것이 목적이다. 2MB 초과 사전 안내와 사진 없을 때 마스코트 폴백도 명시됨."
+  },
+  "FrontEnd/53": {
+    "evidence_paths": [
+      "youth_guide/src/api/onboarding.js",
+      "youth_guide/src/pages/interests/InterestCertificates.jsx",
+      "youth_guide/src/pages/mypage/MyPage.jsx"
+    ],
+    "head_sha": "1f8868f38c1d6ac7da6eb6d402130bf42cbf4850",
+    "how": "loadSavedInterestIds로 기존 목록을 불러와 savedLoaded 상태에 따라 saveInterestCertificates(동기화)와 addInterestCertificates(추가만) 중 선택. 콘솔 에러 체크와 리뷰어 지정은 미완료. diff 전체가 제공됨.",
+    "model": "claude-haiku-5-5",
+    "partial": false,
+    "prompt_version": 2,
+    "updated_at": "2026-11-29T16:14:02Z",
+    "what": "관심 자격증 화면 진입 시 등록된 목록을 불러와 선택 상태로 표시하고, 불러오기 실패 시 새로 고른 것만 추가하는 로직 추가. 마이페이지 직무 설정 링크를 /onboarding/certifications에서 /firstlogin으로 변경.",
+    "why": "관심 자격증 추가 시 기존 항목이 삭제되는 버그와 배포 사이트에서 직무 설정 링크가 빈 화면이 되는 버그 해결. PR 본문에 원인(빈 선택으로 시작해 서버 목록과 맞춰 DELETE, 개발 서버 전용 라우트 연결)이 명시됨."
+  },
+  "FrontEnd/6": {
+    "evidence_paths": [
+      "youth_guide/src/pages/Home.jsx",
+      "youth_guide/src/components/Layout.jsx",
+      "youth_guide/src/components/Header.jsx",
+      "youth_guide/src/App.jsx",
+      "youth_guide/src/styles/Home.css",
+      "youth_guide/src/utils/mockAuth.js",
+      "youth_guide/src/pages/MyPage.jsx"
+    ],
+    "head_sha": "b2fe74608f613a3220136725c39ad09fc1701f99",
+    "how": "Layout이 currentUser를 관리해 Header에 props로 전달하고 Outlet context로 Home에 공급. Home은 비로그인 시 캘린더를 흐림 처리하고 일정은 mock 데이터로 표시. diff가 일부만 제공되어 mockAuth.js 내용과 Home.css 끝부분, Header 나머지 구현은 확인 불가.",
+    "model": "claude-haiku-5-5",
+    "partial": true,
+    "prompt_version": 2,
+    "updated_at": "2026-10-08T20:27:44Z",
+    "what": "Home.jsx에 캘린더(월 이동, 오늘 강조, 주 단위 일정 막대), 오늘 일정 패널, 추천 자격증 카드 6개 구현. MyPage 라우트 추가, 로그인 상태를 Layout으로 올리고 Outlet context로 전달, mockAuth.js 분리.",
+    "why": "홈 화면에 캘린더·오늘 일정·추천 자격증을 배치하고, 비로그인/로그인 상태에 따라 화면을 나누기 위한 PR. 시험 등록/삭제는 자격증 목록 API 연결 후 진행 예정으로 명시됨."
+  },
+  "FrontEnd/7": {
+    "evidence_paths": [
+      "youth_guide/src/App.jsx",
+      "youth_guide/src/pages/FindId.jsx",
+      "youth_guide/src/pages/FindIdComplete.jsx",
+      "youth_guide/src/pages/FindPassword.jsx",
+      "youth_guide/src/pages/FindPasswordComplete.jsx",
+      "youth_guide/src/pages/SignUp.jsx",
+      "youth_guide/src/pages/SignUpComplete.jsx",
+      "youth_guide/src/pages/ChangeId.jsx",
+      "youth_guide/src/pages/ChangePassword.jsx",
+      "youth_guide/src/pages/FirstLogin.jsx",
+      "youth_guide/src/pages/Login.jsx"
+    ],
+    "head_sha": "0bfaf51695518709a79f2b950564d2da27a59078",
+    "how": "조회·재설정 함수는 요청 없이 null을 반환해 완료 화면 이동이 일어나지 않는다. 회원가입은 response.ok일 때만 완료 화면으로 이동한다. 아이디 변경의 인증번호 확인은 화면의 123456 비교이며 서버 검증이 아니다. diff는 일부만 제공되어 App.jsx 라우트 등 세부 동작과 실제 응답은 확인하지 못했고, PR 본문도 AuthLayout 이동 후 화면과 일부 변경분을 재실행하지 않았다고 밝힌다.",
+    "model": "claude-haiku-5-5",
+    "partial": true,
+    "prompt_version": 2,
+    "updated_at": "2026-10-11T08:15:58Z",
+    "what": "아이디 찾기(/find-id)·비밀번호 찾기(/find-password)와 각 완료 화면, 회원가입 완료(/signup/complete), 개발 서버 전용 아이디·비밀번호 변경 화면을 추가하고 로그인 버튼 연결과 최초 로그인 자격증·NCS 조회 함수를 더했다. 계약이 없는 API 함수는 null만 반환하도록 구현했다.",
+    "why": "PR 본문에 따르면 로그인·회원가입 이후 아이디 찾기·비밀번호 찾기·회원가입 완료·아이디/비밀번호 변경 화면을 추가하기 위한 작업이며, 명세에 없는 API는 호출하지 않는다는 방침이다. 관련 이슈는 확인되지 않았다."
+  },
+  "FrontEnd/8": {
+    "evidence_paths": [
+      "youth_guide/src/api/client.js",
+      "youth_guide/src/api/auth.js",
+      "youth_guide/src/api/member.js",
+      "youth_guide/src/components/Layout.jsx",
+      "youth_guide/src/pages/Login.jsx",
+      "youth_guide/src/pages/SignUp.jsx",
+      "youth_guide/src/utils/mockAuth.js"
+    ],
+    "head_sha": "6b3ef702f7c55460079d862983c591bd5d9db2e1",
+    "how": "apiRequest가 credentials 포함 전송, 상태 변경 요청에 X-XSRF-TOKEN 첨부, 실패 응답을 ApiError로 변환한다. Layout은 마운트 시 getMe로 로그인 여부를 확인한다. diff는 일부만 제공되어 vite.config.js, SignUp.jsx 중간 구간 등의 세부 동작은 확인하지 못했다. 실제 서버 연동 결과는 PR 본문 설명에 의존한다.",
+    "model": "claude-haiku-5-5",
+    "partial": true,
+    "prompt_version": 2,
+    "updated_at": "2026-10-12T04:24:38Z",
+    "what": "src/api/client.js에 apiRequest·ApiError를, auth.js·member.js에 로그인·로그아웃·내 정보·중복 확인·인증번호·회원가입 호출을 추가했다. Login.jsx, SignUp.jsx, Layout.jsx를 실제 API에 연결하고 mockAuth.js를 삭제했다.",
+    "why": "PR 본문에 따르면 프론트엔드 로그인·회원가입 화면을 백엔드 API와 연결하고, 임시 mockLogin 스위치를 제거하기 위한 작업이다. 공통 요청 함수와 CSRF 헤더 처리로 API 호출 방식을 통일하려는 목적이 드러난다."
+  },
+  "FrontEnd/9": {
+    "evidence_paths": [
+      "youth_guide/src/pages/ReviewList.jsx",
+      "youth_guide/src/styles/ReviewList.css",
+      "youth_guide/src/utils/reviewStore.js"
+    ],
+    "head_sha": "2ad92602fb5f0bc9779b15b87bf61565c1c2af4a",
+    "how": "검색어는 자격증명 일치 항목을 먼저 배치하고 나머지 제목 일치를 뒤에 둔다. 페이지는 filtered 배열을 slice하여 계산하고 검색 시 1페이지로 초기화한다. 목록 진입 시 location.key 변화로 상태를 리셋한다. 더미 데이터는 100개 미만일 때 모듈 로드 시점에 자동 생성된다. diff에 작성자 기여를 판단할 커밋 이력은 없다.",
+    "model": "claude-haiku-5-5",
+    "partial": false,
+    "prompt_version": 2,
+    "updated_at": "2026-10-13T10:32:58Z",
+    "what": "후기 목록 화면(ReviewList.jsx, ReviewList.css)에 검색(자격증명 우선 정렬), 10개 단위 페이지네이션(8개 페이지 번호 묶음), 글쓰기 이동, 빈 결과 안내를 구현했다. reviewStore.js에 localStorage 기반 CRUD·조회수·좋아요 토글과 더미 데이터 생성 함수를 추가했다.",
+    "why": "PR 본문에 따르면 백엔드 API 연결 전 화면 확인을 위해 시험후기 목록 화면과 임시 저장소를 구현하는 목적이다. 문제 배경에 대한 구체적 서술은 부족하다."
+  }
+}
