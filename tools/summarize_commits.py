@@ -161,7 +161,7 @@ def summarize_repositories(sources, cache_path, token, limit=5, analyzer=ask_ope
     pending.sort(key=lambda item: (parse_date(item[2]["authored"]), item[0], item[2]["sha"]), reverse=True)
     completed = 0
     for name, repo, commit in pending:
-        if completed >= limit:
+        if limit is not None and completed >= limit:
             break
         diff, partial = diff_for_commit(repo, commit)
         if not diff.strip():
@@ -180,14 +180,15 @@ def main():
     parser.add_argument("--backend", type=Path, required=True)
     parser.add_argument("--cache", type=Path, default=Path("analysis/ai-summaries.json"))
     parser.add_argument("--limit", type=int, default=5)
+    parser.add_argument("--all", action="store_true", help="Analyze every pending commit in this run")
     args = parser.parse_args()
     token = os.environ.get("ANTHROPIC_API_KEY") or os.environ.get("OPENAI_API_KEY")
     if not token:
         raise SystemExit("ANTHROPIC_API_KEY or OPENAI_API_KEY is required")
-    if args.limit < 1 or args.limit > 20:
+    if not args.all and (args.limit < 1 or args.limit > 20):
         raise SystemExit("--limit must be between 1 and 20")
     analyzer = ask_claude if os.environ.get("ANTHROPIC_API_KEY") else ask_openai
-    summarize_repositories({"FrontEnd": args.frontend, "BackEnd": args.backend}, args.cache, token, args.limit, analyzer)
+    summarize_repositories({"FrontEnd": args.frontend, "BackEnd": args.backend}, args.cache, token, None if args.all else args.limit, analyzer)
 
 
 if __name__ == "__main__":

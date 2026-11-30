@@ -120,6 +120,28 @@ class SummaryTests(unittest.TestCase):
             self.assertEqual(calls, [commit["sha"]])
             self.assertEqual(json.loads(cache.read_text())[f"FrontEnd/{commit['sha']}"]["work"], "기능 추가")
 
+    def test_unlimited_backfill_summarizes_all_pending_commits(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = Path(tmp) / "source"
+            repo.mkdir()
+            git(repo, "init", "-q")
+            git(repo, "config", "user.name", "Test")
+            git(repo, "config", "user.email", "test@example.com")
+            for index in range(2):
+                (repo / f"feature{index}.py").write_text(f"print({index})\n")
+                git(repo, "add", ".")
+                git(repo, "commit", "-qm", f"Add feature {index}")
+            calls = []
+
+            def fake_analyzer(token, commit, diff, partial):
+                calls.append(commit["sha"])
+                return {"work": "추가", "contribution": "작성", "evidence_paths": [], "partial": partial, "model": "test", "prompt_version": 1}
+
+            cache = Path(tmp) / "ai-summaries.json"
+            summarize_repositories({"FrontEnd": repo}, cache, "fake-token", limit=None, analyzer=fake_analyzer)
+            self.assertEqual(len(calls), 2)
+            self.assertEqual(len(json.loads(cache.read_text())), 2)
+
 
 if __name__ == "__main__":
     unittest.main()

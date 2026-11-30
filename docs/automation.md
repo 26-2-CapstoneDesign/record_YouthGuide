@@ -37,6 +37,8 @@ Claude Ultra API 크레딧을 쓰려면 [Claude Console API keys](https://platfo
 
 `ANTHROPIC_API_KEY`를 설정하면 매 실행마다 최신 미분석 커밋 최대 5개를 Claude Messages API의 `claude-haiku-5-5`로 분석합니다. Claude 키가 없고 `OPENAI_API_KEY`가 있으면 기존 OpenAI Responses API의 `gpt-6-luna`를 사용합니다. 분석 결과는 `analysis/ai-summaries.json`에 저장해 같은 커밋에 다시 비용을 쓰지 않습니다. 기존 커밋도 예약 실행마다 조금씩 채워집니다. 분석이 끝난 커밋 문서에는 **작업·코드상 기여·근거 파일**이 표시되고, 팀원별 Notion 페이지에도 작업과 기여 문장이 표시됩니다.
 
+기존 기록을 즉시 모두 분석할 때는 GitHub Actions에서 이 워크플로를 수동 실행하며 `backfill_all`을 선택합니다. 실행 중 실패해도 완료된 요약은 다음 문서 생성·저장 단계에서 기록되고, 다음 실행은 남은 커밋부터 이어갑니다.
+
 AI 입력은 해당 커밋의 제목·변경 파일·diff입니다. `.env`와 키 파일은 제외하고 일반적인 토큰 값은 가리며, 큰 diff는 16,000자까지만 보냅니다. 이 경우 문서에 일부 diff 분석임을 표시합니다. 요약은 커밋의 코드 변경에 관한 설명으로, 실제 담당자·공동 작업·성과를 확정하지 않습니다. AI 결과를 외부 포트폴리오에 사용하기 전 원본 커밋과 비교해 확인하세요.
 
 ## Notion 연결
