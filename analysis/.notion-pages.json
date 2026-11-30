@@ -1,7 +1,7 @@
 {
   "analysis/README.md": {
     "id": "4287ea03-2e98-8157-92d6-e02e802d5b2c",
-    "sha256": "1a20dda3704b1b195b06d227dc1c143b7d26a524b498abc56c4261f0945b562e"
+    "sha256": "d949383e01f22d9e37dfc381b4f348ef011f38325f36cfa4cfff917397241e53"
   },
   "analysis/features/README.md": {
     "id": "4287ea03-2e98-81d0-bbd2-ff2b07d52177",
@@ -9,27 +9,27 @@
   },
   "analysis/people/246b1d12d2ef.md": {
     "id": "4287ea03-2e98-81aa-b062-ff373f06d042",
-    "sha256": "282afbbfe9dc3689ff0c57ac897b80b6ae7a7e91d9f11b3cf84a1a54a4b3ebed"
+    "sha256": "0244bbbb3dfc120f3befdcbd28fc56febfd711d6c3e8366ab880675ac40d389a"
   },
   "analysis/people/3ad0ae45eff4.md": {
     "id": "4287ea03-2e98-817f-8130-f50c464d4f47",
-    "sha256": "df0d1b08f0da8982d4f825ef2b36dc63473d1c8d331626c0336936063f928636"
+    "sha256": "80b499e33e9b489e2c18573cdb2394f5e2b83be3fa7a5423fe71d9d009a2824c"
   },
   "analysis/people/4983bcd26db5.md": {
     "id": "4287ea03-2e98-8168-af2c-ea27f8fde62c",
-    "sha256": "7e05ea42705800bb882dbd01036ad0ac869dd4b99c2895cccf2237a63c01050f"
+    "sha256": "101eaa358278f044aee616749d4e6881ed82e37edab1001d8c5771b524415be4"
   },
   "analysis/people/596e11d9245e.md": {
     "id": "4287ea03-2e98-8167-bd7a-e8a1339e33d2",
-    "sha256": "45161b067e884dc81d68d38760309ed1f36ae471ef867e96023dd8175724edb5"
+    "sha256": "c171bc0fcf4ccc7997fc4733cbcc7b2220d363db920694a5fa0ffdad2eec731d"
   },
   "analysis/people/c857d09db23e.md": {
     "id": "4287ea03-2e98-81d1-bdd0-e437d52a8f29",
-    "sha256": "f46c3fa626d7693f88489fda907887e16597edc78c3fdd39035175346bca685d"
+    "sha256": "882f976cf90449c61a896da155f680e1373101332a5eb79c0a4ad3b5dba0ac30"
   },
   "analysis/people/e18eadd07160.md": {
     "id": "4287ea03-2e98-81b9-9a03-d480f19bcc18",
-    "sha256": "3a837fb16f493c43f32d9831d654f626afdd9536d43c425b36477502af640f72"
+    "sha256": "ea08973e2019d5e1c92e0ec2a69dd93373e4cf396b8723776d3cb390291b53a1"
   },
   "analysis/timeline/2026-09.md": {
     "id": "4287ea03-2e98-81bd-9681-f6b78d52b562",
