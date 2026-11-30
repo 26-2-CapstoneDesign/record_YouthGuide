@@ -4,6 +4,11 @@ on:
   schedule:
     - cron: '7,22,37,52 * * * *'
   workflow_dispatch:
+    inputs:
+      backfill_all:
+        description: 'Analyze all pending commits in this run'
+        type: boolean
+        default: false
   push:
     branches: [main]
     paths:
@@ -69,9 +74,14 @@ jobs:
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          BACKFILL_ALL: ${{ inputs.backfill_all }}
         run: |
           if [ -n "$ANTHROPIC_API_KEY" ] || [ -n "$OPENAI_API_KEY" ]; then
-            python3 -m tools.summarize_commits --frontend _sources/FrontEnd --backend _sources/BackEnd --limit 5
+            if [ "$BACKFILL_ALL" = 'true' ]; then
+              python3 -m tools.summarize_commits --frontend _sources/FrontEnd --backend _sources/BackEnd --all
+            else
+              python3 -m tools.summarize_commits --frontend _sources/FrontEnd --backend _sources/BackEnd --limit 5
+            fi
           else
             echo '::notice::Set ANTHROPIC_API_KEY or OPENAI_API_KEY to enable AI commit summaries.'
           fi
