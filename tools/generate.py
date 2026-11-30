@@ -99,11 +99,21 @@ def write(path, content):
         path.write_text(content)
 
 
+def curated_documents(output, folder):
+    documents = []
+    for path in (output / folder).glob("*.md"):
+        if path.name in {"README.md", "TEMPLATE.md"}:
+            continue
+        title = next((line[2:].strip() for line in path.read_text().splitlines() if line.startswith("# ")), path.stem)
+        documents.append((title, path.name))
+    return sorted(documents, key=lambda item: (item[0].casefold(), item[1].casefold()))
+
+
 def generate(sources, output):
     output = Path(output)
     all_commits = []
     snapshots = []
-    for name, repo in sources.items():
+    for name, repo in sorted(sources.items()):
         prefix = REPOS[name]
         head = git(repo, "rev-parse", "HEAD").strip()
         snapshots.append(f"- {name}: [`{head[:12]}`](https://github.com/{ORG}/{name}/commit/{head})")
@@ -122,7 +132,7 @@ def generate(sources, output):
         month = parse_date(c["authored"]).astimezone(KST).strftime("%Y-%m")
         months[month].append(c)
         file_lines = []
-        for status, path in c["files"]:
+        for status, path in sorted(c["files"], key=lambda item: item[1].casefold()):
             file_url = f"https://github.com/{ORG}/{c['repo']}/blob/{c['sha']}/{quote(path, safe='/')}"
             file_lines.append(f"- `{status}` [{safe(path)}]({file_url})")
         note = (
@@ -145,11 +155,11 @@ def generate(sources, output):
         if len(aliases) > 1:
             lines.extend(["Git 작성자 이름: " + ", ".join(safe(alias) for alias in aliases) + ". [계정 연결 근거](../../docs/author-identities.md)", ""])
         lines.extend(["## 커밋", ""])
-        for c in reversed(entries):
+        for c in entries:
             lines.append(f"- {kst(c['authored'])} · {c['repo']} · [{safe(c['subject']) or c['sha'][:12]}](../commits/{c['filename']})")
         write(output / "people" / f"{pid}.md", "\n".join(lines) + "\n")
 
-    for month, entries in months.items():
+    for month, entries in sorted(months.items()):
         lines = [f"# {month} 작업 기록", ""]
         for c in entries:
             lines.append(f"- {kst(c['authored'])} · [{safe(person_display(c['author'], c['email']))}](../people/{c['person_id']}.md) · {c['repo']} · [{safe(c['subject']) or c['sha'][:12]}](../commits/{c['filename']})")
@@ -165,13 +175,17 @@ def generate(sources, output):
             if path.name not in filenames:
                 path.unlink()
 
-    lines = ["# YouthGuide 작업 기록", "", "FrontEnd와 BackEnd의 `develop` 브랜치 커밋을 기준으로 생성한 기록입니다. 시각은 한국 시간으로 표시하고 커밋에는 원본 시간대를 함께 보존합니다.", "", "## 분석 기준", "", *snapshots, "", "## 팀원", ""]
+    lines = ["# YouthGuide 작업 기록", "", "FrontEnd와 BackEnd의 `develop` 브랜치 커밋을 기준으로 생성한 기록입니다. 시각은 한국 시간으로 표시하고 커밋에는 원본 시간대를 함께 보존합니다.", "", "## 멤버", ""]
     for pid, entries in sorted(people.items(), key=lambda item: person_display(item[1][-1]["author"], item[1][-1]["email"]).casefold()):
         lines.append(f"- [{safe(person_display(entries[-1]['author'], entries[-1]['email']))}](people/{pid}.md) · 커밋 {len(entries)}개")
     lines.extend(["", "## 월별 기록", ""])
-    for month in sorted(months, reverse=True):
+    for month in sorted(months):
         lines.append(f"- [{month}](timeline/{month}.md) · 커밋 {len(months[month])}개")
-    lines.extend(["", "## 기능과 작업", "", "- [작업별 분석](work/README.md)", "- [기능별 분석](features/README.md)", ""])
+    for heading, folder, label in (("작업별", "work", "작업별 분석"), ("기능별", "features", "기능별 분석")):
+        lines.extend(["", f"## {heading}", "", f"- [{label}]({folder}/README.md)"])
+        for title, filename in curated_documents(output, folder):
+            lines.append(f"- [{safe(title)}]({folder}/{quote(filename, safe='-_.')})")
+    lines.extend(["", "## 분석 기준", "", *snapshots, ""])
     write(output / "README.md", "\n".join(lines))
 
 

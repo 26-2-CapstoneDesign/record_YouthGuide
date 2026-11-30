@@ -11,10 +11,10 @@
 
 - `M` [youth-guide-api/docs/CURRENT_STATE.md](https://github.com/26-2-CapstoneDesign/BackEnd/blob/67b37b0def2bc09bed4b5c813b7fa14cddee663c/youth-guide-api/docs/CURRENT_STATE.md)
 - `M` [youth-guide-api/docs/FEATURE_STATUS.md](https://github.com/26-2-CapstoneDesign/BackEnd/blob/67b37b0def2bc09bed4b5c813b7fa14cddee663c/youth-guide-api/docs/FEATURE_STATUS.md)
+- `A` [youth-guide-api/docs/features/WBS-13-16-CERTIFICATES-READ.md](https://github.com/26-2-CapstoneDesign/BackEnd/blob/67b37b0def2bc09bed4b5c813b7fa14cddee663c/youth-guide-api/docs/features/WBS-13-16-CERTIFICATES-READ.md)
 - `A` [youth-guide-api/docs/SPEC-13-16-CERTIFICATES-READ.md](https://github.com/26-2-CapstoneDesign/BackEnd/blob/67b37b0def2bc09bed4b5c813b7fa14cddee663c/youth-guide-api/docs/SPEC-13-16-CERTIFICATES-READ.md)
 - `M` [youth-guide-api/docs/SPEC-ADMIN.md](https://github.com/26-2-CapstoneDesign/BackEnd/blob/67b37b0def2bc09bed4b5c813b7fa14cddee663c/youth-guide-api/docs/SPEC-ADMIN.md)
 - `M` [youth-guide-api/docs/TERMS.md](https://github.com/26-2-CapstoneDesign/BackEnd/blob/67b37b0def2bc09bed4b5c813b7fa14cddee663c/youth-guide-api/docs/TERMS.md)
-- `A` [youth-guide-api/docs/features/WBS-13-16-CERTIFICATES-READ.md](https://github.com/26-2-CapstoneDesign/BackEnd/blob/67b37b0def2bc09bed4b5c813b7fa14cddee663c/youth-guide-api/docs/features/WBS-13-16-CERTIFICATES-READ.md)
 - `A` [youth-guide-api/docs/worklogs/WBS-13-16-CERTIFICATES-READ__claude-code__20261106T210121Z.md](https://github.com/26-2-CapstoneDesign/BackEnd/blob/67b37b0def2bc09bed4b5c813b7fa14cddee663c/youth-guide-api/docs/worklogs/WBS-13-16-CERTIFICATES-READ__claude-code__20261106T210121Z.md)
 - `A` [youth-guide-api/src/main/java/com/youthguide/api/admin/controller/AdminCertificateQueryController.java](https://github.com/26-2-CapstoneDesign/BackEnd/blob/67b37b0def2bc09bed4b5c813b7fa14cddee663c/youth-guide-api/src/main/java/com/youthguide/api/admin/controller/AdminCertificateQueryController.java)
 - `A` [youth-guide-api/src/main/java/com/youthguide/api/admin/dto/AdminCertificateDetailResponse.java](https://github.com/26-2-CapstoneDesign/BackEnd/blob/67b37b0def2bc09bed4b5c813b7fa14cddee663c/youth-guide-api/src/main/java/com/youthguide/api/admin/dto/AdminCertificateDetailResponse.java)

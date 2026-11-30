@@ -18,8 +18,8 @@
 - `A` [ai_team_docs/docs/worklogs/firstlogin-order-001__jb__20261012T155108Z.md](https://github.com/26-2-CapstoneDesign/FrontEnd/blob/70afbb4b5cdbd1dcfd90994bf0536a5afce5fa97/ai_team_docs/docs/worklogs/firstlogin-order-001__jb__20261012T155108Z.md)
 - `A` [ai_team_docs/docs/worklogs/firstlogin-steps-001__jb__20261012T010431Z.md](https://github.com/26-2-CapstoneDesign/FrontEnd/blob/70afbb4b5cdbd1dcfd90994bf0536a5afce5fa97/ai_team_docs/docs/worklogs/firstlogin-steps-001__jb__20261012T010431Z.md)
 - `A` [ai_team_docs/docs/worklogs/firstlogin-ui-001__jb__20261012T154513Z.md](https://github.com/26-2-CapstoneDesign/FrontEnd/blob/70afbb4b5cdbd1dcfd90994bf0536a5afce5fa97/ai_team_docs/docs/worklogs/firstlogin-ui-001__jb__20261012T154513Z.md)
-- `M` [youth_guide/src/App.jsx](https://github.com/26-2-CapstoneDesign/FrontEnd/blob/70afbb4b5cdbd1dcfd90994bf0536a5afce5fa97/youth_guide/src/App.jsx)
 - `A` [youth_guide/src/api/onboarding.js](https://github.com/26-2-CapstoneDesign/FrontEnd/blob/70afbb4b5cdbd1dcfd90994bf0536a5afce5fa97/youth_guide/src/api/onboarding.js)
+- `M` [youth_guide/src/App.jsx](https://github.com/26-2-CapstoneDesign/FrontEnd/blob/70afbb4b5cdbd1dcfd90994bf0536a5afce5fa97/youth_guide/src/App.jsx)
 - `M` [youth_guide/src/pages/FirstLogin.jsx](https://github.com/26-2-CapstoneDesign/FrontEnd/blob/70afbb4b5cdbd1dcfd90994bf0536a5afce5fa97/youth_guide/src/pages/FirstLogin.jsx)
 - `M` [youth_guide/src/styles/FirstLogin.css](https://github.com/26-2-CapstoneDesign/FrontEnd/blob/70afbb4b5cdbd1dcfd90994bf0536a5afce5fa97/youth_guide/src/styles/FirstLogin.css)
 

@@ -76,6 +76,42 @@ class GenerateTests(unittest.TestCase):
             second = {p.relative_to(output): p.read_bytes() for p in output.rglob("*.md")}
             self.assertEqual(first, second)
 
+    def test_navigation_and_commit_lists_are_ascending(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            source = root / "source"
+            source.mkdir()
+            git(source, "init", "-q")
+            git(source, "config", "user.name", "Committer")
+            git(source, "config", "user.email", "committer@example.com")
+            for day, author in (("2026-09-10", "Zoe"), ("2026-10-10", "Alice"), ("2026-11-10", "Alice")):
+                (source / f"{day}.txt").write_text(day)
+                git(source, "add", ".")
+                git(source, "commit", "-qm", day, env={
+                    **__import__("os").environ,
+                    "GIT_AUTHOR_NAME": author,
+                    "GIT_AUTHOR_EMAIL": f"{author.lower()}@example.com",
+                    "GIT_AUTHOR_DATE": f"{day}T10:00:00+09:00",
+                    "GIT_COMMITTER_DATE": f"{day}T10:05:00+09:00",
+                })
+            output = root / "analysis"
+            work = output / "work"
+            work.mkdir(parents=True)
+            (work / "a.md").write_text("# Zeta work\n")
+            (work / "z.md").write_text("# Alpha work\n")
+            generate({"FrontEnd": source}, output)
+
+            index = (output / "README.md").read_text()
+            self.assertLess(index.index("## 멤버"), index.index("## 월별"))
+            self.assertLess(index.index("## 월별"), index.index("## 작업별"))
+            self.assertLess(index.index("## 작업별"), index.index("## 기능별"))
+            self.assertLess(index.index("[Alice]"), index.index("[Zoe]"))
+            self.assertLess(index.index("[2026-09]"), index.index("[2026-10]"))
+            self.assertLess(index.index("[2026-10]"), index.index("[2026-11]"))
+            self.assertLess(index.index("[Alpha work]"), index.index("[Zeta work]"))
+            alice = (output / "people" / f"{person_id('Alice', 'alice@example.com')}.md").read_text()
+            self.assertLess(alice.index("2026-10-10"), alice.index("2026-11-10"))
+
 
 if __name__ == "__main__":
     unittest.main()
