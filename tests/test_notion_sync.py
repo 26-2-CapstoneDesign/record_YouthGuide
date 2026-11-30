@@ -74,6 +74,19 @@ class NotionSyncTests(unittest.TestCase):
         self.assertIn("https://github.com/owner/repo/blob/main/analysis/people/alice.md", result)
         self.assertIn("https://example.com", result)
 
+    def test_pr_index_links_to_synced_notion_pr_pages(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            pr_dir = root / "analysis" / "pull-requests"
+            pr_dir.mkdir(parents=True)
+            (pr_dir / "FE-7.md").write_text("# PR 7\n\n## 왜\n\n이유\n")
+            (pr_dir / "README.md").write_text("# PR별\n\n- [PR 7](FE-7.md)\n")
+            client = FakeNotion()
+            sync_notes(client, root / "analysis", root / "mapping.json", "parent", "owner/repo", "main")
+            self.assertEqual(client.created[0][1], "PR 7")
+            self.assertEqual(client.created[1][1], "PR별")
+            self.assertIn("https://www.notion.so/page1", client.created[1][2])
+
     def test_creates_then_updates_same_page(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
