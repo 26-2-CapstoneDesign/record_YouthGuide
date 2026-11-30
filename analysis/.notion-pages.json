@@ -141,7 +141,7 @@
   },
   "analysis/people/246b1d12d2ef.md": {
     "id": "4287ea03-2e98-81aa-b062-ff373f06d042",
-    "sha256": "a9ec11899852793bc5f9cd7e3cb3d2a0bd2161536c62942a663f18a76d9c5a63"
+    "sha256": "1a26abe85df495753a9bf3d0fd1f4effc72896be7c14e1771898770fe69595f6"
   },
   "analysis/people/3ad0ae45eff4.md": {
     "id": "4287ea03-2e98-817f-8130-f50c464d4f47",
@@ -697,7 +697,7 @@
   },
   "analysis/pull-requests/README.md": {
     "id": "4287ea03-2e98-81de-8cab-f1fe219e8ef7",
-    "sha256": "3d6070635d4a7c7810aff8ed4b54349b4c0f303891744842f60f8efae455c38f"
+    "sha256": "a7bf3646e40cc71b92cb6b7a336d372477fe4149637e918aa6cfb6e334da2d79"
   },
   "analysis/timeline/2026-09.md": {
     "id": "4287ea03-2e98-81bd-9681-f6b78d52b562",
@@ -709,7 +709,7 @@
   },
   "analysis/timeline/2026-11.md": {
     "id": "4287ea03-2e98-818a-82cf-f96a12494a83",
-    "sha256": "1416a88ad4be6271fbe0d7fcdfd5b0b5c0efdbe9fe9b1c35fdb814f1d9fc4318"
+    "sha256": "b9d0d76d554b5eaea3d237fbdf12e9b834151ecf61d21a335338433aa2435d42"
   },
   "analysis/work/AUTO-BE-REVIEW-PROFANITY-FILTER.md": {
     "id": "4287ea03-2e98-81ae-aed7-ed28f2384988",
