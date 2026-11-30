@@ -21,8 +21,9 @@ LINK = re.compile(r"(?<!!)\[([^\]]+)\]\(([^)]+\.md)\)")
 PARENT_NAV = re.compile(r"^## YouthGuide 자동 기록 목차\s*\n.*?^---\s*$", re.MULTILINE | re.DOTALL)
 
 
-def convert_links(markdown, path, repository, branch):
-    """Replace local Markdown links with public GitHub URLs for Notion readers."""
+def convert_links(markdown, path, repository, branch, mapping=None):
+    """Replace local Markdown links with Notion pages when synced, else GitHub URLs."""
+    mapping = mapping or {}
     def replace(match):
         label, target = match.groups()
         if target.startswith(("https://", "http://")):
@@ -35,6 +36,9 @@ def convert_links(markdown, path, repository, branch):
             elif part != ".":
                 parts.append(part)
         absolute = "/".join(parts)
+        page = mapping.get(absolute)
+        if page:
+            return f"[{label}](https://www.notion.so/{page['id'].replace('-', '')})"
         return f"[{label}](https://github.com/{repository}/blob/{quote(branch, safe='')}/{quote(absolute, safe='/')})"
 
     return LINK.sub(replace, markdown)
@@ -117,9 +121,11 @@ class NotionClient:
 
 
 def notes_to_sync(analysis):
-    yield analysis / "README.md"
-    for folder in ("people", "timeline", "work", "features", "pull-requests"):
+    for folder in ("people", "timeline", "work", "features"):
         yield from (path for path in sorted((analysis / folder).glob("*.md")) if path.name != "TEMPLATE.md")
+    yield from (path for path in sorted((analysis / "pull-requests").glob("*.md")) if path.name != "README.md")
+    yield analysis / "pull-requests" / "README.md"
+    yield analysis / "README.md"
 
 
 def sync_notes(client, analysis, mapping_path, parent, repository, branch):
@@ -133,7 +139,7 @@ def sync_notes(client, analysis, mapping_path, parent, repository, branch):
             continue
         key = path.relative_to(root).as_posix()
         active_keys.add(key)
-        markdown = convert_links(path.read_text(), Path(key), repository, branch)
+        markdown = convert_links(path.read_text(), Path(key), repository, branch, mapping)
         digest = hashlib.sha256(markdown.encode()).hexdigest()
         existing = mapping.get(key)
         if existing and existing["sha256"] == digest:
