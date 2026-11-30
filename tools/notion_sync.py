@@ -19,6 +19,7 @@ API_ROOT = "https://api.notion.com/v1"
 VERSION = "2026-03-11"
 LINK = re.compile(r"(?<!!)\[((?:\\.|[^\]])+)\]\(([^)]+\.md)\)")
 PARENT_NAV = re.compile(r"^## YouthGuide 자동 기록 목차\s*\n.*?^---\s*$", re.MULTILINE | re.DOTALL)
+CATEGORIES = (("people", "멤버별", "멤버"), ("timeline", "월별 기록", "월별 기록"), ("work", "작업별", "작업별"), ("features", "기능별", "기능별"), ("pull-requests", "PR별", "PR별"))
 
 
 def convert_links(markdown, path, repository, branch, mapping=None):
@@ -119,13 +120,20 @@ class NotionClient:
     def trash_page(self, page_id):
         self.request("PATCH", f"/pages/{page_id}", {"in_trash": True})
 
+    def move_page(self, page_id, parent):
+        self.request("POST", f"/pages/{page_id}/move", {"parent": {"type": "page_id", "page_id": parent}})
+
 
 def notes_to_sync(analysis):
     for folder in ("people", "timeline", "work", "features"):
         yield from (path for path in sorted((analysis / folder).glob("*.md")) if path.name != "TEMPLATE.md")
     yield from (path for path in sorted((analysis / "pull-requests").glob("*.md")) if path.name != "README.md")
     yield analysis / "pull-requests" / "README.md"
-    yield analysis / "README.md"
+
+
+def save_mapping(path, mapping):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(mapping, ensure_ascii=False, indent=2, sort_keys=True) + "\n")
 
 
 def sync_notes(client, analysis, mapping_path, parent, repository, branch):
@@ -152,44 +160,101 @@ def sync_notes(client, analysis, mapping_path, parent, repository, branch):
         else:
             page_id = client.create_page(parent, title, markdown)
         mapping[key] = {"id": page_id, "sha256": digest}
-        mapping_path.parent.mkdir(parents=True, exist_ok=True)
-        mapping_path.write_text(json.dumps(mapping, ensure_ascii=False, indent=2, sort_keys=True) + "\n")
+        save_mapping(mapping_path, mapping)
 
     for key in sorted(set(mapping) - active_keys):
-        if not key.startswith(f"{analysis.name}/") or not key.endswith(".md"):
+        if key == f"{analysis.name}/README.md" or not key.startswith(f"{analysis.name}/") or not key.endswith(".md"):
             continue
         client.trash_page(mapping[key]["id"])
         del mapping[key]
-        mapping_path.write_text(json.dumps(mapping, ensure_ascii=False, indent=2, sort_keys=True) + "\n")
+        save_mapping(mapping_path, mapping)
+
+    return mapping
+
+
+def category_markdown(index, folder, title, heading):
+    section = re.search(rf"(?ms)^## {re.escape(heading)}\s*\n(.*?)(?=^## |\Z)", index)
+    if not section:
+        raise RuntimeError(f"Index has no {heading} section")
+    lines = [line for line in section.group(1).strip().splitlines()
+             if f"]({folder}/README.md)" not in line]
+    return f"## YouthGuide {title} 목차\n\n" + "\n".join(lines).strip() + "\n\n---"
+
+
+def organize_pages(client, analysis, mapping_path, parent, repository, branch):
+    """Keep one generated archive under the parent, with category pages holding the notes."""
+    analysis = Path(analysis)
+    mapping_path = Path(mapping_path)
+    mapping = json.loads(mapping_path.read_text()) if mapping_path.exists() else {}
+    index = (analysis / "README.md").read_text()
+    root_key = f"{analysis.name}/README.md"
+    root = mapping.get(root_key)
+    if not root:
+        page_id = client.create_page(parent, "YouthGuide 작업 기록", "# YouthGuide 작업 기록\n\n자동 기록은 분류별 페이지에서 확인하세요.\n")
+        root = mapping[root_key] = {"id": page_id, "parent": parent, "compact": True}
+        save_mapping(mapping_path, mapping)
+    elif not root.get("compact"):
+        # Do this before adding children: Notion refuses replace_content if it would delete them.
+        client.update_page(root["id"], "자동 기록은 분류별 페이지에서 확인하세요.\n")
+        root["compact"] = True
+        root["parent"] = parent
+        save_mapping(mapping_path, mapping)
+
+    for folder, title, _ in CATEGORIES:
+        key = f"notion:{folder}"
+        page = mapping.get(key)
+        if not page:
+            page_id = client.create_page(root["id"], title, f"# {title}\n")
+            mapping[key] = {"id": page_id, "parent": root["id"]}
+            save_mapping(mapping_path, mapping)
+
+    for folder, _, _ in CATEGORIES:
+        destination = mapping[f"notion:{folder}"]["id"]
+        for key in sorted(mapping):
+            if not key.startswith(f"{analysis.name}/{folder}/") or not key.endswith(".md"):
+                continue
+            page = mapping[key]
+            if page.get("parent") != destination:
+                client.move_page(page["id"], destination)
+                page["parent"] = destination
+                save_mapping(mapping_path, mapping)
+
+    for folder, title, heading in CATEGORIES:
+        page = mapping[f"notion:{folder}"]
+        if folder == "pull-requests":
+            source = (analysis / folder / "README.md").read_text()
+            navigation = f"## YouthGuide {title} 목차\n\n" + re.sub(r"^# [^\n]*\n\s*", "", source, count=1).strip() + "\n\n---"
+            source_path = Path(f"{analysis.name}/{folder}/README.md")
+        else:
+            navigation = category_markdown(index, folder, title, heading)
+            source_path = Path(root_key)
+        navigation = convert_links(navigation, source_path, repository, branch, mapping)
+        digest = hashlib.sha256(navigation.encode()).hexdigest()
+        if page.get("navigation_sha256") == digest:
+            continue
+        current = client.get_markdown(page["id"])
+        pattern = re.compile(rf"^## YouthGuide {re.escape(title)} 목차\s*\n.*?^---\s*$", re.MULTILINE | re.DOTALL)
+        match = pattern.search(current)
+        if match:
+            client.update_navigation(page["id"], match.group(), navigation)
+        else:
+            client.insert_navigation(page["id"], navigation)
+        page["navigation_sha256"] = digest
+        save_mapping(mapping_path, mapping)
 
     return mapping
 
 
 def build_parent_navigation(index_markdown, mapping):
-    """Build links to generated Notion pages in the index's category order."""
+    """Show only category entry points on the parent page."""
     lines = ["## YouthGuide 자동 기록 목차", "", "멤버 · 월별 기록 · 작업별 · 기능별 · PR별 순서로 정리한 자동 생성 기록입니다.", ""]
-    in_navigation = False
-    for line in index_markdown.splitlines():
-        if line == "## 멤버":
-            in_navigation = True
-        if line == "## 분석 기준":
-            break
-        if not in_navigation:
-            continue
-        if line.startswith("## "):
-            lines.append("#" + line)
-        else:
-            def notion_link(match):
-                label, target = match.groups()
-                key = "analysis/" + target
-                page = mapping.get(key)
-                if not page:
-                    raise RuntimeError(f"Missing Notion page mapping for {key}")
-                return f"[{label}](https://www.notion.so/{page['id'].replace('-', '')})"
-
-            lines.append(LINK.sub(notion_link, line))
-    if not in_navigation:
-        raise RuntimeError("Index has no member section")
+    for folder, title, heading in CATEGORIES:
+        if f"## {heading}" not in index_markdown:
+            raise RuntimeError(f"Index has no {heading} section")
+        page = mapping.get(f"notion:{folder}")
+        if not page:
+            raise RuntimeError(f"Missing Notion category mapping for {folder}")
+        lines.extend([f"### {heading}", "", f"- [{title}](https://www.notion.so/{page['id'].replace('-', '')})", ""])
     lines.extend(["", "---"])
     return "\n".join(lines)
 
@@ -220,7 +285,8 @@ def main():
     if not token or not parent:
         raise SystemExit("NOTION_TOKEN and NOTION_PARENT_PAGE_ID are required")
     client = NotionClient(token)
-    mapping = sync_notes(client, args.analysis, args.mapping, parent, repository, branch)
+    sync_notes(client, args.analysis, args.mapping, parent, repository, branch)
+    mapping = organize_pages(client, args.analysis, args.mapping, parent, repository, branch)
     sync_parent_navigation(client, args.analysis / "README.md", mapping, parent)
 
 

@@ -2,7 +2,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from tools.notion_sync import build_parent_navigation, convert_links, sync_notes, sync_parent_navigation
+from tools.notion_sync import build_parent_navigation, convert_links, organize_pages, sync_notes, sync_parent_navigation
 
 
 class FakeNotion:
@@ -10,32 +10,54 @@ class FakeNotion:
         self.created = []
         self.updated = []
         self.trashed = []
+        self.moved = []
+        self.pages = {}
 
     def create_page(self, parent, title, markdown):
         self.created.append((parent, title, markdown))
-        return f"page-{len(self.created)}"
+        page_id = f"page-{len(self.created)}"
+        self.pages[page_id] = markdown
+        return page_id
 
     def update_page(self, page_id, markdown):
         self.updated.append((page_id, markdown))
+        self.pages[page_id] = markdown
+
+    def get_markdown(self, page_id):
+        return self.pages[page_id]
+
+    def insert_navigation(self, page_id, markdown):
+        self.pages[page_id] = markdown + "\n\n" + self.pages[page_id]
+
+    def update_navigation(self, page_id, old, new):
+        self.pages[page_id] = self.pages[page_id].replace(old, new, 1)
 
     def trash_page(self, page_id):
         self.trashed.append(page_id)
 
+    def move_page(self, page_id, parent):
+        self.moved.append((page_id, parent))
+
 
 class NotionSyncTests(unittest.TestCase):
     def test_parent_navigation_uses_notion_links_and_category_order(self):
-        index = "# Index\n\n## 멤버\n\n- [Alice](people/alice.md)\n\n## 월별 기록\n\n- [2026-09](timeline/2026-09.md)\n\n## 작업별\n\n- [작업](work/README.md)\n\n## 기능별\n\n- [기능](features/README.md)\n\n## 분석 기준\n"
+        index = "# Index\n\n## 멤버\n\n- [Alice](people/alice.md)\n\n## 월별 기록\n\n- [2026-09](timeline/2026-09.md)\n\n## 작업별\n\n- [작업](work/README.md)\n\n## 기능별\n\n- [기능](features/README.md)\n\n## PR별\n\n- [PR별 분석](pull-requests/README.md)\n\n## 분석 기준\n"
         mapping = {
+            "notion:people": {"id": "aaaa-bbbb"},
             "analysis/people/alice.md": {"id": "1111-2222"},
+            "notion:timeline": {"id": "cccc-dddd"},
             "analysis/timeline/2026-09.md": {"id": "3333-4444"},
-            "analysis/work/README.md": {"id": "5555-6666"},
-            "analysis/features/README.md": {"id": "7777-8888"},
+            "notion:work": {"id": "5555-6666"},
+            "notion:features": {"id": "7777-8888"},
+            "notion:pull-requests": {"id": "9999-0000"},
         }
         nav = build_parent_navigation(index, mapping)
         self.assertLess(nav.index("### 멤버"), nav.index("### 월별 기록"))
         self.assertLess(nav.index("### 월별 기록"), nav.index("### 작업별"))
         self.assertLess(nav.index("### 작업별"), nav.index("### 기능별"))
-        self.assertIn("https://www.notion.so/11112222", nav)
+        self.assertIn("https://www.notion.so/aaaabbbb", nav)
+        self.assertNotIn("https://www.notion.so/11112222", nav)
+        self.assertEqual(nav.count("https://www.notion.so/"), 5)
 
     def test_parent_navigation_preserves_other_content_and_updates_in_place(self):
         class Parent:
@@ -56,17 +78,51 @@ class NotionSyncTests(unittest.TestCase):
 
         with tempfile.TemporaryDirectory() as tmp:
             index = Path(tmp) / "README.md"
-            index.write_text("## 멤버\n\n- [Alice](people/alice.md)\n\n## 기능별\n\n- [기능](features/README.md)\n\n## 분석 기준\n")
-            mapping = {"analysis/people/alice.md": {"id": "1111"}, "analysis/features/README.md": {"id": "2222"}}
+            index.write_text("## 멤버\n\n- [Alice](people/alice.md)\n\n## 월별 기록\n\n## 작업별\n\n## 기능별\n\n- [기능](features/README.md)\n\n## PR별\n\n## 분석 기준\n")
+            mapping = {"notion:people": {"id": "1111"}, "notion:timeline": {"id": "4444"}, "notion:work": {"id": "5555"}, "notion:features": {"id": "2222"}, "notion:pull-requests": {"id": "6666"}}
             parent = Parent()
             sync_parent_navigation(parent, index, mapping, "parent")
             sync_parent_navigation(parent, index, mapping, "parent")
             self.assertEqual((parent.inserts, parent.updates), (1, 0))
-            index.write_text(index.read_text().replace("Alice", "Alicia"))
+            mapping["notion:people"]["id"] = "3333"
             sync_parent_navigation(parent, index, mapping, "parent")
             self.assertEqual((parent.inserts, parent.updates), (1, 1))
             self.assertIn("Existing parent content", parent.markdown)
-            self.assertIn("Alicia", parent.markdown)
+            self.assertIn("https://www.notion.so/3333", parent.markdown)
+
+    def test_existing_pages_move_under_category_indexes_without_changing_ids(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            analysis = root / "analysis"
+            for folder, name in (("people", "alice"), ("timeline", "2026-11"), ("work", "AUTO-task"), ("features", "AUTO-feature"), ("pull-requests", "FE-7")):
+                directory = analysis / folder
+                directory.mkdir(parents=True)
+                (directory / f"{name}.md").write_text(f"# {name}\n\nDetails\n")
+            (analysis / "work" / "README.md").write_text("# 작업별 분석\n")
+            (analysis / "features" / "README.md").write_text("# 기능별 분석\n")
+            (analysis / "pull-requests" / "README.md").write_text("# PR별 분석\n\n- [PR 7](FE-7.md)\n")
+            (analysis / "README.md").write_text("# Index\n\n## 멤버\n\n- [Alice](people/alice.md)\n\n## 월별 기록\n\n- [November](timeline/2026-11.md)\n\n## 작업별\n\n- [Task](work/AUTO-task.md)\n\n## 기능별\n\n- [Feature](features/AUTO-feature.md)\n\n## PR별\n\n- [PR별 분석](pull-requests/README.md)\n\n## 분석 기준\n")
+            mapping_path = analysis / ".notion-pages.json"
+            client = FakeNotion()
+            client.pages["legacy-root"] = "# YouthGuide 작업 기록\n\n- Alice\n"
+            mapping_path.write_text('{"analysis/README.md": {"id": "legacy-root", "sha256": "old"}}')
+            original = sync_notes(client, analysis, mapping_path, "parent", "owner/repo", "main")
+            detail_id = original["analysis/work/AUTO-task.md"]["id"]
+            organized = organize_pages(client, analysis, mapping_path, "parent", "owner/repo", "main")
+            self.assertEqual(organized["analysis/work/AUTO-task.md"]["id"], detail_id)
+            self.assertEqual(organized["analysis/README.md"]["id"], "legacy-root")
+            self.assertIn((detail_id, organized["notion:work"]["id"]), client.moved)
+            self.assertIn((organized["analysis/work/README.md"]["id"], organized["notion:work"]["id"]), client.moved)
+            self.assertEqual(organized["notion:people"]["parent"], organized["analysis/README.md"]["id"])
+            self.assertEqual(organized["analysis/people/alice.md"]["parent"], organized["notion:people"]["id"])
+            self.assertIn(organized["analysis/work/AUTO-task.md"]["id"].replace("-", ""), client.pages[organized["notion:work"]["id"]])
+            self.assertIn(organized["analysis/pull-requests/FE-7.md"]["id"].replace("-", ""), client.pages[organized["notion:pull-requests"]["id"]])
+            self.assertNotIn("Alice", client.pages[organized["analysis/README.md"]["id"]])
+            moves = len(client.moved)
+            updates = len(client.updated)
+            sync_notes(client, analysis, mapping_path, "parent", "owner/repo", "main")
+            organize_pages(client, analysis, mapping_path, "parent", "owner/repo", "main")
+            self.assertEqual((len(client.moved), len(client.updated)), (moves, updates))
 
     def test_relative_links_become_github_links(self):
         text = "[member](../people/alice.md) [source](https://example.com)"
