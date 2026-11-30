@@ -123,6 +123,43 @@ class GenerateTests(unittest.TestCase):
             alice = (output / "people" / f"{person_id('Alice', 'alice@example.com')}.md").read_text()
             self.assertLess(alice.index("2026-10-10"), alice.index("2026-11-10"))
 
+    def test_source_worklogs_and_features_become_linked_analysis_notes(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            source = root / "frontend"
+            worklogs = source / "ai_team_docs" / "docs" / "worklogs"
+            features = source / "ai_team_docs" / "docs" / "features"
+            worklogs.mkdir(parents=True)
+            features.mkdir(parents=True)
+            git(source, "init", "-q")
+            git(source, "config", "user.name", "Alice")
+            git(source, "config", "user.email", "alice@example.com")
+            (worklogs / "login-ui__alice.md").write_text("# 로그인 화면 작업\n\n```yaml\nrecord_type: session\ntemplate: false\ntask_id: login-ui\nfeature_id: LOGIN\nsummary_ko: 로그인 버튼과 입력 검사를 구현했다.\nrecorded_at: '2026-11-01T00:00:00Z'\nimplementation_status: IMPLEMENTED\n```\n")
+            (features / "LOGIN.md").write_text("# 로그인\n\n```yaml\nrecord_type: feature\ntemplate: false\nfeature_id: LOGIN\nsummary_ko: 로그인 화면과 API를 연결한다.\nupdated_at: '2026-11-02T00:00:00Z'\nintegration_status: NOT_MERGED\nconnections:\n  - from: {path: Login.jsx, symbol: submit}\n    to: {path: authClient.js, symbol: login}\n```\n")
+            git(source, "add", ".")
+            git(source, "commit", "-qm", "Document login work")
+            output = root / "analysis"
+            generate({"FrontEnd": source}, output)
+
+            work = output / "work" / "AUTO-FE-login-ui.md"
+            feature = output / "features" / "AUTO-LOGIN.md"
+            self.assertIn("로그인 버튼과 입력 검사를 구현했다.", work.read_text())
+            self.assertIn("../features/AUTO-LOGIN.md", work.read_text())
+            self.assertIn("../work/AUTO-FE-login-ui.md", feature.read_text())
+            self.assertIn("Login.jsx → authClient.js", feature.read_text())
+            self.assertIn("원본 작업 기록", work.read_text())
+            self.assertIn("기록 문서 변경 커밋", work.read_text())
+            index = (output / "README.md").read_text()
+            self.assertIn("work/AUTO-FE-login-ui.md", index)
+            self.assertIn("features/AUTO-LOGIN.md", index)
+
+            manual = output / "work" / "manual.md"
+            manual.write_text("# 수동 분석\n")
+            (worklogs / "login-ui__alice.md").unlink()
+            generate({"FrontEnd": source}, output)
+            self.assertFalse(work.exists())
+            self.assertTrue(manual.exists())
+
 
 if __name__ == "__main__":
     unittest.main()

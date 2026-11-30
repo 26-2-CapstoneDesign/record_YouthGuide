@@ -3,6 +3,7 @@
 import argparse
 import hashlib
 import json
+import re
 import subprocess
 from collections import defaultdict
 from datetime import datetime
@@ -12,6 +13,10 @@ from zoneinfo import ZoneInfo
 
 
 REPOS = {"FrontEnd": "FE", "BackEnd": "BE"}
+SOURCE_DOCS = {
+    "FrontEnd": {"work": "ai_team_docs/docs/worklogs", "features": "ai_team_docs/docs/features"},
+    "BackEnd": {"work": "youth-guide-api/docs/worklogs", "features": "youth-guide-api/docs/features"},
+}
 ORG = "26-2-CapstoneDesign"
 KST = ZoneInfo("Asia/Seoul")
 
@@ -110,6 +115,126 @@ def curated_documents(output, folder):
     return sorted(documents, key=lambda item: (item[0].casefold(), item[1].casefold()))
 
 
+def document_metadata(markdown):
+    match = re.search(r"```yaml\s*\n(.*?)\n```", markdown, re.DOTALL)
+    if not match:
+        return {}
+    metadata = {}
+    for line in match.group(1).splitlines():
+        field = re.fullmatch(r"([a-z_]+):\s*(.*)", line)
+        if field:
+            value = field.group(2).strip()
+            metadata[field.group(1)] = value[1:-1] if len(value) > 1 and value[0] == value[-1] and value[0] in "\"'" else value
+    return metadata
+
+
+def document_title(markdown, fallback):
+    return next((line[2:].strip() for line in markdown.splitlines() if line.startswith("# ")), fallback)
+
+
+def document_id(value):
+    return re.sub(r"[^A-Za-z0-9_-]+", "-", value).strip("-")
+
+
+def documented_connections(markdown):
+    block = re.search(r"```yaml\s*\n(.*?)\n```", markdown, re.DOTALL)
+    if not block:
+        return []
+    section = re.search(r"(?m)^connections:\s*\n((?:[ \t]+.*\n?)*)", block.group(1))
+    if not section:
+        return []
+    pairs = re.findall(r"(?m)^\s+- from:\s*\{path:\s*([^,}]+)[^\n]*\n\s+to:\s*\{path:\s*([^,}]+)", section.group(1))
+    return [(start.strip().strip("\"'"), end.strip().strip("\"'")) for start, end in pairs]
+
+
+def generate_source_analysis(sources, output, all_commits):
+    """Index source-owned work and feature records without claiming their status is verified here."""
+    changed = defaultdict(list)
+    for commit in all_commits:
+        for _, path in commit["files"]:
+            changed[(commit["repo"], path)].append(commit)
+    work = defaultdict(list)
+    features = defaultdict(list)
+    for repo_name, repo in sources.items():
+        for kind in ("work", "features"):
+            for path in sorted((Path(repo) / SOURCE_DOCS[repo_name][kind]).glob("*.md")):
+                markdown = path.read_text(errors="replace")
+                metadata = document_metadata(markdown)
+                expected = "session" if kind == "work" else "feature"
+                if metadata.get("record_type") != expected or metadata.get("template") == "true":
+                    continue
+                record_id = metadata.get("task_id" if kind == "work" else "feature_id")
+                if not record_id or record_id == "null" or not document_id(record_id):
+                    continue
+                relative = path.relative_to(repo).as_posix()
+                item = {"repo": repo_name, "path": relative, "title": document_title(markdown, path.stem), "metadata": metadata, "commits": changed[(repo_name, relative)], "connections": documented_connections(markdown)}
+                key = (repo_name, record_id) if kind == "work" else record_id
+                (work if kind == "work" else features)[key].append(item)
+
+    generated = {"work": set(), "features": set()}
+    work_names = {key: f"AUTO-{REPOS[key[0]]}-{document_id(key[1])}.md" for key in work}
+    feature_names = {key: f"AUTO-{document_id(key)}.md" for key in features}
+
+    def source_link(item):
+        head = git(sources[item["repo"]], "rev-parse", "HEAD").strip()
+        return f"https://github.com/{ORG}/{item['repo']}/blob/{head}/{quote(item['path'], safe='/')}"
+
+    def commit_lines(items):
+        found = {commit["sha"]: commit for item in items for commit in item["commits"]}
+        lines = []
+        for commit in sorted(found.values(), key=lambda c: (parse_date(c["authored"]), c["sha"])):
+            lines.append(f"- {kst(commit['authored'])} · [{safe(person_display(commit['author'], commit['email']))}](../people/{commit['person_id']}.md) · [{safe(commit['subject']) or commit['sha'][:12]}](../commits/{commit['filename']})")
+        return lines or ["- 원본 문서의 변경 커밋을 현재 수집 브랜치에서 찾지 못함"]
+
+    for key, items in work.items():
+        items.sort(key=lambda item: (item["metadata"].get("recorded_at", ""), item["path"]))
+        latest = items[-1]
+        metadata = latest["metadata"]
+        filename = work_names[key]
+        generated["work"].add(filename)
+        lines = [f"# {safe(latest['title'])}", "", f"- 저장소: {key[0]}", f"- 작업 ID: `{safe(key[1])}`", f"- 원본 기록 시각: {safe(metadata.get('recorded_at', '미기록'))}"]
+        for status in ("implementation_status", "work_status", "verification_status", "integration_status", "deployment_status"):
+            if metadata.get(status):
+                lines.append(f"- 원본 문서의 {status}: `{safe(metadata[status])}`")
+        feature_id = metadata.get("feature_id")
+        if feature_id in feature_names:
+            lines.append(f"- 관련 기능: [{safe(feature_id)}](../features/{feature_names[feature_id]})")
+        lines.extend(["", "## 작업 분석", "", safe(metadata.get("summary_ko", "원본 문서에 요약이 없습니다.")), "", "## 원본 작업 기록", ""])
+        for item in items:
+            lines.append(f"- {safe(item['metadata'].get('recorded_at', '시각 미기록'))} · [{safe(item['title'])}]({source_link(item)})")
+        lines.extend(["", "## 기록 문서 변경 커밋", "", *commit_lines(items), "", "상태와 설명은 원본 작업 기록의 주장입니다. 실행 여부와 실제 담당 범위는 연결된 코드·검증 기록에서 확인하세요.", ""])
+        write(output / "work" / filename, "\n".join(lines))
+
+    for feature_id, items in features.items():
+        items.sort(key=lambda item: (item["repo"], item["path"]))
+        filename = feature_names[feature_id]
+        generated["features"].add(filename)
+        lines = [f"# {safe(items[0]['title'])}", "", f"- 기능 ID: `{safe(feature_id)}`", "", "## 저장소별 기능 분석", ""]
+        for item in items:
+            metadata = item["metadata"]
+            lines.extend([f"### {item['repo']}", "", safe(metadata.get("summary_ko", "원본 문서에 요약이 없습니다.")), ""])
+            for status in ("implementation_status", "verification_status", "integration_status", "deployment_status"):
+                if metadata.get(status):
+                    lines.append(f"- 원본 문서의 {status}: `{safe(metadata[status])}`")
+            lines.extend([f"- [원본 기능 문서]({source_link(item)})", ""])
+            if item["connections"]:
+                lines.extend(["문서화된 코드 연결:", ""])
+                lines.extend(f"- {safe(start)} → {safe(end)}" for start, end in item["connections"])
+                lines.append("")
+        related = [(key, name) for key, name in work_names.items() if any(item["metadata"].get("feature_id") == feature_id for item in work[key])]
+        lines.extend(["## 관련 작업", ""])
+        lines.extend(f"- [{safe(key[1])}](../work/{name})" for key, name in sorted(related))
+        if not related:
+            lines.append("- 연결된 작업 기록 없음")
+        lines.extend(["", "## 기록 문서 변경 커밋", "", *commit_lines(items), "", "기능 상태와 설명은 원본 기능 문서의 기록입니다. 원본 문서의 코드 연결·검증 근거를 함께 확인하세요.", ""])
+        write(output / "features" / filename, "\n".join(lines))
+
+    for folder, filenames in generated.items():
+        for path in (output / folder).glob("AUTO-*.md"):
+            if path.name not in filenames:
+                path.unlink()
+
+
 def generate(sources, output):
     output = Path(output)
     summaries_path = output / "ai-summaries.json"
@@ -196,6 +321,8 @@ def generate(sources, output):
         for path in (output / folder).glob("*.md"):
             if path.name not in filenames:
                 path.unlink()
+
+    generate_source_analysis(sources, output, all_commits)
 
     lines = ["# YouthGuide 작업 기록", "", "FrontEnd와 BackEnd의 `develop` 브랜치 커밋을 기준으로 생성한 기록입니다. 시각은 한국 시간으로 표시하고 커밋에는 원본 시간대를 함께 보존합니다.", "", "## 멤버", ""]
     for pid, entries in sorted(people.items(), key=lambda item: person_display(item[1][-1]["author"], item[1][-1]["email"]).casefold()):

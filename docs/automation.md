@@ -8,7 +8,7 @@
 - `26-2-CapstoneDesign/BackEnd`의 `develop` 브랜치
 - 작성자와 커미터, 원본 시간대와 한국 시간, 커밋 메시지, 변경 파일, 원본 커밋 링크
 
-`analysis/commits`, `analysis/people`, `analysis/timeline`, `analysis/README.md`는 자동 생성 파일입니다. 직접 편집하지 마세요. 기능 해설은 `analysis/work`와 `analysis/features`에 작성합니다. 이 두 폴더의 수동 문서는 자동 생성기가 덮어쓰지 않습니다.
+`analysis/commits`, `analysis/people`, `analysis/timeline`, `analysis/README.md`와 `analysis/work`, `analysis/features`의 `AUTO-` 문서는 자동 생성 파일입니다. 직접 편집하지 마세요. `analysis/work`와 `analysis/features`의 수동 문서는 자동 생성기가 덮어쓰지 않습니다.
 
 개별 커밋의 작성자 표기는 Git의 author 필드를 따릅니다. 팀원 페이지는 동일한 이름을 묶고, [GitHub 계정 연결이 확인된 작성자 별칭](author-identities.md)도 한 페이지에 묶습니다. 공동 작업·리뷰·실제 담당 범위는 커밋만으로 확인할 수 없으므로 작업 문서에 근거와 함께 기록해야 합니다.
 
@@ -35,11 +35,17 @@ GitHub Actions 저장소 비밀 값:
 
 Claude Ultra API 크레딧을 쓰려면 [Claude Console API keys](https://platform.claude.com/settings/keys)에서 **크레딧을 연결한 Console 조직**의 API 키를 만듭니다. 키를 이 저장소의 **Settings → Secrets and variables → Actions → New repository secret**에 `ANTHROPIC_API_KEY`로 저장합니다. 키 값은 채팅이나 파일에 넣지 않습니다. 조직에 여러 Workspace가 있다면 키를 사용할 Workspace에 범위를 지정합니다. [Claude Console Billing](https://platform.claude.com/settings/billing)에서 크레딧 잔액을 확인할 수 있습니다.
 
-`ANTHROPIC_API_KEY`를 설정하면 매 실행마다 최신 미분석 커밋 최대 5개를 Claude Messages API의 `claude-haiku-5-5`로 분석합니다. Claude 키가 없고 `OPENAI_API_KEY`가 있으면 기존 OpenAI Responses API의 `gpt-6-luna`를 사용합니다. 분석 결과는 `analysis/ai-summaries.json`에 저장해 같은 커밋에 다시 비용을 쓰지 않습니다. 기존 커밋도 예약 실행마다 조금씩 채워집니다. 분석이 끝난 커밋 문서에는 **작업·코드상 기여·근거 파일**이 표시되고, 팀원별 Notion 페이지에도 작업과 기여 문장이 표시됩니다.
+`ANTHROPIC_API_KEY`를 설정하면 매 실행마다 최신 미분석 커밋 최대 5개를 Claude Messages API의 `claude-haiku-5-5`로 분석합니다. Claude 호출에 실패하고 `OPENAI_API_KEY`도 있으면 해당 커밋을 OpenAI Responses API의 `gpt-6-luna`로 재시도합니다. Claude 키가 없으면 OpenAI 키를 바로 사용합니다. 폴백으로 성공한 요약도 실제 사용한 모델명을 기록합니다. 분석 결과는 `analysis/ai-summaries.json`에 저장해 같은 커밋에 다시 비용을 쓰지 않습니다. 기존 커밋도 예약 실행마다 조금씩 채워집니다. 분석이 끝난 커밋 문서에는 **작업·코드상 기여·근거 파일**이 표시되고, 팀원별 Notion 페이지에도 작업과 기여 문장이 표시됩니다.
 
 기존 기록을 즉시 모두 분석할 때는 GitHub Actions에서 이 워크플로를 수동 실행하며 `backfill_all`을 선택합니다. 실행 중 실패해도 완료된 요약은 다음 문서 생성·저장 단계에서 기록되고, 다음 실행은 남은 커밋부터 이어갑니다.
 
 AI 입력은 해당 커밋의 제목·변경 파일·diff입니다. `.env`와 키 파일은 제외하고 일반적인 토큰 값은 가리며, 큰 diff는 16,000자까지만 보냅니다. 이 경우 문서에 일부 diff 분석임을 표시합니다. 요약은 커밋의 코드 변경에 관한 설명으로, 실제 담당자·공동 작업·성과를 확정하지 않습니다. AI 결과를 외부 포트폴리오에 사용하기 전 원본 커밋과 비교해 확인하세요.
+
+## 작업별·기능별 분석
+
+원본 FrontEnd의 `ai_team_docs/docs/worklogs`·`features`와 BackEnd의 `youth-guide-api/docs/worklogs`·`features`에 구조화된 기록이 있으면 `analysis/work/AUTO-*.md` 및 `analysis/features/AUTO-*.md`를 자동 생성합니다. 같은 작업 ID의 기록은 한 페이지로, 같은 기능 ID의 프론트엔드·백엔드 기록은 한 페이지로 묶습니다. 원본 요약·상태·기록 변경 커밋·작성자와 기능 문서의 코드 연결을 표시하고, 작업과 기능을 서로 링크합니다. 이 페이지도 Notion으로 동기화됩니다.
+
+자동 페이지의 상태와 코드 설명은 **원본 문서의 기록**입니다. 기록 문서 변경 커밋 작성자를 실제 기능 구현의 유일한 담당자로 간주하지 않습니다. 원본 기록에 없는 기능이나 실제 실행 검증 결과를 자동으로 만들어 내지 않습니다.
 
 ## Notion 연결
 
