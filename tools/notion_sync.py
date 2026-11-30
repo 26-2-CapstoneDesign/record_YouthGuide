@@ -18,6 +18,7 @@ from urllib.request import Request, urlopen
 API_ROOT = "https://api.notion.com/v1"
 VERSION = "2026-03-11"
 LINK = re.compile(r"(?<!!)\[([^\]]+)\]\(([^)]+\.md)\)")
+PARENT_NAV = re.compile(r"^## YouthGuide 자동 기록 목차\s*\n.*?^---\s*$", re.MULTILINE | re.DOTALL)
 
 
 def convert_links(markdown, path, repository, branch):
@@ -43,8 +44,8 @@ class NotionClient:
     def __init__(self, token):
         self.token = token
 
-    def request(self, method, path, data):
-        body = json.dumps(data, ensure_ascii=False).encode("utf-8")
+    def request(self, method, path, data=None):
+        body = json.dumps(data, ensure_ascii=False).encode("utf-8") if data is not None else None
         for attempt in range(6):
             request = Request(
                 API_ROOT + path,
@@ -77,11 +78,39 @@ class NotionClient:
         return response["id"]
 
     def update_page(self, page_id, markdown):
-        self.request("PATCH", f"/pages/{page_id}/markdown", {
+        response = self.request("PATCH", f"/pages/{page_id}/markdown", {
             "markdown_version": "v2",
             "type": "replace_content",
             "replace_content": {"new_str": markdown},
         })
+        self.check_markdown_response(response)
+
+    def get_markdown(self, page_id):
+        response = self.request("GET", f"/pages/{page_id}/markdown?markdown_version=v2")
+        if response.get("truncated"):
+            raise RuntimeError(f"Notion page {page_id} was truncated; cannot safely update navigation")
+        return response["markdown"]
+
+    @staticmethod
+    def check_markdown_response(response):
+        if response.get("warnings"):
+            raise RuntimeError(f"Notion Markdown update warnings: {response['warnings']}")
+
+    def insert_navigation(self, page_id, markdown):
+        response = self.request("PATCH", f"/pages/{page_id}/markdown", {
+            "markdown_version": "v2",
+            "type": "insert_content",
+            "insert_content": {"content": markdown, "position": {"type": "start"}},
+        })
+        self.check_markdown_response(response)
+
+    def update_navigation(self, page_id, old, new):
+        response = self.request("PATCH", f"/pages/{page_id}/markdown", {
+            "markdown_version": "v2",
+            "type": "update_content",
+            "update_content": {"content_updates": [{"old_str": old, "new_str": new}]},
+        })
+        self.check_markdown_response(response)
 
     def trash_page(self, page_id):
         self.request("PATCH", f"/pages/{page_id}", {"in_trash": True})
@@ -127,6 +156,51 @@ def sync_notes(client, analysis, mapping_path, parent, repository, branch):
         del mapping[key]
         mapping_path.write_text(json.dumps(mapping, ensure_ascii=False, indent=2, sort_keys=True) + "\n")
 
+    return mapping
+
+
+def build_parent_navigation(index_markdown, mapping):
+    """Build links to generated Notion pages in the index's category order."""
+    lines = ["## YouthGuide 자동 기록 목차", "", "멤버 · 월별 기록 · 작업별 · 기능별 순서로 정리한 자동 생성 기록입니다.", ""]
+    in_navigation = False
+    for line in index_markdown.splitlines():
+        if line == "## 멤버":
+            in_navigation = True
+        if line == "## 분석 기준":
+            break
+        if not in_navigation:
+            continue
+        if line.startswith("## "):
+            lines.append("#" + line)
+        else:
+            def notion_link(match):
+                label, target = match.groups()
+                key = "analysis/" + target
+                page = mapping.get(key)
+                if not page:
+                    raise RuntimeError(f"Missing Notion page mapping for {key}")
+                return f"[{label}](https://www.notion.so/{page['id'].replace('-', '')})"
+
+            lines.append(LINK.sub(notion_link, line))
+    if not in_navigation:
+        raise RuntimeError("Index has no member section")
+    lines.extend(["", "---"])
+    return "\n".join(lines)
+
+
+def sync_parent_navigation(client, index_path, mapping, parent):
+    desired = build_parent_navigation(Path(index_path).read_text(), mapping)
+    current = client.get_markdown(parent)
+    match = PARENT_NAV.search(current)
+    if match:
+        if match.group().strip() != desired.strip():
+            client.update_navigation(parent, match.group(), desired)
+    else:
+        client.insert_navigation(parent, desired)
+    verified = client.get_markdown(parent)
+    if not PARENT_NAV.search(verified) or "### 멤버" not in verified or "### 기능별" not in verified:
+        raise RuntimeError("Notion parent navigation was not visible after sync")
+    print("Verified Notion parent navigation: 멤버 → 월별 기록 → 작업별 → 기능별")
 
 def main():
     parser = argparse.ArgumentParser()
@@ -139,7 +213,9 @@ def main():
     branch = os.environ.get("GITHUB_REF_NAME", "main")
     if not token or not parent:
         raise SystemExit("NOTION_TOKEN and NOTION_PARENT_PAGE_ID are required")
-    sync_notes(NotionClient(token), args.analysis, args.mapping, parent, repository, branch)
+    client = NotionClient(token)
+    mapping = sync_notes(client, args.analysis, args.mapping, parent, repository, branch)
+    sync_parent_navigation(client, args.analysis / "README.md", mapping, parent)
 
 
 if __name__ == "__main__":
