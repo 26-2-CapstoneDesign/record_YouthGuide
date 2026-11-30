@@ -13,6 +13,10 @@
 - `M` [youth-guide-api/src/test/java/com/youthguide/api/admin/repository/AdminReportQueryMySqlTest.java](https://github.com/26-2-CapstoneDesign/BackEnd/blob/c5a7254851db35cc4cfd4fe0dafdf61bbb66ffd6/youth-guide-api/src/test/java/com/youthguide/api/admin/repository/AdminReportQueryMySqlTest.java)
 - `M` [youth-guide-api/src/test/java/com/youthguide/api/user/repository/ProfileImageAgeBandMySqlTest.java](https://github.com/26-2-CapstoneDesign/BackEnd/blob/c5a7254851db35cc4cfd4fe0dafdf61bbb66ffd6/youth-guide-api/src/test/java/com/youthguide/api/user/repository/ProfileImageAgeBandMySqlTest.java)
 
-## 해석
+## AI 분석
 
-실행 흐름과 변경 이유는 관련 코드·PR·이슈를 확인한 뒤 [작업 문서](../work/README.md)에 기록합니다.
+- 작업: MySQL 테스트의 member·community_post 데이터 삽입을 명시적 컬럼 지정 방식으로 바꾸고, 생성 글 ID 조회를 MAX(post_id)로 변경함.
+- 코드상 기여: 커밋 작성자는 세 테스트 파일의 INSERT 구문을 수정함. 연결마다 LAST_INSERT_ID가 0이 되는 문제를 주석과 함께 우회함.
+- 근거 파일: [youth-guide-api/src/test/java/com/youthguide/api/admin/repository/AdminReportCommandMySqlTest.java](https://github.com/26-2-CapstoneDesign/BackEnd/blob/c5a7254851db35cc4cfd4fe0dafdf61bbb66ffd6/youth-guide-api/src/test/java/com/youthguide/api/admin/repository/AdminReportCommandMySqlTest.java), [youth-guide-api/src/test/java/com/youthguide/api/admin/repository/AdminReportQueryMySqlTest.java](https://github.com/26-2-CapstoneDesign/BackEnd/blob/c5a7254851db35cc4cfd4fe0dafdf61bbb66ffd6/youth-guide-api/src/test/java/com/youthguide/api/admin/repository/AdminReportQueryMySqlTest.java), [youth-guide-api/src/test/java/com/youthguide/api/user/repository/ProfileImageAgeBandMySqlTest.java](https://github.com/26-2-CapstoneDesign/BackEnd/blob/c5a7254851db35cc4cfd4fe0dafdf61bbb66ffd6/youth-guide-api/src/test/java/com/youthguide/api/user/repository/ProfileImageAgeBandMySqlTest.java)
+
+AI 요약은 코드 변경 기준이며 실제 담당 범위·성과는 별도 확인이 필요합니다.

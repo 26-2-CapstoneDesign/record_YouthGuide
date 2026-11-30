@@ -1,4 +1,73 @@
 {
+  "BackEnd/0cd4cfbca1e5b62b7cffd8919ecfecc4d6278900": {
+    "contribution": "제공된 diff 기준으로 ImageMetadataStripper, ProfileImageType.fromContentType, ProfileImageService의 저장·조회 경로 수정과 관련 테스트 일부가 확인됨. 커밋 작성자의 실제 의도나 리뷰 과정은 diff로 확인 불가. diff가 일부만 제공되어 테스트 전체 내용과 나머지 코드는 확인되지 않음",
+    "evidence_paths": [
+      "youth-guide-api/src/main/java/com/youthguide/api/user/domain/ImageMetadataStripper.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/user/domain/ProfileImageType.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/user/service/ProfileImageService.java",
+      "youth-guide-api/src/test/java/com/youthguide/api/user/domain/ImageMetadataStripperTest.java",
+      "youth-guide-api/docs/features/WBS-12-07-PROFILE-IMAGE-AGE-BAND.md"
+    ],
+    "model": "claude-haiku-5-5",
+    "partial": true,
+    "prompt_version": 1,
+    "work": "프로필 사진 업로드·조회 시 JPEG·PNG·WebP의 촬영 위치 등 메타데이터를 제거하는 ImageMetadataStripper 추가 및 ProfileImageService 연동"
+  },
+  "BackEnd/544fc5f0707798d66272839460331367e1be05a3": {
+    "contribution": "커밋 작성자는 조회 API 전 계층(컨트롤러, 서비스, 레포지토리 쿼리, DTO, 단위 테스트)을 구현한 것으로 diff에서 확인된다.",
+    "evidence_paths": [
+      "youth-guide-api/src/main/java/com/youthguide/api/home/controller/CalendarController.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/home/dto/HiddenExamSessionResponse.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/home/repository/MemberExamSessionExclusionRepository.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/home/repository/projection/HiddenExamSessionProjection.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/home/service/CalendarExclusionService.java",
+      "youth-guide-api/src/test/java/com/youthguide/api/home/service/CalendarExclusionServiceTest.java"
+    ],
+    "model": "claude-haiku-5-5",
+    "partial": false,
+    "prompt_version": 1,
+    "work": "숨긴 회차 목록을 조회하는 GET /exclusions 엔드포인트, 네이티브 쿼리 프로젝션, 서비스 메서드와 테스트를 추가했다. 숨김 시각 저장 시 UTC 기준을 적용했다."
+  },
+  "BackEnd/5be3216fb5b0d12e801ee079221b1f7466614405": {
+    "contribution": "커밋 작성자는 Repository의 searchByDisplayName 시그니처와 @Query 정렬 로직, Service의 호출부를 수정함. 단, Service 변경은 pageable 대신 PageRequest.of(page, PAGE_SIZE)를 직접 생성하므로 이전 pageable 사용 방식과의 차이가 diff만으로는 확인되지 않음.",
+    "evidence_paths": [
+      "youth-guide-api/src/main/java/com/youthguide/api/certificate/repository/CertificateRepository.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/certificate/service/CertificateListService.java"
+    ],
+    "model": "claude-haiku-5-5",
+    "partial": false,
+    "prompt_version": 1,
+    "work": "자격증 displayName 검색 쿼리에 정확 일치, 접두 일치, 기타 순의 정렬 우선순위와 displayName, id 보조 정렬을 추가하고, 서비스에서 exact 파라미터를 전달하도록 변경함."
+  },
+  "BackEnd/a42405d942c003b78e516bf9db2fe6800e6ec673": {
+    "contribution": "작성자 코드상 프로필 사진 서비스·컨트롤러, 연령대 공개 설정 서비스, 후기 연령대 저장 필드와 예외 코드를 구현했다. 커밋 diff가 일부만 제공되어 나머지 구현은 확인할 수 없다.",
+    "evidence_paths": [
+      "youth-guide-api/src/main/java/com/youthguide/api/global/exception/ErrorCode.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/global/exception/GlobalExceptionHandler.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/review/domain/CommunityPost.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/review/dto/CommunityPostAuthorResponse.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/user/service/ProfileImageService.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/user/service/MemberAgeBandService.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/user/controller/MyProfileController.java",
+      "youth-guide-api/src/main/resources/db/migration/V20__add_profile_image_and_age_band.sql"
+    ],
+    "model": "claude-haiku-5-5",
+    "partial": true,
+    "prompt_version": 1,
+    "work": "마이페이지 프로필 사진 업로드·조회·삭제 API와 시험 후기 작성자 연령대 표시 설정 API를 추가하고 V20 마이그레이션을 작성했다. 단위 테스트는 통과했으나 MySQL 테스트는 실행하지 못했다."
+  },
+  "BackEnd/c5a7254851db35cc4cfd4fe0dafdf61bbb66ffd6": {
+    "contribution": "커밋 작성자는 세 테스트 파일의 INSERT 구문을 수정함. 연결마다 LAST_INSERT_ID가 0이 되는 문제를 주석과 함께 우회함.",
+    "evidence_paths": [
+      "youth-guide-api/src/test/java/com/youthguide/api/admin/repository/AdminReportCommandMySqlTest.java",
+      "youth-guide-api/src/test/java/com/youthguide/api/admin/repository/AdminReportQueryMySqlTest.java",
+      "youth-guide-api/src/test/java/com/youthguide/api/user/repository/ProfileImageAgeBandMySqlTest.java"
+    ],
+    "model": "claude-haiku-5-5",
+    "partial": false,
+    "prompt_version": 1,
+    "work": "MySQL 테스트의 member·community_post 데이터 삽입을 명시적 컬럼 지정 방식으로 바꾸고, 생성 글 ID 조회를 MAX(post_id)로 변경함."
+  },
   "BackEnd/e36dda96b198ed8dc1c08bc09ebd05d2708a150c": {
     "contribution": "diff 기준 작성자는 JPEG·PNG·WebP 메타데이터 제거 로직, 서비스 연동, 관련 테스트를 구현했다. diff가 일부만 제공되어 테스트 전체 내용은 확인하지 못했다.",
     "evidence_paths": [
