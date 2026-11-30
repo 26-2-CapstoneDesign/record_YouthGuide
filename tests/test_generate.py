@@ -2,6 +2,7 @@ import subprocess
 import tempfile
 import unittest
 import hashlib
+import json
 from pathlib import Path
 from unittest.mock import patch
 
@@ -59,6 +60,13 @@ class GenerateTests(unittest.TestCase):
             })
             sha = git(source, "rev-parse", "HEAD")
             output = root / "analysis"
+            output.mkdir()
+            (output / "ai-summaries.json").write_text(json.dumps({f"FrontEnd/{sha}": {
+                "work": "서비스 출력 추가",
+                "contribution": "새 서비스 파일 작성",
+                "evidence_paths": ["service.py"],
+                "partial": False,
+            }}, ensure_ascii=False))
             generate({"FrontEnd": source}, output)
 
             commit = output / "commits" / f"FE-{sha}.md"
@@ -66,9 +74,12 @@ class GenerateTests(unittest.TestCase):
             self.assertIn("2026-11-20 10:00 KST", commit.read_text())
             self.assertIn("service.py", commit.read_text())
             self.assertIn("../people/", commit.read_text())
+            self.assertIn("## AI 분석", commit.read_text())
+            self.assertIn("- 코드상 기여: 새 서비스 파일 작성", commit.read_text())
             people = list((output / "people").glob("*.md"))
             self.assertEqual(len(people), 1)
             self.assertIn(f"../commits/FE-{sha}.md", people[0].read_text())
+            self.assertIn("AI 작업: 서비스 출력 추가", people[0].read_text())
             self.assertIn(f"../commits/FE-{sha}.md", (output / "timeline" / "2026-11.md").read_text())
 
             first = {p.relative_to(output): p.read_bytes() for p in output.rglob("*.md")}

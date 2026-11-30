@@ -2,6 +2,7 @@
 
 import argparse
 import hashlib
+import json
 import subprocess
 from collections import defaultdict
 from datetime import datetime
@@ -111,6 +112,8 @@ def curated_documents(output, folder):
 
 def generate(sources, output):
     output = Path(output)
+    summaries_path = output / "ai-summaries.json"
+    summaries = json.loads(summaries_path.read_text()) if summaries_path.exists() else {}
     all_commits = []
     snapshots = []
     for name, repo in sorted(sources.items()):
@@ -135,6 +138,22 @@ def generate(sources, output):
         for status, path in sorted(c["files"], key=lambda item: item[1].casefold()):
             file_url = f"https://github.com/{ORG}/{c['repo']}/blob/{c['sha']}/{quote(path, safe='/')}"
             file_lines.append(f"- `{status}` [{safe(path)}]({file_url})")
+        summary = summaries.get(f"{c['repo']}/{c['sha']}")
+        if summary:
+            evidence = []
+            for path in summary["evidence_paths"]:
+                file_url = f"https://github.com/{ORG}/{c['repo']}/blob/{c['sha']}/{quote(path, safe='/')}"
+                evidence.append(f"[{safe(path)}]({file_url})")
+            analysis = (
+                "## AI 분석\n\n"
+                f"- 작업: {safe(summary['work'])}\n"
+                f"- 코드상 기여: {safe(summary['contribution'])}\n"
+                f"- 근거 파일: {', '.join(evidence) if evidence else '확인 가능한 텍스트 diff 없음'}\n"
+                + ("- 분석 범위: 큰 변경 또는 민감 파일을 제외한 일부 diff\n" if summary.get("partial") else "")
+                + "\nAI 요약은 코드 변경 기준이며 실제 담당 범위·성과는 별도 확인이 필요합니다.\n"
+            )
+        else:
+            analysis = "## 해석\n\n실행 흐름과 변경 이유는 관련 코드·PR·이슈를 확인한 뒤 [작업 문서](../work/README.md)에 기록합니다.\n"
         note = (
             f"# {safe(c['subject']) or c['sha'][:12]}\n\n"
             f"- 저장소: [{c['repo']}](https://github.com/{ORG}/{c['repo']})\n"
@@ -144,7 +163,7 @@ def generate(sources, output):
             f"- 커미터: {safe(c['committer'])}\n"
             f"- 원본: [커밋 `{c['sha']}`](https://github.com/{ORG}/{c['repo']}/commit/{c['sha']})\n\n"
             f"## 변경 파일\n\n" + ("\n".join(file_lines) if file_lines else "- 변경 파일 없음 (병합 커밋일 수 있음)") + "\n\n"
-            "## 해석\n\n실행 흐름과 변경 이유는 관련 코드·PR·이슈를 확인한 뒤 [작업 문서](../work/README.md)에 기록합니다.\n"
+            + analysis
         )
         write(output / "commits" / c["filename"], note)
 
@@ -157,6 +176,9 @@ def generate(sources, output):
         lines.extend(["## 커밋", ""])
         for c in entries:
             lines.append(f"- {kst(c['authored'])} · {c['repo']} · [{safe(c['subject']) or c['sha'][:12]}](../commits/{c['filename']})")
+            summary = summaries.get(f"{c['repo']}/{c['sha']}")
+            if summary:
+                lines.append(f"  - AI 작업: {safe(summary['work'])} · 코드상 기여: {safe(summary['contribution'])}")
         write(output / "people" / f"{pid}.md", "\n".join(lines) + "\n")
 
     for month, entries in sorted(months.items()):

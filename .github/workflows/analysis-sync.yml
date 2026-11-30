@@ -63,6 +63,18 @@ jobs:
           token: ${{ secrets.SOURCE_REPOS_TOKEN }}
           persist-credentials: false
 
+      - name: Summarize source commits with AI
+        if: ${{ steps.source_access.outputs.enabled == 'true' }}
+        continue-on-error: true
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+        run: |
+          if [ -n "$OPENAI_API_KEY" ]; then
+            python3 -m tools.summarize_commits --frontend _sources/FrontEnd --backend _sources/BackEnd --limit 5
+          else
+            echo '::notice::Set OPENAI_API_KEY to enable AI commit summaries.'
+          fi
+
       - name: Generate Obsidian notes
         if: ${{ steps.source_access.outputs.enabled == 'true' }}
         run: python3 tools/generate.py --frontend _sources/FrontEnd --backend _sources/BackEnd
