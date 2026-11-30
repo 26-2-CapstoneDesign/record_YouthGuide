@@ -7,7 +7,7 @@ from pathlib import Path
 from unittest.mock import patch
 from urllib.error import HTTPError
 
-from tools.summarize_commits import ask_claude, ask_openai, diff_for_commit, summarize_repositories
+from tools.summarize_commits import PROMPT_VERSION, ask_claude, ask_openai, ask_with_fallback, diff_for_commit, summarize_repositories
 from tools.generate import commits
 
 
@@ -16,6 +16,19 @@ def git(repo, *args):
 
 
 class SummaryTests(unittest.TestCase):
+    def test_openai_is_used_only_when_claude_fails(self):
+        commit = {"subject": "Add feature", "files": [("A", "feature.py")]}
+        openai_result = {"why": "이유", "what": "작업", "how": "방법", "evidence_paths": [], "model": "gpt-6-luna"}
+        with patch("tools.summarize_commits.ask_claude", side_effect=RuntimeError("Claude API HTTP 503")) as claude:
+            with patch("tools.summarize_commits.ask_openai", return_value=openai_result) as openai:
+                self.assertEqual(ask_with_fallback("claude-key", "openai-key", commit, "diff", False), openai_result)
+                claude.assert_called_once()
+                openai.assert_called_once_with("openai-key", commit, "diff", False)
+        with patch("tools.summarize_commits.ask_claude", return_value={"model": "claude-haiku-5-5"}):
+            with patch("tools.summarize_commits.ask_openai") as openai:
+                self.assertEqual(ask_with_fallback("claude-key", "openai-key", commit, "diff", False)["model"], "claude-haiku-5-5")
+                openai.assert_not_called()
+
     def test_claude_summary_uses_linked_api_key_and_checks_evidence(self):
         class Reply:
             def __enter__(self):
@@ -25,7 +38,7 @@ class SummaryTests(unittest.TestCase):
                 pass
 
             def read(self):
-                return json.dumps({"stop_reason": "end_turn", "content": [{"type": "text", "text": json.dumps({"work": "기능 추가", "contribution": "함수 작성", "evidence_paths": ["feature.py"]})}]}).encode()
+                return json.dumps({"stop_reason": "end_turn", "content": [{"type": "text", "text": json.dumps({"why": "요구사항", "what": "기능 추가", "how": "함수 작성", "evidence_paths": ["feature.py"]})}]}).encode()
 
         commit = {"subject": "Add feature", "files": [("A", "feature.py")]}
         with patch("tools.summarize_commits.urlopen", return_value=Reply()) as mocked:
@@ -79,7 +92,7 @@ class SummaryTests(unittest.TestCase):
                 return self.value
 
         commit = {"subject": "Add feature", "files": [("A", "feature.py")]}
-        response = {"status": "completed", "output": [{"content": [{"type": "output_text", "text": json.dumps({"work": "기능 추가", "contribution": "함수 작성", "evidence_paths": ["feature.py"]})}]}]}
+        response = {"status": "completed", "output": [{"content": [{"type": "output_text", "text": json.dumps({"why": "요구사항", "what": "기능 추가", "how": "함수 작성", "evidence_paths": ["feature.py"]})}]}]}
         with patch("tools.summarize_commits.urlopen", return_value=Reply(json.dumps(response).encode())) as mocked:
             result = ask_openai("fake-token", commit, "diff --git a/feature.py", False)
             request = mocked.call_args.args[0]
@@ -87,7 +100,7 @@ class SummaryTests(unittest.TestCase):
             self.assertFalse(json.loads(request.data)["store"])
             self.assertEqual(result["evidence_paths"], ["feature.py"])
 
-        response["output"][0]["content"][0]["text"] = json.dumps({"work": "기능 추가", "contribution": "함수 작성", "evidence_paths": ["unseen.py"]})
+        response["output"][0]["content"][0]["text"] = json.dumps({"why": "요구사항", "what": "기능 추가", "how": "함수 작성", "evidence_paths": ["unseen.py"]})
         with patch("tools.summarize_commits.urlopen", return_value=Reply(json.dumps(response).encode())):
             with self.assertRaisesRegex(RuntimeError, "unverified evidence"):
                 ask_openai("fake-token", commit, "diff --git a/feature.py", False)
@@ -112,13 +125,13 @@ class SummaryTests(unittest.TestCase):
             calls = []
             def fake_analyzer(token, item, source_diff, is_partial):
                 calls.append(item["sha"])
-                return {"work": "기능 추가", "contribution": "함수 작성", "evidence_paths": ["feature.py"], "partial": is_partial, "model": "test", "prompt_version": 1}
+                return {"why": "근거 부족", "what": "기능 추가", "how": "함수 작성", "evidence_paths": ["feature.py"], "partial": is_partial, "model": "test", "prompt_version": PROMPT_VERSION}
 
             cache = Path(tmp) / "ai-summaries.json"
             summarize_repositories({"FrontEnd": repo}, cache, "fake-token", analyzer=fake_analyzer)
             summarize_repositories({"FrontEnd": repo}, cache, "fake-token", analyzer=fake_analyzer)
             self.assertEqual(calls, [commit["sha"]])
-            self.assertEqual(json.loads(cache.read_text())[f"FrontEnd/{commit['sha']}"]["work"], "기능 추가")
+            self.assertEqual(json.loads(cache.read_text())[f"FrontEnd/{commit['sha']}"]["what"], "기능 추가")
 
     def test_unlimited_backfill_summarizes_all_pending_commits(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -135,7 +148,7 @@ class SummaryTests(unittest.TestCase):
 
             def fake_analyzer(token, commit, diff, partial):
                 calls.append(commit["sha"])
-                return {"work": "추가", "contribution": "작성", "evidence_paths": [], "partial": partial, "model": "test", "prompt_version": 1}
+                return {"why": "근거 부족", "what": "추가", "how": "작성", "evidence_paths": [], "partial": partial, "model": "test", "prompt_version": PROMPT_VERSION}
 
             cache = Path(tmp) / "ai-summaries.json"
             summarize_repositories({"FrontEnd": repo}, cache, "fake-token", limit=None, analyzer=fake_analyzer)

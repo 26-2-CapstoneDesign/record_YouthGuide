@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
     inputs:
       backfill_all:
-        description: 'Analyze all pending commits in this run'
+        description: 'Reanalyze all pending commits and pull requests in this run'
         type: boolean
         default: false
   push:
@@ -84,6 +84,21 @@ jobs:
             fi
           else
             echo '::notice::Set ANTHROPIC_API_KEY or OPENAI_API_KEY to enable AI commit summaries.'
+          fi
+
+      - name: Collect and summarize source pull requests
+        if: ${{ steps.source_access.outputs.enabled == 'true' }}
+        continue-on-error: true
+        env:
+          SOURCE_REPOS_TOKEN: ${{ secrets.SOURCE_REPOS_TOKEN }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          BACKFILL_ALL: ${{ inputs.backfill_all }}
+        run: |
+          if [ "$BACKFILL_ALL" = 'true' ]; then
+            python3 -m tools.summarize_prs --all
+          else
+            python3 -m tools.summarize_prs --limit 5
           fi
 
       - name: Generate Obsidian notes

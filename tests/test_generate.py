@@ -62,8 +62,9 @@ class GenerateTests(unittest.TestCase):
             output = root / "analysis"
             output.mkdir()
             (output / "ai-summaries.json").write_text(json.dumps({f"FrontEnd/{sha}": {
-                "work": "서비스 출력 추가",
-                "contribution": "새 서비스 파일 작성",
+                "why": "출력 서비스가 필요함",
+                "what": "서비스 출력 추가",
+                "how": "새 서비스 파일 작성",
                 "evidence_paths": ["service.py"],
                 "partial": False,
             }}, ensure_ascii=False))
@@ -74,12 +75,14 @@ class GenerateTests(unittest.TestCase):
             self.assertIn("2026-11-20 10:00 KST", commit.read_text())
             self.assertIn("service.py", commit.read_text())
             self.assertIn("../people/", commit.read_text())
-            self.assertIn("## AI 분석", commit.read_text())
-            self.assertIn("- 코드상 기여: 새 서비스 파일 작성", commit.read_text())
+            self.assertIn("## 왜", commit.read_text())
+            self.assertIn("## 무엇을", commit.read_text())
+            self.assertIn("## 어떻게", commit.read_text())
+            self.assertIn("새 서비스 파일 작성", commit.read_text())
             people = list((output / "people").glob("*.md"))
             self.assertEqual(len(people), 1)
             self.assertIn(f"../commits/FE-{sha}.md", people[0].read_text())
-            self.assertIn("AI 작업: 서비스 출력 추가", people[0].read_text())
+            self.assertIn("무엇을: 서비스 출력 추가", people[0].read_text())
             self.assertIn(f"../commits/FE-{sha}.md", (output / "timeline" / "2026-11.md").read_text())
 
             first = {p.relative_to(output): p.read_bytes() for p in output.rglob("*.md")}
@@ -122,6 +125,75 @@ class GenerateTests(unittest.TestCase):
             self.assertLess(index.index("[Alpha work]"), index.index("[Zeta work]"))
             alice = (output / "people" / f"{person_id('Alice', 'alice@example.com')}.md").read_text()
             self.assertLess(alice.index("2026-10-10"), alice.index("2026-11-10"))
+
+    def test_source_worklogs_and_features_become_linked_analysis_notes(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            source = root / "frontend"
+            worklogs = source / "ai_team_docs" / "docs" / "worklogs"
+            features = source / "ai_team_docs" / "docs" / "features"
+            worklogs.mkdir(parents=True)
+            features.mkdir(parents=True)
+            git(source, "init", "-q")
+            git(source, "config", "user.name", "Alice")
+            git(source, "config", "user.email", "alice@example.com")
+            (worklogs / "login-ui__alice.md").write_text("# 로그인 화면 작업\n\n```yaml\nrecord_type: session\ntemplate: false\ntask_id: login-ui\nfeature_id: LOGIN\nsummary_ko: 로그인 버튼과 입력 검사를 구현했다.\nrecorded_at: '2026-11-01T00:00:00Z'\nimplementation_status: IMPLEMENTED\n```\n")
+            (features / "LOGIN.md").write_text("# 로그인\n\n```yaml\nrecord_type: feature\ntemplate: false\nfeature_id: LOGIN\nsummary_ko: 로그인 화면과 API를 연결한다.\nupdated_at: '2026-11-02T00:00:00Z'\nintegration_status: NOT_MERGED\nconnections:\n  - from: {path: Login.jsx, symbol: submit}\n    to: {path: authClient.js, symbol: login}\n```\n")
+            git(source, "add", ".")
+            git(source, "commit", "-qm", "Document login work")
+            output = root / "analysis"
+            generate({"FrontEnd": source}, output)
+
+            work = output / "work" / "AUTO-FE-login-ui.md"
+            feature = output / "features" / "AUTO-LOGIN.md"
+            self.assertIn("로그인 버튼과 입력 검사를 구현했다.", work.read_text())
+            self.assertIn("../features/AUTO-LOGIN.md", work.read_text())
+            self.assertIn("../work/AUTO-FE-login-ui.md", feature.read_text())
+            self.assertIn("Login.jsx → authClient.js", feature.read_text())
+            self.assertIn("원본 작업 기록", work.read_text())
+            self.assertIn("기록 문서 변경 커밋", work.read_text())
+            index = (output / "README.md").read_text()
+            self.assertIn("work/AUTO-FE-login-ui.md", index)
+            self.assertIn("features/AUTO-LOGIN.md", index)
+
+            manual = output / "work" / "manual.md"
+            manual.write_text("# 수동 분석\n")
+            (worklogs / "login-ui__alice.md").unlink()
+            generate({"FrontEnd": source}, output)
+            self.assertFalse(work.exists())
+            self.assertTrue(manual.exists())
+
+    def test_pr_summary_links_to_commit_person_and_notion_index(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            source = root / "source"
+            source.mkdir()
+            git(source, "init", "-q")
+            git(source, "config", "user.name", "alice")
+            git(source, "config", "user.email", "alice@example.com")
+            (source / "login.py").write_text("def login(): pass\n")
+            git(source, "add", ".")
+            git(source, "commit", "-qm", "Add login")
+            sha = git(source, "rev-parse", "HEAD")
+            output = root / "analysis"
+            output.mkdir()
+            (output / "pr-index.json").write_text(json.dumps({"FrontEnd/7": {
+                "repo": "FrontEnd", "number": 7, "title": "Login", "author": "alice",
+                "created_at": "2026-11-20T00:00:00Z", "merged_at": "2026-11-21T00:00:00Z",
+                "base": "develop", "head_sha": sha, "url": "https://github.com/example/pull/7", "commits": [sha],
+            }}))
+            (output / "ai-pr-summaries.json").write_text(json.dumps({"FrontEnd/7": {
+                "why": "Login needed", "what": "Added login", "how": "Added login.py",
+                "evidence_paths": ["login.py"], "partial": False,
+            }}))
+            generate({"FrontEnd": source}, output)
+            pr_note = (output / "pull-requests" / "FE-7.md").read_text()
+            self.assertIn("## 왜\n\nLogin needed", pr_note)
+            self.assertIn("## 무엇을\n\nAdded login", pr_note)
+            self.assertIn("## 어떻게\n\nAdded login.py", pr_note)
+            self.assertIn(f"../commits/FE-{sha}.md", pr_note)
+            self.assertIn("pull-requests/README.md", (output / "README.md").read_text())
+            self.assertIn("../pull-requests/FE-7.md", (output / "people" / f"{person_id('alice', 'alice@example.com')}.md").read_text())
 
 
 if __name__ == "__main__":
