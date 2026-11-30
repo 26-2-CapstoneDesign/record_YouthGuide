@@ -74,6 +74,13 @@ class NotionSyncTests(unittest.TestCase):
         self.assertIn("https://github.com/owner/repo/blob/main/analysis/people/alice.md", result)
         self.assertIn("https://example.com", result)
 
+    def test_escaped_bracket_in_pr_title_keeps_link_convertible(self):
+        text = r"- [#36 \[WIP\] 프로필 아이콘 작업](FE-36.md)"
+        mapping = {"analysis/pull-requests/FE-36.md": {"id": "1234-5678"}}
+        result = convert_links(text, Path("analysis/pull-requests/README.md"), "owner/repo", "main", mapping)
+        self.assertIn("https://www.notion.so/12345678", result)
+        self.assertNotIn("FE-36.md", result)
+
     def test_pr_index_links_to_synced_notion_pr_pages(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
