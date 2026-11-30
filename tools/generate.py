@@ -256,7 +256,7 @@ def generate_pr_analysis(output, index, summaries, all_commits, people):
         author_link = f"[{author}](../people/{pid}.md)" if pid else f"[{author}](https://github.com/{quote(pr['author'])})"
         lines = [f"# PR #{pr['number']}: {safe(pr['title'])}", "", f"- 저장소: {pr['repo']}", f"- 작성자: {author_link}", f"- 생성 시각: {kst(pr['created_at'])}", f"- 병합 시각: {kst(pr['merged_at']) if pr.get('merged_at') else '병합되지 않음'}", f"- 대상 브랜치: `{safe(pr['base'])}`", f"- 원본: [PR #{pr['number']}]({pr['url']})", ""]
         for field, heading in (("why", "왜"), ("what", "무엇을"), ("how", "어떻게")):
-            lines.extend([f"## {heading}", "", safe(summary.get(field, "분석 대기")), ""])
+            lines.extend([f"**{heading}**: {safe(summary.get(field, '분석 대기'))}", ""])
         lines.extend(["## 근거", ""])
         for path in summary.get("evidence_paths", []):
             url = f"https://github.com/{ORG}/{pr['repo']}/blob/{pr['head_sha']}/{quote(path, safe='/')}"
@@ -326,15 +326,15 @@ def generate(sources, output):
                 file_url = f"https://github.com/{ORG}/{c['repo']}/blob/{c['sha']}/{quote(path, safe='/')}"
                 evidence.append(f"[{safe(path)}]({file_url})")
             analysis = (
-                "## 왜\n\n" + safe(summary['why']) + "\n\n"
-                "## 무엇을\n\n" + safe(summary['what']) + "\n\n"
-                "## 어떻게\n\n" + safe(summary['how']) + "\n\n"
+                "**왜**: " + safe(summary['why']) + "\n\n"
+                "**무엇을**: " + safe(summary['what']) + "\n\n"
+                "**어떻게**: " + safe(summary['how']) + "\n\n"
                 f"- 근거 파일: {', '.join(evidence) if evidence else '확인 가능한 텍스트 diff 없음'}\n"
                 + ("- 분석 범위: 큰 변경 또는 민감 파일을 제외한 일부 diff\n" if summary.get("partial") else "")
                 + "\nAI 요약은 코드 변경 기준이며 실제 담당 범위·성과는 별도 확인이 필요합니다.\n"
             )
         else:
-            analysis = "## 왜\n\n분석 대기\n\n## 무엇을\n\n분석 대기\n\n## 어떻게\n\n분석 대기\n"
+            analysis = "**왜**: 분석 대기\n\n**무엇을**: 분석 대기\n\n**어떻게**: 분석 대기\n"
         note = (
             f"# {safe(c['subject']) or c['sha'][:12]}\n\n"
             f"- 저장소: [{c['repo']}](https://github.com/{ORG}/{c['repo']})\n"
@@ -375,7 +375,11 @@ def generate(sources, output):
             lines.append(f"- {kst(c['authored'])} · {c['repo']} · [{safe(c['subject']) or c['sha'][:12]}](../commits/{c['filename']})")
             summary = summaries.get(f"{c['repo']}/{c['sha']}")
             if summary and all(summary.get(field) for field in ("why", "what", "how")):
-                lines.append(f"  - 왜: {safe(summary['why'])} · 무엇을: {safe(summary['what'])} · 어떻게: {safe(summary['how'])}")
+                lines.extend([
+                    f"  - **왜**: {safe(summary['why'])}",
+                    f"  - **무엇을**: {safe(summary['what'])}",
+                    f"  - **어떻게**: {safe(summary['how'])}",
+                ])
         if pr_by_person[pid]:
             lines.extend(["", "## PR", ""])
             for pr in sorted(pr_by_person[pid], key=lambda item: (parse_date(item["created_at"]), item["repo"], item["number"])):
