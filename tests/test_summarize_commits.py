@@ -36,6 +36,8 @@ class SummaryTests(unittest.TestCase):
         self.assertEqual(request.get_header("Authorization"), "Bearer fake-key")
         self.assertEqual(request.get_header("Anthropic-version"), "2026-10-21")
         self.assertEqual(payload["model"], "claude-haiku-5-5")
+        self.assertEqual(payload["thinking"], {"type": "disabled"})
+        self.assertEqual(payload["max_tokens"], 1024)
         self.assertEqual(payload["output_config"]["format"]["type"], "json_schema")
         self.assertEqual(result["model"], "claude-haiku-5-5")
         self.assertEqual(result["evidence_paths"], ["feature.py"])
