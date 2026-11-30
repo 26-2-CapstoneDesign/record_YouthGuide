@@ -1,0 +1,62 @@
+{
+  "analysis/README.md": {
+    "id": "4287ea03-2e98-8157-92d6-e02e802d5b2c",
+    "sha256": "1c70c53650c0cb6e98fa8d31df0c462a24294b7eb97ed215c678c26282491cae"
+  },
+  "analysis/features/README.md": {
+    "id": "4287ea03-2e98-81d0-bbd2-ff2b07d52177",
+    "sha256": "b63069b33dc73f5497a2ee817fd4472d7bedd9e79791a6b0a7a4314b1b9f067c"
+  },
+  "analysis/people/246b1d12d2ef.md": {
+    "id": "4287ea03-2e98-81aa-b062-ff373f06d042",
+    "sha256": "282afbbfe9dc3689ff0c57ac897b80b6ae7a7e91d9f11b3cf84a1a54a4b3ebed"
+  },
+  "analysis/people/491f279b08db.md": {
+    "id": "4287ea03-2e98-8148-aedd-c810361970c8",
+    "sha256": "565f1cfdfb3e711cd9bbace4902f2c1693fc333c6de9278d8ae4f1900cb19e8c"
+  },
+  "analysis/people/8603e823fffc.md": {
+    "id": "4287ea03-2e98-8126-890b-cfda749746ee",
+    "sha256": "fe6620f66a6dc8a8ea14529de67ab5ad910e1c965d05ecb42a1a1528e6b4028c"
+  },
+  "analysis/people/8baf67ffda93.md": {
+    "id": "4287ea03-2e98-816e-beb1-f647e4055046",
+    "sha256": "51af1d3b85cb5c90b7eaa1db46e46bcd42e4dcde9e7ccaba57d5b6ed2d864018"
+  },
+  "analysis/people/90a350165112.md": {
+    "id": "4287ea03-2e98-81e5-af66-e85c93b1d070",
+    "sha256": "faa1a35afd1fc730ecf156bb5652559e88aa693d1ee028f9885d444bc6f3e32e"
+  },
+  "analysis/people/c857d09db23e.md": {
+    "id": "4287ea03-2e98-81d1-bdd0-e437d52a8f29",
+    "sha256": "f46c3fa626d7693f88489fda907887e16597edc78c3fdd39035175346bca685d"
+  },
+  "analysis/people/e18eadd07160.md": {
+    "id": "4287ea03-2e98-81b9-9a03-d480f19bcc18",
+    "sha256": "3a837fb16f493c43f32d9831d654f626afdd9536d43c425b36477502af640f72"
+  },
+  "analysis/people/e2d38c3d199d.md": {
+    "id": "4287ea03-2e98-819f-9dc7-f37712d3a683",
+    "sha256": "0aa2484d7dfdcf47998ec3ec29a9aae4408f944c868a0df1ea7df22cfbcc1997"
+  },
+  "analysis/people/f06533c6c845.md": {
+    "id": "4287ea03-2e98-8135-8437-f0831b7f0c43",
+    "sha256": "1981842eae3b41e976244ff52955af3f68a202a966f0698ebf188cf7f4b3079b"
+  },
+  "analysis/timeline/2026-09.md": {
+    "id": "4287ea03-2e98-81bd-9681-f6b78d52b562",
+    "sha256": "e0e6d50fb37d598abc56afb5aa77f57f77258ac41f19b288a67180acbd45dc23"
+  },
+  "analysis/timeline/2026-10.md": {
+    "id": "4287ea03-2e98-8196-8cb3-ec28813e3df0",
+    "sha256": "215d3484c8361d0be2293553719befc5a835387989cd1b65f6ece345efab6e85"
+  },
+  "analysis/timeline/2026-11.md": {
+    "id": "4287ea03-2e98-818a-82cf-f96a12494a83",
+    "sha256": "1237a0cb739753ad6ac8d8a34bb45aa1ad01d74a50c8d368ae913fcb42c5f797"
+  },
+  "analysis/work/README.md": {
+    "id": "4287ea03-2e98-8172-89f0-d224df8dfa3c",
+    "sha256": "269cf10997aae8c6e4249c0bbe05bd4458864af89c6e7f868da0d1fa89759734"
+  }
+}
