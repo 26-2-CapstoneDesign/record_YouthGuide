@@ -7,17 +7,11 @@
 - 대상 브랜치: `develop`
 - 원본: [PR #1](https://github.com/26-2-CapstoneDesign/BackEnd/pull/1)
 
-## 왜
+**왜**: 회원가입·로그인 API 구현 필요성(WBS 06.01, 06.02, 06.04). PR 본문에 근거 명시. 인증 방식 확정(G01)은 팀 결정 전이라 세션으로 구현한 상태.
 
-회원가입·로그인 API 구현 필요성(WBS 06.01, 06.02, 06.04). PR 본문에 근거 명시. 인증 방식 확정(G01)은 팀 결정 전이라 세션으로 구현한 상태.
+**무엇을**: POST /members 가입, GET /members/availability 중복확인, POST /auth/login·logout, GET /me 및 Security 설정(세션, remember-me 14일, CSRF 쿠키, CORS), Member/MemberPassword 엔티티, 단위 테스트 24개를 추가했다.
 
-## 무엇을
-
-POST /members 가입, GET /members/availability 중복확인, POST /auth/login·logout, GET /me 및 Security 설정(세션, remember-me 14일, CSRF 쿠키, CORS), Member/MemberPassword 엔티티, 단위 테스트 24개를 추가했다.
-
-## 어떻게
-
-SecurityConfig가 공개 경로를 permitAll하고 나머지는 인증을 요구한다. 비밀번호는 bcrypt 해시로 저장한다. 제공된 diff는 일부라 서비스·컨트롤러 구현 전체는 확인 불가. 로컬 빌드·DB 실행 결과는 PR 본문과 worklog에만 근거가 있음.
+**어떻게**: SecurityConfig가 공개 경로를 permitAll하고 나머지는 인증을 요구한다. 비밀번호는 bcrypt 해시로 저장한다. 제공된 diff는 일부라 서비스·컨트롤러 구현 전체는 확인 불가. 로컬 빌드·DB 실행 결과는 PR 본문과 worklog에만 근거가 있음.
 
 ## 근거
 

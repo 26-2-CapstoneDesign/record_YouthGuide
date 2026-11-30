@@ -15,7 +15,7 @@
 
 ## 원본 작업 기록
 
-- 2026-10-02T11:29:24Z · [최초 로그인 관심 자격증 선택 페이지 UI (mock 데이터, 백엔드 NOT_IMPLEMENTED)](https://github.com/26-2-CapstoneDesign/FrontEnd/blob/0f46ac1d05b5921427821bfa29d5751749aecfc5/ai_team_docs/docs/worklogs/firstlogin-001__jb__20261002T110244Z.md)
+- 2026-10-02T11:29:24Z · [최초 로그인 관심 자격증 선택 페이지 UI (mock 데이터, 백엔드 NOT_IMPLEMENTED)](https://github.com/26-2-CapstoneDesign/FrontEnd/blob/9b912c79da62dbc777717d23493900b0afbad247/ai_team_docs/docs/worklogs/firstlogin-001__jb__20261002T110244Z.md)
 
 ## 기록 문서 변경 커밋
 

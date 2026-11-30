@@ -15,7 +15,7 @@
 
 ## 원본 작업 기록
 
-- 2026-11-14T10:49:31Z · [홈 예시 캘린더](https://github.com/26-2-CapstoneDesign/FrontEnd/blob/0f46ac1d05b5921427821bfa29d5751749aecfc5/ai_team_docs/docs/worklogs/home-example-calendar-001__cursor-agent__20261114T104931Z.md)
+- 2026-11-14T10:49:31Z · [홈 예시 캘린더](https://github.com/26-2-CapstoneDesign/FrontEnd/blob/9b912c79da62dbc777717d23493900b0afbad247/ai_team_docs/docs/worklogs/home-example-calendar-001__cursor-agent__20261114T104931Z.md)
 
 ## 기록 문서 변경 커밋
 

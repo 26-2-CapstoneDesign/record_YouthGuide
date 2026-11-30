@@ -15,7 +15,7 @@
 
 ## 원본 작업 기록
 
-- 2026-11-06T18:13:46Z · [WBS 07.05 내가 쓴 시험후기 조회 작업 기록](https://github.com/26-2-CapstoneDesign/BackEnd/blob/e36dda96b198ed8dc1c08bc09ebd05d2708a150c/youth-guide-api/docs/worklogs/WBS-07-05-MY-POSTS__codex__20261106T181346Z.md)
+- 2026-11-06T18:13:46Z · [WBS 07.05 내가 쓴 시험후기 조회 작업 기록](https://github.com/26-2-CapstoneDesign/BackEnd/blob/9ba3adce88c5049c8b541b6dfc6e438fb2212b5d/youth-guide-api/docs/worklogs/WBS-07-05-MY-POSTS__codex__20261106T181346Z.md)
 
 ## 기록 문서 변경 커밋
 

@@ -15,7 +15,7 @@
 
 ## 원본 작업 기록
 
-- 2026-10-27T05:49:25Z · [홈 캘린더·북마크 작업 기록](https://github.com/26-2-CapstoneDesign/FrontEnd/blob/0f46ac1d05b5921427821bfa29d5751749aecfc5/ai_team_docs/docs/worklogs/home-calendar-bookmark-001__cursor-agent__20261027T054925Z.md)
+- 2026-10-27T05:49:25Z · [홈 캘린더·북마크 작업 기록](https://github.com/26-2-CapstoneDesign/FrontEnd/blob/9b912c79da62dbc777717d23493900b0afbad247/ai_team_docs/docs/worklogs/home-calendar-bookmark-001__cursor-agent__20261027T054925Z.md)
 
 ## 기록 문서 변경 커밋
 

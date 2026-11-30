@@ -15,7 +15,7 @@
 
 ## 원본 작업 기록
 
-- 2026-09-20T08:06:38Z · [TASK-DOC-002 / AI record format](https://github.com/26-2-CapstoneDesign/FrontEnd/blob/0f46ac1d05b5921427821bfa29d5751749aecfc5/ai_team_docs/docs/worklogs/TASK-DOC-002__codex__20260920T070034Z.md)
+- 2026-09-20T08:06:38Z · [TASK-DOC-002 / AI record format](https://github.com/26-2-CapstoneDesign/FrontEnd/blob/9b912c79da62dbc777717d23493900b0afbad247/ai_team_docs/docs/worklogs/TASK-DOC-002__codex__20260920T070034Z.md)
 
 ## 기록 문서 변경 커밋
 

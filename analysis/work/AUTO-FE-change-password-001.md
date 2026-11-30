@@ -16,7 +16,7 @@
 
 ## 원본 작업 기록
 
-- 2026-10-06T04:59:20Z · [비밀번호 변경 화면 구현 (프론트엔드 검증, API 명세 없음)](https://github.com/26-2-CapstoneDesign/FrontEnd/blob/0f46ac1d05b5921427821bfa29d5751749aecfc5/ai_team_docs/docs/worklogs/change-password-001__jb__20261006T042232Z.md)
+- 2026-10-06T04:59:20Z · [비밀번호 변경 화면 구현 (프론트엔드 검증, API 명세 없음)](https://github.com/26-2-CapstoneDesign/FrontEnd/blob/9b912c79da62dbc777717d23493900b0afbad247/ai_team_docs/docs/worklogs/change-password-001__jb__20261006T042232Z.md)
 
 ## 기록 문서 변경 커밋
 

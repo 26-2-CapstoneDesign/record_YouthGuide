@@ -7,17 +7,11 @@
 - 대상 브랜치: `develop`
 - 원본: [PR #8](https://github.com/26-2-CapstoneDesign/FrontEnd/pull/8)
 
-## 왜
+**왜**: PR 본문에 따르면 프론트엔드 로그인·회원가입 화면을 백엔드 API와 연결하고, 임시 mockLogin 스위치를 제거하기 위한 작업이다. 공통 요청 함수와 CSRF 헤더 처리로 API 호출 방식을 통일하려는 목적이 드러난다.
 
-PR 본문에 따르면 프론트엔드 로그인·회원가입 화면을 백엔드 API와 연결하고, 임시 mockLogin 스위치를 제거하기 위한 작업이다. 공통 요청 함수와 CSRF 헤더 처리로 API 호출 방식을 통일하려는 목적이 드러난다.
+**무엇을**: src/api/client.js에 apiRequest·ApiError를, auth.js·member.js에 로그인·로그아웃·내 정보·중복 확인·인증번호·회원가입 호출을 추가했다. Login.jsx, SignUp.jsx, Layout.jsx를 실제 API에 연결하고 mockAuth.js를 삭제했다.
 
-## 무엇을
-
-src/api/client.js에 apiRequest·ApiError를, auth.js·member.js에 로그인·로그아웃·내 정보·중복 확인·인증번호·회원가입 호출을 추가했다. Login.jsx, SignUp.jsx, Layout.jsx를 실제 API에 연결하고 mockAuth.js를 삭제했다.
-
-## 어떻게
-
-apiRequest가 credentials 포함 전송, 상태 변경 요청에 X-XSRF-TOKEN 첨부, 실패 응답을 ApiError로 변환한다. Layout은 마운트 시 getMe로 로그인 여부를 확인한다. diff는 일부만 제공되어 vite.config.js, SignUp.jsx 중간 구간 등의 세부 동작은 확인하지 못했다. 실제 서버 연동 결과는 PR 본문 설명에 의존한다.
+**어떻게**: apiRequest가 credentials 포함 전송, 상태 변경 요청에 X-XSRF-TOKEN 첨부, 실패 응답을 ApiError로 변환한다. Layout은 마운트 시 getMe로 로그인 여부를 확인한다. diff는 일부만 제공되어 vite.config.js, SignUp.jsx 중간 구간 등의 세부 동작은 확인하지 못했다. 실제 서버 연동 결과는 PR 본문 설명에 의존한다.
 
 ## 근거
 

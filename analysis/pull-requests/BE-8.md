@@ -7,17 +7,11 @@
 - 대상 브랜치: `develop`
 - 원본: [PR #8](https://github.com/26-2-CapstoneDesign/BackEnd/pull/8)
 
-## 왜
+**왜**: 시험후기 게시글에 로그인 사용자가 좋아요를 등록·취소하고 현재 집계를 받을 API가 필요하다는 요구가 PR 본문에 명시되어 있다. 반복 요청에도 같은 상태를 유지하도록 멱등 처리와 중복 방지가 목적이다.
 
-시험후기 게시글에 로그인 사용자가 좋아요를 등록·취소하고 현재 집계를 받을 API가 필요하다는 요구가 PR 본문에 명시되어 있다. 반복 요청에도 같은 상태를 유지하도록 멱등 처리와 중복 방지가 목적이다.
+**무엇을**: PUT·DELETE /api/v1/community/posts/{postId}/likes/me 엔드포인트, 게시글 PESSIMISTIC_WRITE 잠금, community_post_like 조건부 INSERT·DELETE, 현재 COUNT 응답(CommunityPostLikeResponse)을 기존 명령 계층에 추가했다.
 
-## 무엇을
-
-PUT·DELETE /api/v1/community/posts/{postId}/likes/me 엔드포인트, 게시글 PESSIMISTIC_WRITE 잠금, community_post_like 조건부 INSERT·DELETE, 현재 COUNT 응답(CommunityPostLikeResponse)을 기존 명령 계층에 추가했다.
-
-## 어떻게
-
-LoginMember로 회원을 식별하고 EXAM_REVIEW 게시글을 잠근 뒤 복합키 존재 여부로 분기해 DML을 실행하고 같은 트랜잭션에서 count를 반환한다. 기존 목록·상세 쿼리는 수정되지 않았다. diff가 일부만 제공되어 Service·Repository 세부 구현은 검증 범위 밖이며, 실제 MySQL 통합 검증은 수행되지 않았다는 기록이 있다.
+**어떻게**: LoginMember로 회원을 식별하고 EXAM_REVIEW 게시글을 잠근 뒤 복합키 존재 여부로 분기해 DML을 실행하고 같은 트랜잭션에서 count를 반환한다. 기존 목록·상세 쿼리는 수정되지 않았다. diff가 일부만 제공되어 Service·Repository 세부 구현은 검증 범위 밖이며, 실제 MySQL 통합 검증은 수행되지 않았다는 기록이 있다.
 
 ## 근거
 

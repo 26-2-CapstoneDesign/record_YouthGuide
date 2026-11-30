@@ -7,17 +7,11 @@
 - 대상 브랜치: `develop`
 - 원본: [PR #7](https://github.com/26-2-CapstoneDesign/BackEnd/pull/7)
 
-## 왜
+**왜**: 시험후기 게시글 삭제 기능과 연관 데이터(좋아요·조회수 metric·신고) 정리를 위해 작성자 본인 확인 및 version 충돌 방지가 필요하다는 목적이 PR 본문에 명시되어 있다.
 
-시험후기 게시글 삭제 기능과 연관 데이터(좋아요·조회수 metric·신고) 정리를 위해 작성자 본인 확인 및 version 충돌 방지가 필요하다는 목적이 PR 본문에 명시되어 있다.
+**무엇을**: DELETE /api/v1/community/posts/{postId} API, 작성자 검증, X-Expected-Post-Version 헤더 검증, 연관 행 선삭제 후 게시글 삭제, 공통 오류 매핑(400/403/404/409)을 구현했다. 기여는 Controller·Service·Repository와 GlobalExceptionHandler, 관련 테스트 및 문서 갱신이다.
 
-## 무엇을
-
-DELETE /api/v1/community/posts/{postId} API, 작성자 검증, X-Expected-Post-Version 헤더 검증, 연관 행 선삭제 후 게시글 삭제, 공통 오류 매핑(400/403/404/409)을 구현했다. 기여는 Controller·Service·Repository와 GlobalExceptionHandler, 관련 테스트 및 문서 갱신이다.
-
-## 어떻게
-
-잠금 조회 후 작성자·version을 검증하고 like→metric→report→post 순서로 삭제하며 @Transactional 경계에서 처리한다. diff가 일부만 제공되어 Service·Repository 본문과 실제 DB 동작은 확인하지 못했고, 실제 MySQL 삭제·롤백은 검증되지 않았다.
+**어떻게**: 잠금 조회 후 작성자·version을 검증하고 like→metric→report→post 순서로 삭제하며 @Transactional 경계에서 처리한다. diff가 일부만 제공되어 Service·Repository 본문과 실제 DB 동작은 확인하지 못했고, 실제 MySQL 삭제·롤백은 검증되지 않았다.
 
 ## 근거
 

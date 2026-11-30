@@ -16,7 +16,7 @@
 
 ## 원본 작업 기록
 
-- 2026-10-10T16:58:57Z · [WBS 09.03 시험후기 삭제·연관 처리 작업 기록](https://github.com/26-2-CapstoneDesign/BackEnd/blob/e36dda96b198ed8dc1c08bc09ebd05d2708a150c/youth-guide-api/docs/worklogs/WBS-09-03-REVIEW-DELETE__codex__20261010T165857Z.md)
+- 2026-10-10T16:58:57Z · [WBS 09.03 시험후기 삭제·연관 처리 작업 기록](https://github.com/26-2-CapstoneDesign/BackEnd/blob/9ba3adce88c5049c8b541b6dfc6e438fb2212b5d/youth-guide-api/docs/worklogs/WBS-09-03-REVIEW-DELETE__codex__20261010T165857Z.md)
 
 ## 기록 문서 변경 커밋
 

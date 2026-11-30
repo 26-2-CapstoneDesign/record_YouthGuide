@@ -16,7 +16,7 @@
 
 ## 원본 작업 기록
 
-- 2026-10-10T11:38:39Z · [WBS 09.02 시험후기 작성·수정·버전 충돌 API 작업 기록](https://github.com/26-2-CapstoneDesign/BackEnd/blob/e36dda96b198ed8dc1c08bc09ebd05d2708a150c/youth-guide-api/docs/worklogs/WBS-09-02-REVIEW-WRITE-UPDATE__codex__20261010T113839Z.md)
+- 2026-10-10T11:38:39Z · [WBS 09.02 시험후기 작성·수정·버전 충돌 API 작업 기록](https://github.com/26-2-CapstoneDesign/BackEnd/blob/9ba3adce88c5049c8b541b6dfc6e438fb2212b5d/youth-guide-api/docs/worklogs/WBS-09-02-REVIEW-WRITE-UPDATE__codex__20261010T113839Z.md)
 
 ## 기록 문서 변경 커밋
 

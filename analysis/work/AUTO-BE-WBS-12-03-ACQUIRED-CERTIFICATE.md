@@ -15,8 +15,8 @@ PR #52(V13, member_certificate_holding.acquired_on DATE NULL)가 develop에 들�
 
 ## 원본 작업 기록
 
-- 2026-11-01T11:05:00Z · [WBS 12.03 취득 자격증 조회·등록·삭제 API 작업 기록](https://github.com/26-2-CapstoneDesign/BackEnd/blob/e36dda96b198ed8dc1c08bc09ebd05d2708a150c/youth-guide-api/docs/worklogs/WBS-12-03-ACQUIRED-CERTIFICATE__claude__20261101T110500Z.md)
-- 2026-11-08T12:35:00Z · [WBS 12.03 취득 자격증 취득일 반영 작업 기록](https://github.com/26-2-CapstoneDesign/BackEnd/blob/e36dda96b198ed8dc1c08bc09ebd05d2708a150c/youth-guide-api/docs/worklogs/WBS-12-03-ACQUIRED-CERTIFICATE__claude__20261108T123500Z.md)
+- 2026-11-01T11:05:00Z · [WBS 12.03 취득 자격증 조회·등록·삭제 API 작업 기록](https://github.com/26-2-CapstoneDesign/BackEnd/blob/9ba3adce88c5049c8b541b6dfc6e438fb2212b5d/youth-guide-api/docs/worklogs/WBS-12-03-ACQUIRED-CERTIFICATE__claude__20261101T110500Z.md)
+- 2026-11-08T12:35:00Z · [WBS 12.03 취득 자격증 취득일 반영 작업 기록](https://github.com/26-2-CapstoneDesign/BackEnd/blob/9ba3adce88c5049c8b541b6dfc6e438fb2212b5d/youth-guide-api/docs/worklogs/WBS-12-03-ACQUIRED-CERTIFICATE__claude__20261108T123500Z.md)
 
 ## 기록 문서 변경 커밋
 

@@ -97,17 +97,11 @@
 - `A` [youth_guide/src/utils/reviewPolicyStore.js](https://github.com/26-2-CapstoneDesign/FrontEnd/blob/a73e0c734cbfe6c5b070b56dcc98f421caeeb2ef/youth_guide/src/utils/reviewPolicyStore.js)
 - `M` [youth_guide/src/utils/reviewStore.js](https://github.com/26-2-CapstoneDesign/FrontEnd/blob/a73e0c734cbfe6c5b070b56dcc98f421caeeb2ef/youth_guide/src/utils/reviewStore.js)
 
-## 왜
+**왜**: develop 브랜치와의 병합 충돌 해결이 목적이다. 커밋 메시지상 App.jsx는 develop의 라우트 구조와 /admin/* 라우트를 취하고, Header는 develop의 재디자인 헤더를 취하며 이 브랜치의 헤더 로고 변경은 버린다.
 
-develop 브랜치와의 병합 충돌 해결이 목적이다. 커밋 메시지상 App.jsx는 develop의 라우트 구조와 /admin/* 라우트를 취하고, Header는 develop의 재디자인 헤더를 취하며 이 브랜치의 헤더 로고 변경은 버린다.
+**무엇을**: App.jsx에 develop 라우트 레이아웃과 /admin/* 라우트를 반영하고, Header.jsx·Header.css는 develop 버전을 채택한다. 로고 자산(public/logo.png)은 관리자 셸용으로 유지한다. 실제 diff가 일부만 제공되어 충돌 해결 세부 코드는 확인되지 않는다.
 
-## 무엇을
-
-App.jsx에 develop 라우트 레이아웃과 /admin/* 라우트를 반영하고, Header.jsx·Header.css는 develop 버전을 채택한다. 로고 자산(public/logo.png)은 관리자 셸용으로 유지한다. 실제 diff가 일부만 제공되어 충돌 해결 세부 코드는 확인되지 않는다.
-
-## 어떻게
-
-Header 로고 변경을 버리면서 logo.png는 남기므로, 헤더 외 연결 지점(관리자 셸 등)에서 해당 자산을 참조하는지는 diff로 확인되지 않는다. 병합 결과의 빌드·라우팅 동작은 제공된 범위에서 검증할 수 없다.
+**어떻게**: Header 로고 변경을 버리면서 logo.png는 남기므로, 헤더 외 연결 지점(관리자 셸 등)에서 해당 자산을 참조하는지는 diff로 확인되지 않는다. 병합 결과의 빌드·라우팅 동작은 제공된 범위에서 검증할 수 없다.
 
 - 근거 파일: [youth_guide/src/App.jsx](https://github.com/26-2-CapstoneDesign/FrontEnd/blob/a73e0c734cbfe6c5b070b56dcc98f421caeeb2ef/youth_guide/src/App.jsx), [youth_guide/src/components/Header.jsx](https://github.com/26-2-CapstoneDesign/FrontEnd/blob/a73e0c734cbfe6c5b070b56dcc98f421caeeb2ef/youth_guide/src/components/Header.jsx), [youth_guide/src/styles/Header.css](https://github.com/26-2-CapstoneDesign/FrontEnd/blob/a73e0c734cbfe6c5b070b56dcc98f421caeeb2ef/youth_guide/src/styles/Header.css), [youth_guide/public/logo.png](https://github.com/26-2-CapstoneDesign/FrontEnd/blob/a73e0c734cbfe6c5b070b56dcc98f421caeeb2ef/youth_guide/public/logo.png)
 - 분석 범위: 큰 변경 또는 민감 파일을 제외한 일부 diff

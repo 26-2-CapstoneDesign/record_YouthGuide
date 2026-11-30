@@ -15,7 +15,7 @@
 
 ## 원본 작업 기록
 
-- 2026-10-30T10:38:17Z · [롤링 배너 CTA 세로 정렬](https://github.com/26-2-CapstoneDesign/FrontEnd/blob/0f46ac1d05b5921427821bfa29d5751749aecfc5/ai_team_docs/docs/worklogs/home-rolling-banner-002__cursor-agent__20261030T103817Z.md)
+- 2026-10-30T10:38:17Z · [롤링 배너 CTA 세로 정렬](https://github.com/26-2-CapstoneDesign/FrontEnd/blob/9b912c79da62dbc777717d23493900b0afbad247/ai_team_docs/docs/worklogs/home-rolling-banner-002__cursor-agent__20261030T103817Z.md)
 
 ## 기록 문서 변경 커밋
 

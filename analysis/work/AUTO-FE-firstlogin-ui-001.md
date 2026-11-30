@@ -15,7 +15,7 @@
 
 ## 원본 작업 기록
 
-- 2026-10-12T15:45:13Z · [최초 로그인 선택 UI 정리](https://github.com/26-2-CapstoneDesign/FrontEnd/blob/0f46ac1d05b5921427821bfa29d5751749aecfc5/ai_team_docs/docs/worklogs/firstlogin-ui-001__jb__20261012T154513Z.md)
+- 2026-10-12T15:45:13Z · [최초 로그인 선택 UI 정리](https://github.com/26-2-CapstoneDesign/FrontEnd/blob/9b912c79da62dbc777717d23493900b0afbad247/ai_team_docs/docs/worklogs/firstlogin-ui-001__jb__20261012T154513Z.md)
 
 ## 기록 문서 변경 커밋
 

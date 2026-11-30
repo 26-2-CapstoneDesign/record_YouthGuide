@@ -39,17 +39,11 @@
 - `A` [youth-guide-api/src/test/java/com/youthguide/api/review/repository/MyCommunityPostHiddenMySqlIntegrationTest.java](https://github.com/26-2-CapstoneDesign/BackEnd/blob/b9bdb095dbda68a4be23aea2d96b1e923cc5fbfc/youth-guide-api/src/test/java/com/youthguide/api/review/repository/MyCommunityPostHiddenMySqlIntegrationTest.java)
 - `M` [youth-guide-api/src/test/java/com/youthguide/api/review/service/CommunityPostQueryServiceTest.java](https://github.com/26-2-CapstoneDesign/BackEnd/blob/b9bdb095dbda68a4be23aea2d96b1e923cc5fbfc/youth-guide-api/src/test/java/com/youthguide/api/review/service/CommunityPostQueryServiceTest.java)
 
-## 왜
+**왜**: develop 병합 PR #54(숨김 게시글)와 FEATURE_STATUS.md·CURRENT_STATE.md 충돌을 해결하는 병합 커밋이다. 두 기능 항목을 모두 유지하고 CURRENT_STATE.md updated_at을 늦은 값으로 맞추는 것이 목적으로, 커밋 메시지에 명시되어 있다.
 
-develop 병합 PR #54(숨김 게시글)와 FEATURE_STATUS.md·CURRENT_STATE.md 충돌을 해결하는 병합 커밋이다. 두 기능 항목을 모두 유지하고 CURRENT_STATE.md updated_at을 늦은 값으로 맞추는 것이 목적으로, 커밋 메시지에 명시되어 있다.
+**무엇을**: 충돌 문서 2개의 병합 결과를 담고, 숨김 게시글 기능(WBS-07-05-HIDDEN-POSTS) 문서·워크로그와 마이페이지 목록·상세 API 및 숨김 사유 조회 관련 소스·테스트를 포함한다. 작성자 전용 DTO·Projection과 사유 서브쿼리 구현이 diff에 드러난다.
 
-## 무엇을
-
-충돌 문서 2개의 병합 결과를 담고, 숨김 게시글 기능(WBS-07-05-HIDDEN-POSTS) 문서·워크로그와 마이페이지 목록·상세 API 및 숨김 사유 조회 관련 소스·테스트를 포함한다. 작성자 전용 DTO·Projection과 사유 서브쿼리 구현이 diff에 드러난다.
-
-## 어떻게
-
-CURRENT_STATE.md에 HIDDEN-POSTS 활성 작업이, FEATURE_STATUS.md에 해당 기능 항목이 추가됐다. 제공된 diff는 일부 문서와 일부 파일 내용뿐이라 Java 소스·테스트·V11 마이그레이션의 실제 동작은 확인 범위 밖이다. 충돌 해결 방식이 두 항목 유지인지 여부는 diff 일부로만 판단했다.
+**어떻게**: CURRENT_STATE.md에 HIDDEN-POSTS 활성 작업이, FEATURE_STATUS.md에 해당 기능 항목이 추가됐다. 제공된 diff는 일부 문서와 일부 파일 내용뿐이라 Java 소스·테스트·V11 마이그레이션의 실제 동작은 확인 범위 밖이다. 충돌 해결 방식이 두 항목 유지인지 여부는 diff 일부로만 판단했다.
 
 - 근거 파일: [youth-guide-api/docs/CURRENT_STATE.md](https://github.com/26-2-CapstoneDesign/BackEnd/blob/b9bdb095dbda68a4be23aea2d96b1e923cc5fbfc/youth-guide-api/docs/CURRENT_STATE.md), [youth-guide-api/docs/FEATURE_STATUS.md](https://github.com/26-2-CapstoneDesign/BackEnd/blob/b9bdb095dbda68a4be23aea2d96b1e923cc5fbfc/youth-guide-api/docs/FEATURE_STATUS.md), [youth-guide-api/docs/features/WBS-07-05-HIDDEN-POSTS.md](https://github.com/26-2-CapstoneDesign/BackEnd/blob/b9bdb095dbda68a4be23aea2d96b1e923cc5fbfc/youth-guide-api/docs/features/WBS-07-05-HIDDEN-POSTS.md), [youth-guide-api/docs/worklogs/WBS-07-05-HIDDEN-POSTS__claude-code__20261109T105743Z.md](https://github.com/26-2-CapstoneDesign/BackEnd/blob/b9bdb095dbda68a4be23aea2d96b1e923cc5fbfc/youth-guide-api/docs/worklogs/WBS-07-05-HIDDEN-POSTS__claude-code__20261109T105743Z.md), [youth-guide-api/src/main/java/com/youthguide/api/review/repository/CommunityPostQueryRepository.java](https://github.com/26-2-CapstoneDesign/BackEnd/blob/b9bdb095dbda68a4be23aea2d96b1e923cc5fbfc/youth-guide-api/src/main/java/com/youthguide/api/review/repository/CommunityPostQueryRepository.java), [youth-guide-api/src/main/java/com/youthguide/api/review/service/CommunityPostQueryService.java](https://github.com/26-2-CapstoneDesign/BackEnd/blob/b9bdb095dbda68a4be23aea2d96b1e923cc5fbfc/youth-guide-api/src/main/java/com/youthguide/api/review/service/CommunityPostQueryService.java)
 - 분석 범위: 큰 변경 또는 민감 파일을 제외한 일부 diff

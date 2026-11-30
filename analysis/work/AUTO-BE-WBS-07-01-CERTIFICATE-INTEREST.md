@@ -15,7 +15,7 @@
 
 ## 원본 작업 기록
 
-- 2026-10-31T20:50:00Z · [WBS 07.01 관심 자격증 목록·등록·해제 API 작업 기록](https://github.com/26-2-CapstoneDesign/BackEnd/blob/e36dda96b198ed8dc1c08bc09ebd05d2708a150c/youth-guide-api/docs/worklogs/WBS-07-01-CERTIFICATE-INTEREST__claude__20261031T205000Z.md)
+- 2026-10-31T20:50:00Z · [WBS 07.01 관심 자격증 목록·등록·해제 API 작업 기록](https://github.com/26-2-CapstoneDesign/BackEnd/blob/9ba3adce88c5049c8b541b6dfc6e438fb2212b5d/youth-guide-api/docs/worklogs/WBS-07-01-CERTIFICATE-INTEREST__claude__20261031T205000Z.md)
 
 ## 기록 문서 변경 커밋
 

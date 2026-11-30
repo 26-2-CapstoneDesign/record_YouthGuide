@@ -15,7 +15,7 @@
 
 ## 원본 작업 기록
 
-- 2026-09-20T08:06:38Z · [TASK-DOC-002 / AI record format](https://github.com/26-2-CapstoneDesign/BackEnd/blob/e36dda96b198ed8dc1c08bc09ebd05d2708a150c/youth-guide-api/docs/worklogs/TASK-DOC-002__codex__20260920T070034Z.md)
+- 2026-09-20T08:06:38Z · [TASK-DOC-002 / AI record format](https://github.com/26-2-CapstoneDesign/BackEnd/blob/9ba3adce88c5049c8b541b6dfc6e438fb2212b5d/youth-guide-api/docs/worklogs/TASK-DOC-002__codex__20260920T070034Z.md)
 
 ## 기록 문서 변경 커밋
 

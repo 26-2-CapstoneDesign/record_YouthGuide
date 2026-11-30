@@ -11,17 +11,11 @@
 
 - `M` [youth_guide/src/pages/review/ReviewDetail.jsx](https://github.com/26-2-CapstoneDesign/FrontEnd/blob/6d7ab8c730bcd1bf6cfcb800cc79d0f78a25df46/youth_guide/src/pages/review/ReviewDetail.jsx)
 
-## 왜
+**왜**: 동기 근거 부족. PR 제목과 컨텍스트상 시험 후기 상세의 작성자·댓글 아바타를 이니셜 대신 마스코트 프로필로 바꾸려는 목적으로 보이나, 명시된 문제 기술은 없음.
 
-동기 근거 부족. PR 제목과 컨텍스트상 시험 후기 상세의 작성자·댓글 아바타를 이니셜 대신 마스코트 프로필로 바꾸려는 목적으로 보이나, 명시된 문제 기술은 없음.
+**무엇을**: ReviewDetail.jsx에서 ProfileAvatar 컴포넌트를 import하고, 댓글 아바타(size 24)와 후기 작성자 아바타(size 28)를 기존 이니셜 div 대신 authorId 우선(없으면 author) 키로 렌더링하도록 변경.
 
-## 무엇을
-
-ReviewDetail.jsx에서 ProfileAvatar 컴포넌트를 import하고, 댓글 아바타(size 24)와 후기 작성자 아바타(size 28)를 기존 이니셜 div 대신 authorId 우선(없으면 author) 키로 렌더링하도록 변경.
-
-## 어떻게
-
-기존 author 첫 글자 표시를 profileKey 기반 ProfileAvatar로 교체. authorId가 없으면 author 문자열을 키로 사용하는 폴백 구조. ProfileAvatar 내부 구현은 diff에 없어 확인 불가.
+**어떻게**: 기존 author 첫 글자 표시를 profileKey 기반 ProfileAvatar로 교체. authorId가 없으면 author 문자열을 키로 사용하는 폴백 구조. ProfileAvatar 내부 구현은 diff에 없어 확인 불가.
 
 - 근거 파일: [youth_guide/src/pages/review/ReviewDetail.jsx](https://github.com/26-2-CapstoneDesign/FrontEnd/blob/6d7ab8c730bcd1bf6cfcb800cc79d0f78a25df46/youth_guide/src/pages/review/ReviewDetail.jsx)
 

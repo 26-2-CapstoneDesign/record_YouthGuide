@@ -7,17 +7,11 @@
 - 대상 브랜치: `develop`
 - 원본: [PR #5](https://github.com/26-2-CapstoneDesign/FrontEnd/pull/5)
 
-## 왜
+**왜**: 공통 헤더·디자인 토큰 도입과 시안 기준 색상·폰트 통일, 인증 화면 헤더 분리를 목적으로 함. PR 본문에 명시된 목적으로, 시안 기준 통일이 근거.
 
-공통 헤더·디자인 토큰 도입과 시안 기준 색상·폰트 통일, 인증 화면 헤더 분리를 목적으로 함. PR 본문에 명시된 목적으로, 시안 기준 통일이 근거.
+**무엇을**: tokens.css 추가, index.css를 토큰 기반으로 정리, Header(검색·후기·로그인/프로필 드롭다운·모바일 대응) 구현, AuthLayout 추가 및 /login·/signup 라우트 분리, Layout nav를 Header로 교체. 작성자가 헤더·토큰·라우팅 구조를 구현함.
 
-## 무엇을
-
-tokens.css 추가, index.css를 토큰 기반으로 정리, Header(검색·후기·로그인/프로필 드롭다운·모바일 대응) 구현, AuthLayout 추가 및 /login·/signup 라우트 분리, Layout nav를 Header로 교체. 작성자가 헤더·토큰·라우팅 구조를 구현함.
-
-## 어떻게
-
-Header는 mockLogin 쿼리로 로그인 상태를 토글하고 드롭다운은 외부 클릭·Esc로 닫힘. AuthLayout은 isMinimal 헤더를 사용. 검색 제출과 /mypage 라우트는 미구현 상태. 제공된 diff가 일부(Header.css 잘림)라 나머지 스타일 검증 불가.
+**어떻게**: Header는 mockLogin 쿼리로 로그인 상태를 토글하고 드롭다운은 외부 클릭·Esc로 닫힘. AuthLayout은 isMinimal 헤더를 사용. 검색 제출과 /mypage 라우트는 미구현 상태. 제공된 diff가 일부(Header.css 잘림)라 나머지 스타일 검증 불가.
 
 ## 근거
 

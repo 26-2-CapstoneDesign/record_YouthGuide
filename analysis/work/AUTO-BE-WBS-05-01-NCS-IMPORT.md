@@ -16,7 +16,7 @@
 
 ## 원본 작업 기록
 
-- 2026-11-15T03:31:02Z · [작업 기록: WBS-05-01 NCS 표준체계·직무–자격증 매핑 관리자 불러오기](https://github.com/26-2-CapstoneDesign/BackEnd/blob/e36dda96b198ed8dc1c08bc09ebd05d2708a150c/youth-guide-api/docs/worklogs/WBS-05-01-NCS-IMPORT__claude-code__20261115T033102Z.md)
+- 2026-11-15T03:31:02Z · [작업 기록: WBS-05-01 NCS 표준체계·직무–자격증 매핑 관리자 불러오기](https://github.com/26-2-CapstoneDesign/BackEnd/blob/9ba3adce88c5049c8b541b6dfc6e438fb2212b5d/youth-guide-api/docs/worklogs/WBS-05-01-NCS-IMPORT__claude-code__20261115T033102Z.md)
 
 ## 기록 문서 변경 커밋
 

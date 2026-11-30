@@ -7,17 +7,11 @@
 - 대상 브랜치: `develop`
 - 원본: [PR #4](https://github.com/26-2-CapstoneDesign/BackEnd/pull/4)
 
-## 왜
+**왜**: PR 본문상 목록/검색/상세 조회 API 구현(WBS 09.01)과 게시글 유형 EXAM_REVIEW 내부 고정이 목적이며, page·size 검증은 리뷰 대응 변경으로 보입니다. 리뷰 지적의 구체 원문은 입력에 없어 세부 동기는 근거 부족입니다.
 
-PR 본문상 목록/검색/상세 조회 API 구현(WBS 09.01)과 게시글 유형 EXAM_REVIEW 내부 고정이 목적이며, page·size 검증은 리뷰 대응 변경으로 보입니다. 리뷰 지적의 구체 원문은 입력에 없어 세부 동기는 근거 부족입니다.
+**무엇을**: 목록(page/size, 최신순), 제목·본문·자격증명 검색(LIKE escape), 상세 조회 API와 POST_NOT_FOUND 404 처리를 추가했고, 공개 GET 허용과 page<0·size<1 공통 400 처리(GlobalExceptionHandler, SecurityConfig 변경)가 포함됩니다.
 
-## 무엇을
-
-목록(page/size, 최신순), 제목·본문·자격증명 검색(LIKE escape), 상세 조회 API와 POST_NOT_FOUND 404 처리를 추가했고, 공개 GET 허용과 page<0·size<1 공통 400 처리(GlobalExceptionHandler, SecurityConfig 변경)가 포함됩니다.
-
-## 어떻게
-
-Controller가 EXAM_REVIEW로 고정된 Service를 호출하고 Repository가 community_post와 연관 테이블을 native JOIN합니다. SecurityConfig에서 시험후기 GET만 공개합니다. 제공된 diff가 일부뿐이라 Repository·Service 세부 로직은 확인 범위 밖입니다.
+**어떻게**: Controller가 EXAM_REVIEW로 고정된 Service를 호출하고 Repository가 community_post와 연관 테이블을 native JOIN합니다. SecurityConfig에서 시험후기 GET만 공개합니다. 제공된 diff가 일부뿐이라 Repository·Service 세부 로직은 확인 범위 밖입니다.
 
 ## 근거
 

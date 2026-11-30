@@ -7,17 +7,11 @@
 - 대상 브랜치: `develop`
 - 원본: [PR #3](https://github.com/26-2-CapstoneDesign/BackEnd/pull/3)
 
-## 왜
+**왜**: Q-Net 공공 API의 자격증 목록·시험일정을 DB에 동기화하고 조회 API를 제공하기 위함. WBS 04-01, 04-02 요구사항과 실데이터 연동이 목적으로 PR 본문에 명시됨.
 
-Q-Net 공공 API의 자격증 목록·시험일정을 DB에 동기화하고 조회 API를 제공하기 위함. WBS 04-01, 04-02 요구사항과 실데이터 연동이 목적으로 PR 본문에 명시됨.
+**무엇을**: Q-Net 종목 목록을 certificate/certificate_source_key로, 시험일정을 exam_session/exam_event/exam_event_revision으로 동기화하고 목록·검색·상세 조회 API 및 dev 동기화 엔드포인트를 추가. 출처 추적용 global/ingest 엔티티도 신설.
 
-## 무엇을
-
-Q-Net 종목 목록을 certificate/certificate_source_key로, 시험일정을 exam_session/exam_event/exam_event_revision으로 동기화하고 목록·검색·상세 조회 API 및 dev 동기화 엔드포인트를 추가. 출처 추적용 global/ingest 엔티티도 신설.
-
-## 어떻게
-
-Certificate.of/rename, CertificateSourceKey.link 등 도메인 메서드로 생성·갱신하며 ImportRunRecorder는 REQUIRES_NEW로 이력을 남김. 일정은 등급 기준으로 연결하고 dryRun 기본값 true. diff가 일부만 제공되어 서비스 구현과 쿼리 로직은 확인 불가.
+**어떻게**: Certificate.of/rename, CertificateSourceKey.link 등 도메인 메서드로 생성·갱신하며 ImportRunRecorder는 REQUIRES_NEW로 이력을 남김. 일정은 등급 기준으로 연결하고 dryRun 기본값 true. diff가 일부만 제공되어 서비스 구현과 쿼리 로직은 확인 불가.
 
 ## 근거
 

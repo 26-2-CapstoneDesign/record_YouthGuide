@@ -5,8 +5,8 @@ FrontEnd와 BackEnd의 `develop` 브랜치 커밋을 기준으로 생성한 기�
 ## 멤버
 
 - [Claude](people/c857d09db23e.md) · 커밋 5개
-- [eoyan](people/246b1d12d2ef.md) · 커밋 176개
-- [KimJungbin](people/3ad0ae45eff4.md) · 커밋 24개
+- [eoyan](people/246b1d12d2ef.md) · 커밋 182개
+- [KimJungbin](people/3ad0ae45eff4.md) · 커밋 31개
 - [kkland100](people/4983bcd26db5.md) · 커밋 52개
 - [upbit123](people/e18eadd07160.md) · 커밋 201개
 - [김혜린](people/596e11d9245e.md) · 커밋 51개
@@ -15,7 +15,7 @@ FrontEnd와 BackEnd의 `develop` 브랜치 커밋을 기준으로 생성한 기�
 
 - [2026-09](timeline/2026-09.md) · 커밋 13개
 - [2026-10](timeline/2026-10.md) · 커밋 120개
-- [2026-11](timeline/2026-11.md) · 커밋 376개
+- [2026-11](timeline/2026-11.md) · 커밋 389개
 
 ## 작업별
 
@@ -89,7 +89,9 @@ FrontEnd와 BackEnd의 `develop` 브랜치 커밋을 기준으로 생성한 기�
 - [아이디 찾기·비밀번호 찾기 배경](work/AUTO-FE-find-account-bg-001.md)
 - [아이디 찾기·비밀번호 찾기 이전 화면 복구](work/AUTO-FE-find-account-ui-003.md)
 - [아이디 찾기·비밀번호 찾기 화면](work/AUTO-FE-find-account-ui-002.md)
+- [아이디 찾기와 비밀번호 재설정 API 연결](work/AUTO-FE-account-recovery-api-001.md)
 - [아이디·비밀번호 찾기 화면](work/AUTO-FE-find-account-ui-001.md)
+- [아이디와 비밀번호 변경 API 연결](work/AUTO-FE-account-change-api-001.md)
 - [인증 화면 세로 스크롤](work/AUTO-FE-auth-scroll-001.md)
 - [자격증 검색 결과 표시](work/AUTO-FE-cert-search-result-001.md)
 - [자격증 상세 디자인](work/AUTO-FE-cert-detail-ui-001.md)
@@ -143,6 +145,7 @@ FrontEnd와 BackEnd의 `develop` 브랜치 커밋을 기준으로 생성한 기�
 - [회원가입 화면 UI·입력 검증 구현 (백엔드 미연결)](work/AUTO-FE-signup-feature-001.md)
 - [회원가입 화면 재확인](work/AUTO-FE-signup-ui-003.md)
 - [회원가입 화면 중앙 카드](work/AUTO-FE-signup-ui-004.md)
+- [회원탈퇴 화면](work/AUTO-FE-mypage-withdraw-001.md)
 
 ## 기능별
 
@@ -187,5 +190,5 @@ FrontEnd와 BackEnd의 `develop` 브랜치 커밋을 기준으로 생성한 기�
 
 ## 분석 기준
 
-- BackEnd: [`e36dda96b198`](https://github.com/26-2-CapstoneDesign/BackEnd/commit/e36dda96b198ed8dc1c08bc09ebd05d2708a150c)
-- FrontEnd: [`0f46ac1d05b5`](https://github.com/26-2-CapstoneDesign/FrontEnd/commit/0f46ac1d05b5921427821bfa29d5751749aecfc5)
+- BackEnd: [`9ba3adce88c5`](https://github.com/26-2-CapstoneDesign/BackEnd/commit/9ba3adce88c5049c8b541b6dfc6e438fb2212b5d)
+- FrontEnd: [`9b912c79da62`](https://github.com/26-2-CapstoneDesign/FrontEnd/commit/9b912c79da62dbc777717d23493900b0afbad247)

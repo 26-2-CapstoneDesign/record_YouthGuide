@@ -16,7 +16,7 @@
 
 ## 원본 작업 기록
 
-- 2026-11-06T04:42:11Z · [작업 기록: WBS-13-20 운영 이력 조회](https://github.com/26-2-CapstoneDesign/BackEnd/blob/e36dda96b198ed8dc1c08bc09ebd05d2708a150c/youth-guide-api/docs/worklogs/WBS-13-20-AUDIT-READ__claude-code__20261106T044211Z.md)
+- 2026-11-06T04:42:11Z · [작업 기록: WBS-13-20 운영 이력 조회](https://github.com/26-2-CapstoneDesign/BackEnd/blob/9ba3adce88c5049c8b541b6dfc6e438fb2212b5d/youth-guide-api/docs/worklogs/WBS-13-20-AUDIT-READ__claude-code__20261106T044211Z.md)
 
 ## 기록 문서 변경 커밋
 

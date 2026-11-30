@@ -15,7 +15,7 @@
 
 ## 원본 작업 기록
 
-- 2026-10-10T14:00:51Z · [아이디 찾기·비밀번호 찾기 API 연결 준비](https://github.com/26-2-CapstoneDesign/FrontEnd/blob/0f46ac1d05b5921427821bfa29d5751749aecfc5/ai_team_docs/docs/worklogs/find-account-api-001__jb__20261010T140051Z.md)
+- 2026-10-10T14:00:51Z · [아이디 찾기·비밀번호 찾기 API 연결 준비](https://github.com/26-2-CapstoneDesign/FrontEnd/blob/9b912c79da62dbc777717d23493900b0afbad247/ai_team_docs/docs/worklogs/find-account-api-001__jb__20261010T140051Z.md)
 
 ## 기록 문서 변경 커밋
 

@@ -12,7 +12,7 @@
 - 원본 문서의 verification_status: `PASSED`
 - 원본 문서의 integration_status: `NOT_MERGED`
 - 원본 문서의 deployment_status: `NOT_DEPLOYED`
-- [원본 기능 문서](https://github.com/26-2-CapstoneDesign/BackEnd/blob/e36dda96b198ed8dc1c08bc09ebd05d2708a150c/youth-guide-api/docs/features/WBS-13-06-MYPAGE-INQUIRY.md)
+- [원본 기능 문서](https://github.com/26-2-CapstoneDesign/BackEnd/blob/9ba3adce88c5049c8b541b6dfc6e438fb2212b5d/youth-guide-api/docs/features/WBS-13-06-MYPAGE-INQUIRY.md)
 
 문서화된 코드 연결:
 

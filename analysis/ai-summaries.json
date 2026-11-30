@@ -484,6 +484,21 @@
     "what": "관리자용 1:1 문의 목록·상세 조회 API, 답변 등록 API(조건부 UPDATE·동시성 409 분기), 운영 이력 기록, 운영 개요 openInquiryCount 추가를 정의한 스펙 문서 신규 작성. 코드 변경은 없고 문서만 추가됨.",
     "why": "회원 1:1 문의(13.06)에 관리자가 답변할 방법이 없어 모든 문의가 OPEN으로 남는다는 문제를 명시하고, 관리자 목록·상세·답변 등록으로 해결하려는 목적이 문서에 드러남."
   },
+  "BackEnd/21242228093d9b8d12b5f3c3246f65d6fd15c533": {
+    "evidence_paths": [
+      "youth-guide-api/src/main/java/com/youthguide/api/user/controller/ProfileImageResponses.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/review/controller/CommunityAuthorImageController.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/user/controller/MyProfileController.java",
+      "youth-guide-api/src/test/java/com/youthguide/api/user/controller/MyProfileControllerTest.java",
+      "youth-guide-api/src/test/java/com/youthguide/api/review/controller/CommunityAuthorImageSecurityTest.java"
+    ],
+    "how": "checkNotModified로 304 분기를 처리하고 no-cache, private 헤더는 유지. ETag에 회원 번호를 넣지 않음. 테스트는 ETag 헤더, 304 본문 없음, 사진 변경 시 새 ETag를 검증. 다만 diff 전체가 제공됐고 304 분기의 실제 헤더 동작은 테스트 기준으로만 확인됨.",
+    "model": "claude-haiku-5-5",
+    "partial": false,
+    "prompt_version": 2,
+    "what": "내 사진과 후기/댓글 작성자 사진 응답을 ProfileImageResponses로 모아 updated_at 기반 ETag를 붙이고, If-None-Match 일치 시 본문 없이 304를 반환하도록 함. 작성자 사진 두 엔드포인트와 내 사진 엔드포인트가 같은 헬퍼를 사용.",
+    "why": "프로필 사진이 바뀌지 않았을 때도 매번 최대 2MB 본문을 다시 받는 문제를 줄이려는 목적. 커밋 제목·맥락에 ETag·304 도입 의도가 명시됨."
+  },
   "BackEnd/24084ed09892944cfcdd212854be793243200099": {
     "evidence_paths": [
       "youth-guide-api/docs/SPEC-13-17-IMPORT-PREVIEW.md",
@@ -2370,6 +2385,22 @@
     "what": "INTEREST_JOB 추천 이유를 추가하고, NCS 카테고리 매핑(V15 마이그레이션)과 재귀 쿼리로 관심 직무 자격증을 등급순 추천에 넣었다. 취득 자격증(holdingRepository) 제외와 임박 시험 정렬 조건도 함께 수정됐다.",
     "why": "기존 추천은 관심 자격증과 같은 항목·분야 및 임박 시험만 다뤄, 회원이 고른 직무(NCS) 기반 자격증과 이미 취득한 자격증 제외가 빠져 있었다. 커밋 메시지는 테스트 기준선 정리 목적으로만 적혀 있어 이 변경의 직접 동기는 근거 부족."
   },
+  "BackEnd/98fc203b3c802a8827d3d93bab9aefbc0e74b3b0": {
+    "evidence_paths": [
+      "youth-guide-api/src/main/java/com/youthguide/api/global/config/SecurityConfig.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/review/controller/CommunityAuthorImageController.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/review/repository/CommunityPostCommentQueryRepository.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/review/repository/CommunityPostQueryRepository.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/review/service/CommunityAuthorImageService.java",
+      "youth-guide-api/src/test/java/com/youthguide/api/review/controller/CommunityAuthorImageSecurityTest.java"
+    ],
+    "how": "서비스가 글 공개 조건(숨김 제외, 후기 종류, 본인 신고 제외)과 댓글 삭제 여부를 확인한 뒤 작성자 사진을 반환하고 없으면 404를 낸다. 서비스 단위 테스트 본문은 diff가 잘려 확인 불가하며 실행 결과도 확인되지 않음.",
+    "model": "claude-haiku-5-5",
+    "partial": true,
+    "prompt_version": 2,
+    "what": "글·댓글 번호로 작성자 프로필 사진을 조회하는 GET 엔드포인트 2개(author-image) 추가, 공개 조건 확인용 쿼리 2개, 비공개 허용 보안 규칙 추가, 서비스 및 보안 WebMvc 테스트 추가. 작성자의 코드상 기여로 확인됨.",
+    "why": "동기 근거 부족. 커밋 제목과 맥락상 시험 후기·댓글 작성자 프로필 사진을 로그인 없이 조회하도록 하는 기능(WBS 12.07)이 목적으로 보이나, 문제 제기나 배경 설명은 확인되지 않음."
+  },
   "BackEnd/9984871cd20e3ccba6049ee1c940d6decbfb5903": {
     "evidence_paths": [
       "youth-guide-api/src/main/java/com/youthguide/api/user/service/MemberWithdrawalService.java",
@@ -2425,6 +2456,21 @@
     "prompt_version": 2,
     "what": "ErrorCode에 MEMBER_NOT_FOUND(404, '회원을 찾을 수 없습니다.')를 추가하고 ErrorCodeTest로 상태·메시지 계약을 고정했다. 작성자가 직접 추가한 코드와 테스트다.",
     "why": "관리자 회원 조회(13.14)·이용 제한(13.15)에서 존재하지 않는 회원을 404로 응답할 코드가 필요하다는 PRD-ADMIN §4.2 요구와 승인 채팅 근거가 있다."
+  },
+  "BackEnd/9ba3adce88c5049c8b541b6dfc6e438fb2212b5d": {
+    "evidence_paths": [
+      "youth-guide-api/src/main/java/com/youthguide/api/global/config/SecurityConfig.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/review/controller/CommunityAuthorImageController.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/review/service/CommunityAuthorImageService.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/review/repository/CommunityPostQueryRepository.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/review/repository/CommunityPostCommentQueryRepository.java"
+    ],
+    "how": "목록·상세·댓글 쿼리에 member_profile_image 존재 여부를 EXISTS로 조회해 플래그를 채운다. author-image 서비스는 글·댓글 번호로 작성자를 찾아 ProfileImageService 기반으로 사진을 응답하며, 숨김·신고·삭제 조건에 맞지 않으면 404로 처리한다. diff가 일부만 제공되어 ProfileImageService 등 외부 구현과 실제 테스트 결과는 확인하지 못했다.",
+    "model": "claude-haiku-5-5",
+    "partial": true,
+    "prompt_version": 2,
+    "what": "후기 글·댓글 응답에 authorHasProfileImage 플래그를 추가하고, 글·댓글 작성자 사진을 내려주는 author-image 조회 컨트롤러와 서비스를 신설했다. 공개 경로로 SecurityConfig에 허용 규칙도 추가했다.",
+    "why": "PR 본문과 커밋 제목(12.07: 시험 후기·댓글 작성자 프로필 사진 API 추가)에 따르면 후기·댓글 화면에서 작성자 사진을 보여주기 위한 API 추가가 목적이다. 구체적인 사용자 문제 기술은 부족하다."
   },
   "BackEnd/9bee96d12dd5d5edbf8a2558e2b9e59e0473a9e3": {
     "evidence_paths": [
@@ -5763,6 +5809,21 @@
     "what": "ONB-01 getOnboardingStatus(GET 상태 조회, 실패 시 null 반환)와 ONB-02 skipOnboarding(PUT status=SKIPPED)을 추가하고, completeOnboarding 주석을 명세에 맞게 갱신했다.",
     "why": "온보딩 완료 상태를 서버에서 조회하고 건너뛰기를 저장할 API 함수가 필요하다는 동기가 주석(ONB-01/02 명세)에서 확인된다. 서버 API 미구현 시 화면이 막히지 않도록 하는 목적도 드러난다."
   },
+  "FrontEnd/9b912c79da62dbc777717d23493900b0afbad247": {
+    "evidence_paths": [
+      "youth_guide/src/api/accountRecovery.js",
+      "youth_guide/src/api/auth.js",
+      "youth_guide/src/App.jsx",
+      "ai_team_docs/docs/worklogs/account-change-api-001__cursor-agent__20261119T121500Z.md",
+      "ai_team_docs/docs/worklogs/account-recovery-api-001__cursor-agent__20261119T123000Z.md"
+    ],
+    "how": "auth.js에 PUT /api/v1/me/login-name, /me/password 등 호출 함수 추가, App.jsx에서 DEV 제한 없이 change-id·change-password 라우트 노출. 로컬 백엔드 미연결로 200/204 응답은 미확인, 제공 diff가 일부라 전체 동작 검증 한계.",
+    "model": "claude-haiku-5-5",
+    "partial": true,
+    "prompt_version": 2,
+    "what": "아이디 찾기·비밀번호 재설정(accountRecovery.js), 아이디·비밀번호·닉네임 변경 및 탈퇴 API 함수(auth.js), 관련 페이지 라우팅(App.jsx)과 완료 화면 추가.",
+    "why": "PR 본문·커밋 메시지에 문제 배경이 명시되지 않음. 워크로그상 회원탈퇴·아이디/비밀번호 변경·찾기 API 명세 연결 목적으로 보이나 상세 근거 부족."
+  },
   "FrontEnd/9bbee9c749ca5b32d2f98a23c411bc8ddfa9811d": {
     "evidence_paths": [
       "youth_guide/src/pages/mypage/MyPage.jsx",
@@ -6635,6 +6696,21 @@
     "prompt_version": 2,
     "what": "마이페이지 화면 신규 구현: 왼쪽 메뉴 스크롤 연동, 프로필·회원정보, 관심/취득 자격증 카드(임시 데이터), 로컬 저장소 기반 내가 쓴 글 목록, 전용 CSS 추가.",
     "why": "PR 본문·커밋 메시지에 동기 근거 부족. 파일 주석상 관심·취득 자격증 API 연동 전 화면 확인용 임시 구현이 목적으로 보임."
+  },
+  "FrontEnd/e93a942a9ca1ecf568961ac8b7550fec78f1a67f": {
+    "evidence_paths": [
+      "youth_guide/src/components/ProfileAvatar.jsx",
+      "youth_guide/src/pages/auth/SignUp.jsx",
+      "youth_guide/src/styles/ProfileAvatar.css",
+      "youth_guide/src/styles/SignUp.css",
+      "youth_guide/src/assets/default-profile.png"
+    ],
+    "how": "사용자 이미지 로드 실패 시 onError에서 한 번만 기본 이미지로 대체하고, 빈 URL은 즉시 기본 이미지를 쓴다. ProfileAvatar의 profileKey·variant props 제거로 이를 넘기던 호출부 변경 여부는 전체 파일이 없어 확인 불가. 기본 이미지 자체의 내용은 바이너리라 확인 불가.",
+    "model": "claude-haiku-5-5",
+    "partial": false,
+    "prompt_version": 2,
+    "what": "SignUp.jsx에서 확인 성공 상태에 따라 버튼에 is-success 클래스를 부여하고, SignUp.css에 성공 스타일을 추가했다. ProfileAvatar.jsx는 12색 해시 SVG 렌더링을 제거하고 사용자 이미지가 없거나 실패하면 default-profile.png를 보여주도록 바꿨다.",
+    "why": "회원가입 화면에서 아이디·이메일·인증번호·닉네임 확인 성공 상태를 버튼으로 드러내고, 기본 프로필을 마스코트 SVG 대신 실루엣 이미지로 바꾸려는 목적이 diff에서 확인된다. 구체적인 문제 배경은 PR 본문에 없어 동기 근거 부족."
   },
   "FrontEnd/ea6a3293cd14ffd52bfc159beb4e9c7d56c28f6e": {
     "evidence_paths": [

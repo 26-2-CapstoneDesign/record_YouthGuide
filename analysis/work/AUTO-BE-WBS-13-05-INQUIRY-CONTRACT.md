@@ -15,7 +15,7 @@
 
 ## 원본 작업 기록
 
-- 2026-11-09T20:30:01Z · [WBS 13.05 마이페이지 1:1 문의 DB·API 계약 설계 작업 기록](https://github.com/26-2-CapstoneDesign/BackEnd/blob/e36dda96b198ed8dc1c08bc09ebd05d2708a150c/youth-guide-api/docs/worklogs/WBS-13-05-INQUIRY-CONTRACT__claude-code__20261109T203001Z.md)
+- 2026-11-09T20:30:01Z · [WBS 13.05 마이페이지 1:1 문의 DB·API 계약 설계 작업 기록](https://github.com/26-2-CapstoneDesign/BackEnd/blob/9ba3adce88c5049c8b541b6dfc6e438fb2212b5d/youth-guide-api/docs/worklogs/WBS-13-05-INQUIRY-CONTRACT__claude-code__20261109T203001Z.md)
 
 ## 기록 문서 변경 커밋
 

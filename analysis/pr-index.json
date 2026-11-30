@@ -7159,7 +7159,7 @@
   "BackEnd/77": {
     "author": "eoyan",
     "base": "develop",
-    "closed_at": null,
+    "closed_at": "2026-11-30T11:13:04Z",
     "commits": [
       "f4066e1384498bc91d1d0b669d8a56196313511c",
       "5b3c3379927ed8ef45f6ab4f5d3ce5ad4fe70e5f",
@@ -7262,11 +7262,11 @@
       }
     ],
     "head_sha": "21242228093d9b8d12b5f3c3246f65d6fd15c533",
-    "merged_at": null,
+    "merged_at": "2026-11-30T11:13:04Z",
     "number": 77,
     "repo": "BackEnd",
     "title": "12.07 : 시험 후기·댓글 작성자 프로필 사진 API 추가",
-    "updated_at": "2026-11-29T16:49:57Z",
+    "updated_at": "2026-11-30T11:13:04Z",
     "url": "https://github.com/26-2-CapstoneDesign/BackEnd/pull/77"
   },
   "BackEnd/78": {
@@ -10335,7 +10335,7 @@
   "FrontEnd/51": {
     "author": "qwerpoiu1020",
     "base": "develop",
-    "closed_at": null,
+    "closed_at": "2026-11-30T11:10:36Z",
     "commits": [
       "b20593629666327db491459675527dbe6a2557f7",
       "e76d523577bedd24eace9a1b573ab30fb615222f",
@@ -10517,11 +10517,11 @@
       }
     ],
     "head_sha": "e93a942a9ca1ecf568961ac8b7550fec78f1a67f",
-    "merged_at": null,
+    "merged_at": "2026-11-30T11:10:36Z",
     "number": 51,
     "repo": "FrontEnd",
     "title": "feat: 아이디·비밀번호 찾기 및 변경, 닉네임 변경, 회원탈퇴 API 연동",
-    "updated_at": "2026-11-29T10:58:58Z",
+    "updated_at": "2026-11-30T11:10:37Z",
     "url": "https://github.com/26-2-CapstoneDesign/FrontEnd/pull/51"
   },
   "FrontEnd/52": {
@@ -10529,12 +10529,6 @@
     "base": "develop",
     "closed_at": null,
     "commits": [
-      "b20593629666327db491459675527dbe6a2557f7",
-      "e76d523577bedd24eace9a1b573ab30fb615222f",
-      "b7802bd0ded7257e1c2b0a66ba311d59a4a7c2e1",
-      "3ac0dc77184089b52d9f3ee56cbb215936a3caff",
-      "1c990d494ab15084495dad933dcb517bcdc82ed9",
-      "9880b92bfc190c6774e2d129126fd5bfb5355afb",
       "5e6e7a052b68d3a5b5b6f42121c2cf4dc32a567c",
       "a9cd8151b745923505a06adab00c74e4c2dc861a",
       "75d4d10fa6fafa1b28b8eccd815a4e73f91a6dba",
@@ -10544,38 +10538,11 @@
       "f4d165d1c11752346da868d847dff08cfcdb1534",
       "a864df9bf55e23882b6511158260ad26a1e7ad6c",
       "b5563f9a210ab36cf9f33a446494c80c61c5fdcb",
-      "e42af36f1b6820a45ecdec7a32e027caea21b7b5"
+      "e42af36f1b6820a45ecdec7a32e027caea21b7b5",
+      "6bfaeffa98a932127b9676e1013c86a4af273508"
     ],
     "created_at": "2026-11-26T20:00:25Z",
     "files": [
-      {
-        "path": "ai_team_docs/docs/CURRENT_STATE.md",
-        "status": "modified"
-      },
-      {
-        "path": "ai_team_docs/docs/worklogs/account-change-api-001__cursor-agent__20261119T121500Z.md",
-        "status": "added"
-      },
-      {
-        "path": "ai_team_docs/docs/worklogs/account-recovery-api-001__cursor-agent__20261119T123000Z.md",
-        "status": "added"
-      },
-      {
-        "path": "ai_team_docs/docs/worklogs/mypage-withdraw-001__cursor-agent__20261116T021000Z.md",
-        "status": "added"
-      },
-      {
-        "path": "youth_guide/src/App.jsx",
-        "status": "modified"
-      },
-      {
-        "path": "youth_guide/src/api/accountRecovery.js",
-        "status": "added"
-      },
-      {
-        "path": "youth_guide/src/api/auth.js",
-        "status": "modified"
-      },
       {
         "path": "youth_guide/src/api/client.js",
         "status": "modified"
@@ -10586,14 +10553,6 @@
       },
       {
         "path": "youth_guide/src/api/review.js",
-        "status": "modified"
-      },
-      {
-        "path": "youth_guide/src/assets/hidden-post-illustration.png",
-        "status": "added"
-      },
-      {
-        "path": "youth_guide/src/components/AuthLayout.jsx",
         "status": "modified"
       },
       {
@@ -10609,99 +10568,11 @@
         "status": "modified"
       },
       {
-        "path": "youth_guide/src/pages/auth/FindId.jsx",
-        "status": "modified"
-      },
-      {
-        "path": "youth_guide/src/pages/auth/FindIdComplete.jsx",
-        "status": "modified"
-      },
-      {
-        "path": "youth_guide/src/pages/auth/FindPassword.jsx",
-        "status": "modified"
-      },
-      {
-        "path": "youth_guide/src/pages/auth/Login.jsx",
-        "status": "modified"
-      },
-      {
-        "path": "youth_guide/src/pages/auth/SignUp.jsx",
-        "status": "modified"
-      },
-      {
-        "path": "youth_guide/src/pages/error/HiddenPostError.jsx",
-        "status": "added"
-      },
-      {
-        "path": "youth_guide/src/pages/home/Home.jsx",
-        "status": "modified"
-      },
-      {
-        "path": "youth_guide/src/pages/mypage/ChangeId.jsx",
-        "status": "modified"
-      },
-      {
-        "path": "youth_guide/src/pages/mypage/ChangeIdComplete.jsx",
-        "status": "added"
-      },
-      {
-        "path": "youth_guide/src/pages/mypage/ChangeNickname.jsx",
-        "status": "added"
-      },
-      {
-        "path": "youth_guide/src/pages/mypage/ChangePassword.jsx",
-        "status": "modified"
-      },
-      {
-        "path": "youth_guide/src/pages/mypage/ChangePasswordComplete.jsx",
-        "status": "added"
-      },
-      {
         "path": "youth_guide/src/pages/mypage/MyPage.jsx",
         "status": "modified"
       },
       {
-        "path": "youth_guide/src/pages/mypage/Withdraw.jsx",
-        "status": "added"
-      },
-      {
         "path": "youth_guide/src/pages/review/ReviewDetail.jsx",
-        "status": "modified"
-      },
-      {
-        "path": "youth_guide/src/styles/ChangeId.css",
-        "status": "modified"
-      },
-      {
-        "path": "youth_guide/src/styles/ChangeIdComplete.css",
-        "status": "added"
-      },
-      {
-        "path": "youth_guide/src/styles/ChangePassword.css",
-        "status": "modified"
-      },
-      {
-        "path": "youth_guide/src/styles/ChangePasswordComplete.css",
-        "status": "added"
-      },
-      {
-        "path": "youth_guide/src/styles/FindIdComplete.css",
-        "status": "modified"
-      },
-      {
-        "path": "youth_guide/src/styles/FindPasswordComplete.css",
-        "status": "modified"
-      },
-      {
-        "path": "youth_guide/src/styles/HiddenPostError.css",
-        "status": "added"
-      },
-      {
-        "path": "youth_guide/src/styles/Home.css",
-        "status": "modified"
-      },
-      {
-        "path": "youth_guide/src/styles/Login.css",
         "status": "modified"
       },
       {
@@ -10711,30 +10582,14 @@
       {
         "path": "youth_guide/src/styles/ProfileAvatar.css",
         "status": "modified"
-      },
-      {
-        "path": "youth_guide/src/styles/ReviewDetail.css",
-        "status": "modified"
-      },
-      {
-        "path": "youth_guide/src/styles/SignUp.css",
-        "status": "modified"
-      },
-      {
-        "path": "youth_guide/src/styles/SignUpComplete.css",
-        "status": "modified"
-      },
-      {
-        "path": "youth_guide/src/styles/Withdraw.css",
-        "status": "added"
       }
     ],
-    "head_sha": "e42af36f1b6820a45ecdec7a32e027caea21b7b5",
+    "head_sha": "6bfaeffa98a932127b9676e1013c86a4af273508",
     "merged_at": null,
     "number": 52,
     "repo": "FrontEnd",
     "title": "프로필 사진 업로드 및 조회 API 연결",
-    "updated_at": "2026-11-29T09:42:06Z",
+    "updated_at": "2026-11-30T11:18:57Z",
     "url": "https://github.com/26-2-CapstoneDesign/FrontEnd/pull/52"
   },
   "FrontEnd/53": {

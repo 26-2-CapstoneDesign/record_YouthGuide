@@ -7,17 +7,11 @@
 - 대상 브랜치: `develop`
 - 원본: [PR #4](https://github.com/26-2-CapstoneDesign/FrontEnd/pull/4)
 
-## 왜
+**왜**: 로그인 API 연동(AUTH-01 제안값)과 회원가입 UI·검증, 최초 로그인 자격증 mock 페이지 추가 목적이 PR 본문에 명시됨. 백엔드 미구축으로 실서버 검증 근거는 없음.
 
-로그인 API 연동(AUTH-01 제안값)과 회원가입 UI·검증, 최초 로그인 자격증 mock 페이지 추가 목적이 PR 본문에 명시됨. 백엔드 미구축으로 실서버 검증 근거는 없음.
+**무엇을**: Login.jsx에 AUTH-01 POST 요청·빈 값 검사·상태별 문구, SignUp.jsx에 MEM-01 요청과 입력 검증, FirstLogin.jsx에 관심·취득 자격증 mock UI가 추가됨. 토큰·세션 저장은 없음.
 
-## 무엇을
-
-Login.jsx에 AUTH-01 POST 요청·빈 값 검사·상태별 문구, SignUp.jsx에 MEM-01 요청과 입력 검증, FirstLogin.jsx에 관심·취득 자격증 mock UI가 추가됨. 토큰·세션 저장은 없음.
-
-## 어떻게
-
-fetch 상대 경로로 {loginName,password} 전송 후 HTTP 상태별 문구 분기. 백엔드 응답은 미확인(404 확인만 기재). FirstLogin은 서버 호출 없이 화면 상태만 관리. diff 일부만 제공되어 SignUp·FirstLogin 세부 로직은 한계가 있음.
+**어떻게**: fetch 상대 경로로 {loginName,password} 전송 후 HTTP 상태별 문구 분기. 백엔드 응답은 미확인(404 확인만 기재). FirstLogin은 서버 호출 없이 화면 상태만 관리. diff 일부만 제공되어 SignUp·FirstLogin 세부 로직은 한계가 있음.
 
 ## 근거
 

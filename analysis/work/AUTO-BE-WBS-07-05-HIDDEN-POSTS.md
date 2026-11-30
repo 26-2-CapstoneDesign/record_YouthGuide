@@ -16,7 +16,7 @@
 
 ## 원본 작업 기록
 
-- 2026-11-09T11:00:00Z · [WBS 07.05 작성자 숨김 게시글 조회 및 사유 안내 작업 기록](https://github.com/26-2-CapstoneDesign/BackEnd/blob/e36dda96b198ed8dc1c08bc09ebd05d2708a150c/youth-guide-api/docs/worklogs/WBS-07-05-HIDDEN-POSTS__claude-code__20261109T105743Z.md)
+- 2026-11-09T11:00:00Z · [WBS 07.05 작성자 숨김 게시글 조회 및 사유 안내 작업 기록](https://github.com/26-2-CapstoneDesign/BackEnd/blob/9ba3adce88c5049c8b541b6dfc6e438fb2212b5d/youth-guide-api/docs/worklogs/WBS-07-05-HIDDEN-POSTS__claude-code__20261109T105743Z.md)
 
 ## 기록 문서 변경 커밋
 

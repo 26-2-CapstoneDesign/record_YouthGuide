@@ -70,17 +70,11 @@
 - `M` [youth-guide-api/src/test/resources/admin-members/baseline.sql](https://github.com/26-2-CapstoneDesign/BackEnd/blob/c9a58fdd3cca29f4542912c4fc94f1a2d0bfd4cf/youth-guide-api/src/test/resources/admin-members/baseline.sql)
 - `M` [youth-guide-api/src/test/resources/admin-reports/baseline.sql](https://github.com/26-2-CapstoneDesign/BackEnd/blob/c9a58fdd3cca29f4542912c4fc94f1a2d0bfd4cf/youth-guide-api/src/test/resources/admin-reports/baseline.sql)
 
-## 왜
+**왜**: 공공데이터(Q-Net) 자격증 목록·시험일정 동기화를 관리자가 반영 전에 미리보기로 검토하도록 하기 위함이다. PR 본문의 동기 근거는 PRD §5.6 및 SPEC-13-17 문서에 있으나 diff 일부만 제공돼 세부 근거는 확인 범위 밖이다.
 
-공공데이터(Q-Net) 자격증 목록·시험일정 동기화를 관리자가 반영 전에 미리보기로 검토하도록 하기 위함이다. PR 본문의 동기 근거는 PRD §5.6 및 SPEC-13-17 문서에 있으나 diff 일부만 제공돼 세부 근거는 확인 범위 밖이다.
+**무엇을**: import_preview 마이그레이션(V12), 미리보기 생성·조회 API, 비동기 수집 워커, Planner 추출, AdminSyncController 삭제, 관련 문서·테스트를 추가·변경한다. 실제 코드 세부는 partial diff라 전부 확인되지 않는다.
 
-## 무엇을
-
-import_preview 마이그레이션(V12), 미리보기 생성·조회 API, 비동기 수집 워커, Planner 추출, AdminSyncController 삭제, 관련 문서·테스트를 추가·변경한다. 실제 코드 세부는 partial diff라 전부 확인되지 않는다.
-
-## 어떻게
-
-POST로 비동기 실행을 등록하고 ImportPreviewWorker가 Q-Net 호출 후 preview·item을 저장한다. 기존 동기화 판정 로직을 Planner로 추출해 재사용한다. diff가 일부만 제공되어 워커·Planner의 실제 구현과 기존 동작 동등성은 검증하지 못했다.
+**어떻게**: POST로 비동기 실행을 등록하고 ImportPreviewWorker가 Q-Net 호출 후 preview·item을 저장한다. 기존 동기화 판정 로직을 Planner로 추출해 재사용한다. diff가 일부만 제공되어 워커·Planner의 실제 구현과 기존 동작 동등성은 검증하지 못했다.
 
 - 근거 파일: [youth-guide-api/src/main/java/com/youthguide/api/admin/controller/AdminImportPreviewController.java](https://github.com/26-2-CapstoneDesign/BackEnd/blob/c9a58fdd3cca29f4542912c4fc94f1a2d0bfd4cf/youth-guide-api/src/main/java/com/youthguide/api/admin/controller/AdminImportPreviewController.java), [youth-guide-api/src/main/java/com/youthguide/api/admin/service/AdminImportPreviewService.java](https://github.com/26-2-CapstoneDesign/BackEnd/blob/c9a58fdd3cca29f4542912c4fc94f1a2d0bfd4cf/youth-guide-api/src/main/java/com/youthguide/api/admin/service/AdminImportPreviewService.java), [youth-guide-api/src/main/java/com/youthguide/api/admin/service/ImportPreviewWorker.java](https://github.com/26-2-CapstoneDesign/BackEnd/blob/c9a58fdd3cca29f4542912c4fc94f1a2d0bfd4cf/youth-guide-api/src/main/java/com/youthguide/api/admin/service/ImportPreviewWorker.java), [youth-guide-api/src/main/resources/db/migration/V12__create_import_preview.sql](https://github.com/26-2-CapstoneDesign/BackEnd/blob/c9a58fdd3cca29f4542912c4fc94f1a2d0bfd4cf/youth-guide-api/src/main/resources/db/migration/V12__create_import_preview.sql), [youth-guide-api/src/main/java/com/youthguide/api/certificate/service/CertificateListPlanner.java](https://github.com/26-2-CapstoneDesign/BackEnd/blob/c9a58fdd3cca29f4542912c4fc94f1a2d0bfd4cf/youth-guide-api/src/main/java/com/youthguide/api/certificate/service/CertificateListPlanner.java), [youth-guide-api/src/main/java/com/youthguide/api/certificate/service/ExamSchedulePlanner.java](https://github.com/26-2-CapstoneDesign/BackEnd/blob/c9a58fdd3cca29f4542912c4fc94f1a2d0bfd4cf/youth-guide-api/src/main/java/com/youthguide/api/certificate/service/ExamSchedulePlanner.java), [youth-guide-api/docs/SPEC-13-17-IMPORT-PREVIEW.md](https://github.com/26-2-CapstoneDesign/BackEnd/blob/c9a58fdd3cca29f4542912c4fc94f1a2d0bfd4cf/youth-guide-api/docs/SPEC-13-17-IMPORT-PREVIEW.md)
 - 분석 범위: 큰 변경 또는 민감 파일을 제외한 일부 diff

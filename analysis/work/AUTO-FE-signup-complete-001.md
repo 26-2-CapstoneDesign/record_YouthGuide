@@ -16,7 +16,7 @@
 
 ## 원본 작업 기록
 
-- 2026-10-08T17:10:01Z · [회원가입 완료 화면 추가 (회원가입 API 성공 시 이동)](https://github.com/26-2-CapstoneDesign/FrontEnd/blob/0f46ac1d05b5921427821bfa29d5751749aecfc5/ai_team_docs/docs/worklogs/signup-complete-001__jb__20261008T161951Z.md)
+- 2026-10-08T17:10:01Z · [회원가입 완료 화면 추가 (회원가입 API 성공 시 이동)](https://github.com/26-2-CapstoneDesign/FrontEnd/blob/9b912c79da62dbc777717d23493900b0afbad247/ai_team_docs/docs/worklogs/signup-complete-001__jb__20261008T161951Z.md)
 
 ## 기록 문서 변경 커밋
 

@@ -15,7 +15,7 @@
 
 ## 원본 작업 기록
 
-- 2026-10-12T16:11:54Z · [최초 로그인 API 연결 준비](https://github.com/26-2-CapstoneDesign/FrontEnd/blob/0f46ac1d05b5921427821bfa29d5751749aecfc5/ai_team_docs/docs/worklogs/firstlogin-api-001__jb__20261012T161154Z.md)
+- 2026-10-12T16:11:54Z · [최초 로그인 API 연결 준비](https://github.com/26-2-CapstoneDesign/FrontEnd/blob/9b912c79da62dbc777717d23493900b0afbad247/ai_team_docs/docs/worklogs/firstlogin-api-001__jb__20261012T161154Z.md)
 
 ## 기록 문서 변경 커밋
 

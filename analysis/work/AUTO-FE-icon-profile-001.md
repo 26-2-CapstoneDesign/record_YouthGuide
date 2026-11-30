@@ -15,7 +15,7 @@
 
 ## 원본 작업 기록
 
-- 2026-11-10T13:22:26Z · [icon-profile-001 작업 기록](https://github.com/26-2-CapstoneDesign/FrontEnd/blob/0f46ac1d05b5921427821bfa29d5751749aecfc5/ai_team_docs/docs/worklogs/icon-profile-001__claude__20261110T132226Z.md)
+- 2026-11-10T13:22:26Z · [icon-profile-001 작업 기록](https://github.com/26-2-CapstoneDesign/FrontEnd/blob/9b912c79da62dbc777717d23493900b0afbad247/ai_team_docs/docs/worklogs/icon-profile-001__claude__20261110T132226Z.md)
 
 ## 기록 문서 변경 커밋
 

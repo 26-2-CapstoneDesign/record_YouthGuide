@@ -7,17 +7,11 @@
 - 대상 브랜치: `develop`
 - 원본: [PR #9](https://github.com/26-2-CapstoneDesign/BackEnd/pull/9)
 
-## 왜
+**왜**: 시험후기 게시글에 댓글과 1단계 대댓글을 달 수 있도록 하고, 댓글 수를 게시글 응답에 노출하기 위한 목적이다. 요구 정책(255자 제한, 비로그인 조회, 본인 권한, 삭제 정책)이 PR 본문에 명시되어 있다.
 
-시험후기 게시글에 댓글과 1단계 대댓글을 달 수 있도록 하고, 댓글 수를 게시글 응답에 노출하기 위한 목적이다. 요구 정책(255자 제한, 비로그인 조회, 본인 권한, 삭제 정책)이 PR 본문에 명시되어 있다.
+**무엇을**: 댓글 조회·작성·대댓글 작성·수정·삭제 API와 CommunityPostComment 엔티티, 최상위 기준 페이징 및 대댓글 일괄 조회, commentCount 집계, 게시글 삭제 시 댓글 정리, V1 Flyway migration을 추가했다. 대댓글은 root 아래 1단계로 평탄화해 저장한다.
 
-## 무엇을
-
-댓글 조회·작성·대댓글 작성·수정·삭제 API와 CommunityPostComment 엔티티, 최상위 기준 페이징 및 대댓글 일괄 조회, commentCount 집계, 게시글 삭제 시 댓글 정리, V1 Flyway migration을 추가했다. 대댓글은 root 아래 1단계로 평탄화해 저장한다.
-
-## 어떻게
-
-CommunityPostCommentCommandService가 EXAM_REVIEW 게시글을 잠그고 대상 댓글을 검증해 parent_comment_id를 root로, reply_to_comment_id를 실제 대상으로 저장한다. 수정·삭제는 @Version과 요청 version을 함께 확인하며, 삭제는 자식 대댓글 유무에 따라 물리 삭제 또는 tombstone 처리한다. 실제 MySQL 적용과 FK·잠금 동작은 diff만으로 확인할 수 없어 미검증이다. 제공된 diff가 일부이므로 Controller·Repository 세부 구현은 한계가 있다.
+**어떻게**: CommunityPostCommentCommandService가 EXAM_REVIEW 게시글을 잠그고 대상 댓글을 검증해 parent_comment_id를 root로, reply_to_comment_id를 실제 대상으로 저장한다. 수정·삭제는 @Version과 요청 version을 함께 확인하며, 삭제는 자식 대댓글 유무에 따라 물리 삭제 또는 tombstone 처리한다. 실제 MySQL 적용과 FK·잠금 동작은 diff만으로 확인할 수 없어 미검증이다. 제공된 diff가 일부이므로 Controller·Repository 세부 구현은 한계가 있다.
 
 ## 근거
 

@@ -7,17 +7,11 @@
 - 대상 브랜치: `develop`
 - 원본: [PR #6](https://github.com/26-2-CapstoneDesign/FrontEnd/pull/6)
 
-## 왜
+**왜**: 홈 화면에 캘린더·오늘 일정·추천 자격증을 배치하고, 비로그인/로그인 상태에 따라 화면을 나누기 위한 PR. 시험 등록/삭제는 자격증 목록 API 연결 후 진행 예정으로 명시됨.
 
-홈 화면에 캘린더·오늘 일정·추천 자격증을 배치하고, 비로그인/로그인 상태에 따라 화면을 나누기 위한 PR. 시험 등록/삭제는 자격증 목록 API 연결 후 진행 예정으로 명시됨.
+**무엇을**: Home.jsx에 캘린더(월 이동, 오늘 강조, 주 단위 일정 막대), 오늘 일정 패널, 추천 자격증 카드 6개 구현. MyPage 라우트 추가, 로그인 상태를 Layout으로 올리고 Outlet context로 전달, mockAuth.js 분리.
 
-## 무엇을
-
-Home.jsx에 캘린더(월 이동, 오늘 강조, 주 단위 일정 막대), 오늘 일정 패널, 추천 자격증 카드 6개 구현. MyPage 라우트 추가, 로그인 상태를 Layout으로 올리고 Outlet context로 전달, mockAuth.js 분리.
-
-## 어떻게
-
-Layout이 currentUser를 관리해 Header에 props로 전달하고 Outlet context로 Home에 공급. Home은 비로그인 시 캘린더를 흐림 처리하고 일정은 mock 데이터로 표시. diff가 일부만 제공되어 mockAuth.js 내용과 Home.css 끝부분, Header 나머지 구현은 확인 불가.
+**어떻게**: Layout이 currentUser를 관리해 Header에 props로 전달하고 Outlet context로 Home에 공급. Home은 비로그인 시 캘린더를 흐림 처리하고 일정은 mock 데이터로 표시. diff가 일부만 제공되어 mockAuth.js 내용과 Home.css 끝부분, Header 나머지 구현은 확인 불가.
 
 ## 근거
 

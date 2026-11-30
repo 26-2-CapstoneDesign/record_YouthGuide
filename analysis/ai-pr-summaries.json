@@ -1261,17 +1261,16 @@
       "youth-guide-api/src/main/java/com/youthguide/api/review/service/CommunityAuthorImageService.java",
       "youth-guide-api/src/main/java/com/youthguide/api/review/repository/CommunityPostQueryRepository.java",
       "youth-guide-api/src/main/java/com/youthguide/api/review/repository/CommunityPostCommentQueryRepository.java",
-      "youth-guide-api/src/main/java/com/youthguide/api/global/config/SecurityConfig.java",
-      "youth-guide-api/src/main/java/com/youthguide/api/review/service/CommunityPostCommentQueryService.java"
+      "youth-guide-api/src/main/java/com/youthguide/api/global/config/SecurityConfig.java"
     ],
     "head_sha": "21242228093d9b8d12b5f3c3246f65d6fd15c533",
-    "how": "EXISTS 서브쿼리로 사진 여부를 계산하고, 삭제된 댓글은 false로 처리한다. 작성자 번호는 노출하지 않으며 숨김·신고 글은 404로 막는다. diff가 일부만 제공돼 테스트 실행 결과와 나머지 파일 세부는 확인하지 못했다.",
+    "how": "CommunityAuthorImageService가 공개 조건(숨김·신고 제외)과 삭제 여부를 확인한 뒤 ProfileImageService로 사진 조회. 쿼리 projection에 EXISTS 필드를 추가. diff가 일부만 제공되어 CommunityPostCommentQueryService 이후와 테스트 코드 내용은 확인 불가.",
     "model": "claude-haiku-5-5",
     "partial": true,
     "prompt_version": 2,
-    "updated_at": "2026-11-29T16:49:57Z",
-    "what": "후기 목록·상세 author에 hasProfileImage, 댓글·답글에 authorHasProfileImage를 추가하고, 글·댓글 번호로 작성자 사진을 조회하는 두 API와 공개 경로 등록을 구현했다. 서비스·repository·컨트롤러가 함께 바뀌었다.",
-    "why": "시험 후기·댓글에 작성자 프로필 사진을 보여주기 위해 응답 필드와 조회 API를 추가했다는 목적이 PR 본문에 명시돼 있다. 기존 #76 API가 본인 사진만 조회 가능해 다른 회원 후기에 기본 이미지만 나왔다는 문제도 기술돼 있다."
+    "updated_at": "2026-11-30T11:13:04Z",
+    "what": "후기 목록·상세 author와 댓글·답글 응답에 사진 여부 필드를 추가하고, 글·댓글 번호로 작성자 사진을 조회하는 API 2개와 공개 경로 허용을 추가함.",
+    "why": "시험 후기·댓글 작성자 프로필 사진을 보여주기 위해, 기존 #76 API가 본인 사진만 조회 가능해 다른 회원 후기에 기본 이미지만 나오는 문제가 PR 본문에 명시됨."
   },
   "BackEnd/78": {
     "evidence_paths": [
@@ -2101,39 +2100,39 @@
   "FrontEnd/51": {
     "evidence_paths": [
       "youth_guide/src/App.jsx",
-      "youth_guide/src/api/auth.js",
       "youth_guide/src/api/accountRecovery.js",
+      "youth_guide/src/api/auth.js",
       "youth_guide/src/components/Layout.jsx",
+      "youth_guide/src/components/AuthLayout.jsx",
       "ai_team_docs/docs/worklogs/account-change-api-001__cursor-agent__20261119T121500Z.md",
       "ai_team_docs/docs/worklogs/account-recovery-api-001__cursor-agent__20261119T123000Z.md"
     ],
     "head_sha": "e93a942a9ca1ecf568961ac8b7550fec78f1a67f",
-    "how": "apiRequest 래퍼로 PUT/DELETE/POST 엔드포인트를 호출하는 구조다. 다만 제공된 diff가 일부이며 ChangeId·FindId 등 화면 컴포넌트 본문과 CSS 대부분은 확인할 수 없어 실제 UI 연결과 회원 유형 분기 동작은 검증하지 못했다. 백엔드 응답 확인도 worklog 기준 로컬 서버 부재로 미완료다.",
+    "how": "새 API 함수는 apiRequest로 PUT/DELETE/POST를 호출하며 라우트는 /change-id 등에 직접 연결된다. 기존에 DEV 전용이던 변경 라우트를 상시 노출하도록 바뀌었다. diff가 일부만 제공되어 Withdraw·ChangeId 등 페이지 로직과 실제 응답 처리는 확인하지 못했다. 워크로그상 로컬 백엔드 미기동으로 200/204 응답은 미검증이다.",
     "model": "claude-haiku-5-5",
     "partial": true,
     "prompt_version": 2,
-    "updated_at": "2026-11-29T10:58:58Z",
-    "what": "App.jsx에 완료 화면·닉네임 변경·회원탈퇴 라우트를 추가했고, auth.js와 신규 accountRecovery.js에 탈퇴·닉네임·아이디·비밀번호 변경 및 계정 찾기 API 함수를 작성했다. Layout.jsx는 hasPassword 변화를 사용자 비교에 반영하도록 수정했다.",
-    "why": "계정 관리 UI(아이디·비밀번호 찾기/변경, 닉네임 변경, 회원탈퇴)가 실제 백엔드 API와 연결되지 않아 목업 상태였고, 이를 API에 연동하고 로그인 유형별 처리를 맞추려는 목적으로 보인다."
+    "updated_at": "2026-11-30T11:10:37Z",
+    "what": "accountRecovery.js 신설, auth.js에 탈퇴·닉네임·아이디·비밀번호 변경 API 함수 추가, App.jsx에 변경 완료·닉네임·탈퇴 라우트 등록, Layout.jsx에서 hasPassword 비교와 완료 화면 레이아웃 클래스를 추가했다. ProfileAvatar 등 일부 파일은 diff가 잘려 있다.",
+    "why": "계정 관리 UI(아이디·비밀번호 찾기/변경, 닉네임 변경, 회원탈퇴)가 실제 백엔드 API와 연결되지 않은 상태여서 API 연동이 필요했다. 명시된 목적은 마이페이지 계정 기능 연동과 회원 유형별 처리다."
   },
   "FrontEnd/52": {
     "evidence_paths": [
-      "youth_guide/src/api/mypage.js",
       "youth_guide/src/api/client.js",
+      "youth_guide/src/api/mypage.js",
       "youth_guide/src/api/review.js",
-      "youth_guide/src/components/ProfileAvatar.jsx",
-      "youth_guide/src/components/Header.jsx",
+      "youth_guide/src/components/Layout.jsx",
       "youth_guide/src/pages/mypage/MyPage.jsx",
       "youth_guide/src/pages/review/ReviewDetail.jsx"
     ],
-    "head_sha": "e42af36f1b6820a45ecdec7a32e027caea21b7b5",
-    "how": "mypage.js의 uploadProfileImage·deleteProfileImage·profileImageUrl과 client.js의 FormData 분기가 확인된다. 사진 버전 쿼리로 캐시를 우회한다. diff가 일부만 제공되어 MyPage·Header·ReviewDetail의 실제 표시 로직과 2MB 검사 위치는 확인할 수 없다. 백엔드 연동 결과와 콘솔 에러 여부는 근거가 없어 단정하지 않는다.",
+    "head_sha": "6bfaeffa98a932127b9676e1013c86a4af273508",
+    "how": "FormData일 때 Content-Type을 지정하지 않고 body를 그대로 전달한다. 저장은 새 파일이면 PUT, 기본 이미지면 DELETE를 호출하며 성공 시 버전을 올려 재조회한다. 다만 diff는 일부 파일만 제공되어 BE 응답 필드와 ProfileAvatar 컴포넌트 전체 동작은 확인할 수 없다.",
     "model": "claude-haiku-5-5",
-    "partial": true,
+    "partial": false,
     "prompt_version": 2,
-    "updated_at": "2026-11-29T09:42:06Z",
-    "what": "고른 사진을 PUT /api/v1/me/profile-image로 업로드하고 기본 이미지 전환은 DELETE로 처리. 헤더·마이페이지·후기 상세·댓글·답글에 작성자 사진 표시, apiRequest가 FormData를 보내도록 수정. 제공된 diff에 profile-image 호출 코드는 mypage.js에 있으나 화면 연결 코드는 일부만 보인다.",
-    "why": "PR 본문에 따르면 마이페이지 프로필 사진 변경 창(#51)을 BE #76 프로필 사진 API에 연결하는 것이 목적이다. 2MB 초과 사전 안내와 사진 없을 때 마스코트 폴백도 명시됨."
+    "updated_at": "2026-11-30T11:18:57Z",
+    "what": "apiRequest가 FormData를 보낼 수 있게 수정하고, uploadProfileImage·deleteProfileImage·profileImageUrl 등 API 함수를 추가했다. Layout에서 사진 버전을 올려 주소를 갱신하고, MyPage 편집 창은 2MB 사전 검사 후 저장·기본 이미지 복귀를 처리하며, 리뷰 상세는 작성자 사진 주소를 연결했다.",
+    "why": "PR 본문에 따르면 마이페이지 프로필 사진 변경 창(#51)을 BE #76 프로필 사진 API에 연결하고, 사진을 바꾸면 헤더·마이페이지에 즉시 반영하는 것이 목적이다. 시험 후기 댓글·답글 작성자 사진 표시도 포함한다."
   },
   "FrontEnd/53": {
     "evidence_paths": [

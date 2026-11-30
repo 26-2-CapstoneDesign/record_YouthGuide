@@ -13,7 +13,7 @@
 
 ## 원본 작업 기록
 
-- 2026-10-15T15:00:15Z · [자격증 추가 취소 버튼](https://github.com/26-2-CapstoneDesign/FrontEnd/blob/0f46ac1d05b5921427821bfa29d5751749aecfc5/ai_team_docs/docs/worklogs/firstlogin-cert-toggle-001__jb__20261015T150015Z.md)
+- 2026-10-15T15:00:15Z · [자격증 추가 취소 버튼](https://github.com/26-2-CapstoneDesign/FrontEnd/blob/9b912c79da62dbc777717d23493900b0afbad247/ai_team_docs/docs/worklogs/firstlogin-cert-toggle-001__jb__20261015T150015Z.md)
 
 ## 기록 문서 변경 커밋
 

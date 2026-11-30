@@ -7,17 +7,11 @@
 - 대상 브랜치: `develop`
 - 원본: [PR #1](https://github.com/26-2-CapstoneDesign/FrontEnd/pull/1)
 
-## 왜
+**왜**: PR 본문이 비어 있고 커밋 메시지도 없어 도입 목적을 확인할 근거가 부족하다. 다만 신규 프로젝트 추가 PR로 보이며 구체적 문제 설명은 확인되지 않아 동기 근거 부족.
 
-PR 본문이 비어 있고 커밋 메시지도 없어 도입 목적을 확인할 근거가 부족하다. 다만 신규 프로젝트 추가 PR로 보이며 구체적 문제 설명은 확인되지 않아 동기 근거 부족.
+**무엇을**: Vite+React 기반 youth_guide 프로젝트 전체를 신규 추가함. 설정 파일(.gitignore, .oxlintrc.json, vite.config.js, package.json), 진입점(index.html, main.jsx, App.jsx), 페이지(Home, Login, SignUp, ReviewList, ReviewDetail, ReviewWrite, CertificationDetail), 공통 Layout, 스타일과 에셋이 포함됨.
 
-## 무엇을
-
-Vite+React 기반 youth_guide 프로젝트 전체를 신규 추가함. 설정 파일(.gitignore, .oxlintrc.json, vite.config.js, package.json), 진입점(index.html, main.jsx, App.jsx), 페이지(Home, Login, SignUp, ReviewList, ReviewDetail, ReviewWrite, CertificationDetail), 공통 Layout, 스타일과 에셋이 포함됨.
-
-## 어떻게
-
-package.json 기준 React 19, react-router-dom 기반 라우팅, Vite 빌드, Oxlint 린트 구성. diff는 일부만 제공되어 페이지 내부 로직, 인증 처리, 데이터 연동 방식은 확인 불가. 실행이나 빌드 결과도 검증되지 않음.
+**어떻게**: package.json 기준 React 19, react-router-dom 기반 라우팅, Vite 빌드, Oxlint 린트 구성. diff는 일부만 제공되어 페이지 내부 로직, 인증 처리, 데이터 연동 방식은 확인 불가. 실행이나 빌드 결과도 검증되지 않음.
 
 ## 근거
 

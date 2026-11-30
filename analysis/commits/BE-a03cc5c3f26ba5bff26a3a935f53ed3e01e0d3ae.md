@@ -48,17 +48,11 @@
 - `M` [youth-guide-api/src/test/java/com/youthguide/api/review/service/CommunityPostDeleteServiceTest.java](https://github.com/26-2-CapstoneDesign/BackEnd/blob/a03cc5c3f26ba5bff26a3a935f53ed3e01e0d3ae/youth-guide-api/src/test/java/com/youthguide/api/review/service/CommunityPostDeleteServiceTest.java)
 - `M` [youth-guide-api/src/test/java/com/youthguide/api/review/service/CommunityPostQueryServiceTest.java](https://github.com/26-2-CapstoneDesign/BackEnd/blob/a03cc5c3f26ba5bff26a3a935f53ed3e01e0d3ae/youth-guide-api/src/test/java/com/youthguide/api/review/service/CommunityPostQueryServiceTest.java)
 
-## 왜
+**왜**: 시험후기에 댓글과 1단계 대댓글을 작성·조회하도록 하는 요구(WBS 12.04)에 따른 기능 구현이다. 대댓글 깊이 1단계 유지, 게시글 삭제 시 댓글 정리, 동시 쓰기 경쟁 방지가 주요 목적으로 드러난다.
 
-시험후기에 댓글과 1단계 대댓글을 작성·조회하도록 하는 요구(WBS 12.04)에 따른 기능 구현이다. 대댓글 깊이 1단계 유지, 게시글 삭제 시 댓글 정리, 동시 쓰기 경쟁 방지가 주요 목적으로 드러난다.
+**무엇을**: 댓글 조회·작성·수정·삭제 및 대댓글 API 컨트롤러, 서비스, 리포지토리, 댓글 엔티티, DTO, V1 migration, 보안·에러 코드 설정을 추가했다. 게시글 조회 DTO에 commentCount가 추가되었다.
 
-## 무엇을
-
-댓글 조회·작성·수정·삭제 및 대댓글 API 컨트롤러, 서비스, 리포지토리, 댓글 엔티티, DTO, V1 migration, 보안·에러 코드 설정을 추가했다. 게시글 조회 DTO에 commentCount가 추가되었다.
-
-## 어떻게
-
-댓글 write는 게시글을 PESSIMISTIC_WRITE로 잠근 뒤 처리하고 대댓글 대상은 루트로 평탄화해 깊이를 1단계로 유지한다. 게시글 삭제 시 대댓글·댓글을 먼저 삭제하는 순서가 CommunityPostCommandService에 연결된다. 제공된 diff는 일부이므로 Service·Repository 본문과 migration SQL의 실제 FK·인덱스 동작은 확인하지 못했다.
+**어떻게**: 댓글 write는 게시글을 PESSIMISTIC_WRITE로 잠근 뒤 처리하고 대댓글 대상은 루트로 평탄화해 깊이를 1단계로 유지한다. 게시글 삭제 시 대댓글·댓글을 먼저 삭제하는 순서가 CommunityPostCommandService에 연결된다. 제공된 diff는 일부이므로 Service·Repository 본문과 migration SQL의 실제 FK·인덱스 동작은 확인하지 못했다.
 
 - 근거 파일: [youth-guide-api/src/main/java/com/youthguide/api/review/service/CommunityPostCommentCommandService.java](https://github.com/26-2-CapstoneDesign/BackEnd/blob/a03cc5c3f26ba5bff26a3a935f53ed3e01e0d3ae/youth-guide-api/src/main/java/com/youthguide/api/review/service/CommunityPostCommentCommandService.java), [youth-guide-api/src/main/java/com/youthguide/api/review/controller/CommunityPostCommentController.java](https://github.com/26-2-CapstoneDesign/BackEnd/blob/a03cc5c3f26ba5bff26a3a935f53ed3e01e0d3ae/youth-guide-api/src/main/java/com/youthguide/api/review/controller/CommunityPostCommentController.java), [youth-guide-api/src/main/java/com/youthguide/api/review/domain/CommunityPostComment.java](https://github.com/26-2-CapstoneDesign/BackEnd/blob/a03cc5c3f26ba5bff26a3a935f53ed3e01e0d3ae/youth-guide-api/src/main/java/com/youthguide/api/review/domain/CommunityPostComment.java), [youth-guide-api/src/main/java/com/youthguide/api/review/repository/CommunityPostCommentQueryRepository.java](https://github.com/26-2-CapstoneDesign/BackEnd/blob/a03cc5c3f26ba5bff26a3a935f53ed3e01e0d3ae/youth-guide-api/src/main/java/com/youthguide/api/review/repository/CommunityPostCommentQueryRepository.java), [youth-guide-api/src/main/resources/db/migration/V1__create_community_post_comment.sql](https://github.com/26-2-CapstoneDesign/BackEnd/blob/a03cc5c3f26ba5bff26a3a935f53ed3e01e0d3ae/youth-guide-api/src/main/resources/db/migration/V1__create_community_post_comment.sql), [youth-guide-api/src/main/java/com/youthguide/api/review/service/CommunityPostCommandService.java](https://github.com/26-2-CapstoneDesign/BackEnd/blob/a03cc5c3f26ba5bff26a3a935f53ed3e01e0d3ae/youth-guide-api/src/main/java/com/youthguide/api/review/service/CommunityPostCommandService.java)
 - 분석 범위: 큰 변경 또는 민감 파일을 제외한 일부 diff

@@ -15,7 +15,7 @@
 
 ## 원본 작업 기록
 
-- 2026-10-26T17:56:28Z · [홈페이지 UI 리디자인 작업 기록](https://github.com/26-2-CapstoneDesign/FrontEnd/blob/0f46ac1d05b5921427821bfa29d5751749aecfc5/ai_team_docs/docs/worklogs/home-redesign-001__cursor-agent__20261026T172319Z.md)
+- 2026-10-26T17:56:28Z · [홈페이지 UI 리디자인 작업 기록](https://github.com/26-2-CapstoneDesign/FrontEnd/blob/9b912c79da62dbc777717d23493900b0afbad247/ai_team_docs/docs/worklogs/home-redesign-001__cursor-agent__20261026T172319Z.md)
 
 ## 기록 문서 변경 커밋
 

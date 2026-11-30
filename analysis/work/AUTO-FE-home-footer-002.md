@@ -15,7 +15,7 @@
 
 ## 원본 작업 기록
 
-- 2026-11-02T15:00:32Z · [푸터 정책 링크](https://github.com/26-2-CapstoneDesign/FrontEnd/blob/0f46ac1d05b5921427821bfa29d5751749aecfc5/ai_team_docs/docs/worklogs/home-footer-002__cursor-agent__20261102T150032Z.md)
+- 2026-11-02T15:00:32Z · [푸터 정책 링크](https://github.com/26-2-CapstoneDesign/FrontEnd/blob/9b912c79da62dbc777717d23493900b0afbad247/ai_team_docs/docs/worklogs/home-footer-002__cursor-agent__20261102T150032Z.md)
 
 ## 기록 문서 변경 커밋
 

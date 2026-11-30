@@ -7,17 +7,11 @@
 - 대상 브랜치: `develop`
 - 원본: [PR #6](https://github.com/26-2-CapstoneDesign/BackEnd/pull/6)
 
-## 왜
+**왜**: PR 본문에 따르면 시험후기 작성·수정 API와 version 기반 동시 수정 충돌 처리(409 VERSION_CONFLICT)가 필요했고, 작업 기록에는 요청 version과 엔티티 version을 명시적으로 비교해 불일치 시 필드 변경을 차단하려는 목적이 나타난다.
 
-PR 본문에 따르면 시험후기 작성·수정 API와 version 기반 동시 수정 충돌 처리(409 VERSION_CONFLICT)가 필요했고, 작업 기록에는 요청 version과 엔티티 version을 명시적으로 비교해 불일치 시 필드 변경을 차단하려는 목적이 나타난다.
+**무엇을**: POST /api/v1/community/posts 작성, PUT /api/v1/community/posts/{postId} 수정 API와 version 충돌 처리를 추가했다. 작성자·EXAM_REVIEW는 서버가 설정하며 수정 Service에서 요청 version과 현재 version을 비교한다.
 
-## 무엇을
-
-POST /api/v1/community/posts 작성, PUT /api/v1/community/posts/{postId} 수정 API와 version 충돌 처리를 추가했다. 작성자·EXAM_REVIEW는 서버가 설정하며 수정 Service에서 요청 version과 현재 version을 비교한다.
-
-## 어떻게
-
-CommunityPostCommandService.updatePost가 작성자 확인 후 버전이 다르면 updateContent 호출 전에 반환하고, JPA @Version 충돌 예외는 GlobalExceptionHandler에서 409로 변환된다. 단위 테스트는 필드·updatedAt 무변경을 검증하며, 실제 MySQL 동시 경쟁은 검증되지 않았고 일부 diff만 제공되어 컨트롤러 구현 세부는 확인하지 못했다.
+**어떻게**: CommunityPostCommandService.updatePost가 작성자 확인 후 버전이 다르면 updateContent 호출 전에 반환하고, JPA @Version 충돌 예외는 GlobalExceptionHandler에서 409로 변환된다. 단위 테스트는 필드·updatedAt 무변경을 검증하며, 실제 MySQL 동시 경쟁은 검증되지 않았고 일부 diff만 제공되어 컨트롤러 구현 세부는 확인하지 못했다.
 
 ## 근거
 

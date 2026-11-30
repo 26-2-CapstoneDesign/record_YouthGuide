@@ -12,7 +12,7 @@
 - 원본 문서의 verification_status: `PARTIAL`
 - 원본 문서의 integration_status: `NOT_MERGED`
 - 원본 문서의 deployment_status: `NOT_DEPLOYED`
-- [원본 기능 문서](https://github.com/26-2-CapstoneDesign/FrontEnd/blob/0f46ac1d05b5921427821bfa29d5751749aecfc5/ai_team_docs/docs/features/FIND_ID.md)
+- [원본 기능 문서](https://github.com/26-2-CapstoneDesign/FrontEnd/blob/9b912c79da62dbc777717d23493900b0afbad247/ai_team_docs/docs/features/FIND_ID.md)
 
 ## 관련 작업
 

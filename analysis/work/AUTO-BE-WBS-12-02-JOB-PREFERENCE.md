@@ -15,7 +15,7 @@ WBS 계약안 JOB-01~04(관심 직무·현재 직무 조회·저장)를 구현�
 
 ## 원본 작업 기록
 
-- 2026-11-01T10:55:00Z · [WBS 12.02 최초 로그인 관심·현재 직무 조회·저장 API 작업 기록](https://github.com/26-2-CapstoneDesign/BackEnd/blob/e36dda96b198ed8dc1c08bc09ebd05d2708a150c/youth-guide-api/docs/worklogs/WBS-12-02-JOB-PREFERENCE__claude__20261101T105500Z.md)
+- 2026-11-01T10:55:00Z · [WBS 12.02 최초 로그인 관심·현재 직무 조회·저장 API 작업 기록](https://github.com/26-2-CapstoneDesign/BackEnd/blob/9ba3adce88c5049c8b541b6dfc6e438fb2212b5d/youth-guide-api/docs/worklogs/WBS-12-02-JOB-PREFERENCE__claude__20261101T105500Z.md)
 
 ## 기록 문서 변경 커밋
 
