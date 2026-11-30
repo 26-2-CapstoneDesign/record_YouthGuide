@@ -4115,6 +4115,20 @@
     "what": "운영 개요 DTO(AdminOverviewResponse)와 컨트롤러, 서비스 스텁을 신규 추가하고 WebMvc 테스트로 인증·권한·응답 형태를 검증한다. 서비스는 아직 UnsupportedOperationException을 던진다.",
     "why": "동기 근거 부족. 커밋 메시지는 운영 개요 GET 응답의 401·403·200 형태를 고정한다고만 밝히며, latestImports 제외 이유는 선택 A(13.18 추가)로 명시돼 있다."
   },
+  "BackEnd/f4066e1384498bc91d1d0b669d8a56196313511c": {
+    "evidence_paths": [
+      "youth-guide-api/src/main/java/com/youthguide/api/review/dto/CommunityPostAuthorResponse.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/review/repository/CommunityPostQueryRepository.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/review/service/CommunityPostQueryService.java",
+      "youth-guide-api/src/test/java/com/youthguide/api/review/controller/CommunityPostQueryControllerTest.java"
+    ],
+    "how": "EXISTS 결과를 Long으로 받아 1L 비교로 boolean 변환. 기존 호출부 시그니처 변경을 테스트에 반영. 일부 테스트는 hasProfileImage 검증을 추가했으나 diff 일부 라인이 중복·불일치(version 검증, liked 중복 단언)로 보여 검증 정확성은 확인 불가. 배포·실행 결과는 근거 없음.",
+    "model": "claude-haiku-5-5",
+    "partial": false,
+    "prompt_version": 2,
+    "what": "CommunityPostAuthorResponse에 hasProfileImage 필드를 추가하고, 4개 쿼리의 상세·요약 projection에 member_profile_image EXISTS 컬럼(authorHasProfileImage)을 넣어 서비스에서 author 응답을 구성하도록 변경함. 관련 테스트 생성자 호출도 갱신함.",
+    "why": "프로필 사진 보유 여부를 후기 작성자 응답에 노출하려는 목적으로 보이나, 제목·diff 외에 PR 본문·배경 근거가 없어 동기 근거 부족."
+  },
   "BackEnd/f695478632342af40a35ef28e5791ac8be539207": {
     "evidence_paths": [
       "youth-guide-api/docs/SPEC-13-00-DEV-SYNC-LOCKDOWN.md"
@@ -5028,6 +5042,17 @@
     "what": "Login.jsx에 consumeOnboardingPending 유틸을 import하고, 로그인 성공 시 해당 플래그가 참이면 /firstlogin으로, 아니면 /로 이동하도록 navigate 분기를 추가함.",
     "why": "가입 직후 첫 로그인 사용자를 최초 로그인 화면(직무·자격증 선택)으로 한 번만 보내려는 목적. 본문 근거는 제목과 diff의 onboardingPending 흐름에 한정되며 상세 배경은 확인되지 않음."
   },
+  "FrontEnd/4b11d7ab67e7b31191ace761f167d30a15a56749": {
+    "evidence_paths": [
+      "youth_guide/src/components/Layout.jsx"
+    ],
+    "how": "userWithPhoto를 useMemo로 메모이즈해 불필요한 재실행을 줄임. profileImageUrl 함수 구현과 마이페이지 연결부는 diff에 없어 확인 불가. 실제 재조회 동작은 retryAuth 구현에 의존.",
+    "model": "claude-haiku-5-5",
+    "partial": false,
+    "prompt_version": 2,
+    "what": "currentUser에 hasProfileImage 비교 추가, 사진 버전 상태로 profileImageUrl 생성, handleProfileImageChange로 내 정보 재조회, Outlet context에 onProfileImageChange 전달.",
+    "why": "프로필 사진을 올리거나 지운 뒤 브라우저에 남은 예전 사진이 보이지 않도록 사진 주소를 갱신할 필요가 있음. PR 본문이 없어 그 외 동기는 동기 근거 부족."
+  },
   "FrontEnd/511dcbcc245e114e74331003c92f315ce76b6807": {
     "evidence_paths": [
       "youth_guide/src/pages/mypage/MyPage.jsx"
@@ -5377,6 +5402,17 @@
     "prompt_version": 2,
     "what": "Home.css 끝에 .home-page .reveal 계열 등장 애니메이션(투명도·translateY 전환), 오른쪽 그림의 옆에서 들어오는 효과, 상단 문구 순서별 transition-delay, prefers-reduced-motion 대응 규칙을 추가했다.",
     "why": "홈 화면 요소가 스크롤 시 자연스럽게 나타나도록 하는 시각적 인터랙션 필요성이 코드에서 드러난다. 다만 PR 본문과 커밋 context가 없어 구체적 문제 배경은 동기 근거 부족."
+  },
+  "FrontEnd/67c1802ec288e558512bea9d1c7506c6bb0ca12f": {
+    "evidence_paths": [
+      "youth_guide/src/components/Header.jsx"
+    ],
+    "how": "한 줄 변경으로 ProfileAvatar가 imageUrl을 받도록 연결된다. ProfileAvatar 내부가 imageUrl을 실제 렌더링하는지와 user.profileImageUrl 데이터 공급 경로는 제공된 diff에 없어 확인할 수 없다.",
+    "model": "claude-haiku-5-5",
+    "partial": false,
+    "prompt_version": 2,
+    "what": "헤더 ProfileMenu의 ProfileAvatar 호출에 imageUrl={user.profileImageUrl} prop을 추가해 사용자 프로필 이미지 URL을 아바타로 전달한다.",
+    "why": "동기 근거 부족. 커밋 본문이 없고, 헤더 프로필에 사용자가 올린 사진이 표시되지 않던 문제를 명시한 자료가 없다."
   },
   "FrontEnd/6963f73eae979012d52e89e33488a081b40a7abf": {
     "evidence_paths": [
@@ -5974,6 +6010,17 @@
     "prompt_version": 2,
     "what": "서버 자격증 목록 로드 후 loadSavedSelections로 관심 자격증·취득 자격증·직무 선택을 채우고, 항목별 로드 성공 여부(loadedSaved)를 기록해 로드 실패 항목은 저장 요청에서 제외하도록 변경. 날짜 포맷 함수가 빈 값에 대해 '취득일 미입력'을 반환하도록 수정.",
     "why": "온보딩을 다시 열었을 때 저장된 선택이 화면에 채워지지 않았고, 불러오지 못한 항목이 빈 값으로 저장 요청되어 기존 값이 지워질 수 있는 문제가 diff에서 드러남. 커밋 메시지 외 PR 본문 근거는 없음."
+  },
+  "FrontEnd/a864df9bf55e23882b6511158260ad26a1e7ad6c": {
+    "evidence_paths": [
+      "youth_guide/src/styles/MyPage.css"
+    ],
+    "how": "백드롭 요소가 자체 변수를 가지므로 하위 창 요소의 var() 참조가 해결된다. heading과 text-secondary 값은 하드코딩이고 primary는 전역 변수를 참조한다. 실제 렌더링 결과는 diff만으로 확인할 수 없다.",
+    "model": "claude-haiku-5-5",
+    "partial": false,
+    "prompt_version": 2,
+    "what": "작성자는 .mypage-photo-backdrop 선택자에 창이 쓰는 색 변수(primary, primary-hover, heading, text-secondary)를 직접 선언해 상속 문제를 우회했다. 변경은 MyPage.css 한 파일의 변수 정의 추가다.",
+    "why": "프로필 사진 변경 창이 .mypage 밖에 렌더링되어 .mypage의 색 변수를 상속받지 못해 저장 버튼과 제목 색이 보이지 않는 문제가 있었던 것으로 보인다. 주석에 이 구조적 원인이 명시되어 있다."
   },
   "FrontEnd/a98a0d23989b1db88bc058309095a043374b470a": {
     "evidence_paths": [
@@ -6958,6 +7005,17 @@
     "prompt_version": 2,
     "what": "AI 협업용 문서 세트(규칙, 설계 설명, 프로젝트 컨텍스트, 상태·결정·명명·용어 문서, 기능 양식, 작업기록 양식과 샘플 로그)를 ai_team_docs 아래에 신규 추가했다. 코드 변경은 없다.",
     "why": "AI 도구 전환·세션 교체 시 요구사항과 기준이 유지되도록 공통 규칙·상태·작업기록 문서를 도입하려는 목적으로 보인다. 다만 제품 요구사항이나 목표 성과에 대한 명시적 근거는 diff에 없어 동기 근거 부족에 가깝다."
+  },
+  "FrontEnd/f4d165d1c11752346da868d847dff08cfcdb1534": {
+    "evidence_paths": [
+      "youth_guide/src/pages/mypage/MyPage.jsx"
+    ],
+    "how": "저장 시 새 파일이 있으면 업로드, 기본 이미지 선택이면 삭제 후 onSaved·onClose를 호출한다. 실패 시 400이면 서버 메시지, 그 외는 일반 오류를 표시한다. api/mypage 및 ProfileAvatar 구현은 diff에 없어 실제 동작은 확인하지 못했다.",
+    "model": "claude-haiku-5-5",
+    "partial": false,
+    "prompt_version": 2,
+    "what": "MyPage.jsx에서 uploadProfileImage·deleteProfileImage·PROFILE_IMAGE_MAX_BYTES를 가져와 ProfilePhotoEditor 저장 로직에 연결했다. 기본 이미지 선택 시 삭제, 저장 중 버튼 비활성화, 현재 사진 표시, 사이드바 아바타 imageUrl 반영을 추가했다.",
+    "why": "기존 저장 버튼은 항상 '저장할 수 없음' 오류만 띄웠다. 이번 변경은 프로필 사진 업로드·기본 이미지 복원을 API에 연결하고 2MB 초과를 사전에 막는 것이 목적으로 보인다."
   },
   "FrontEnd/f5686be1333758bd9244e5308522826aa4d4aa62": {
     "evidence_paths": [
