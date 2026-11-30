@@ -881,6 +881,15 @@
     "what": "작업 기록 문서에 세션 요약·상태(IN_REVIEW, PENDING, PR_REVIEW)와 남은 작업을 갱신하고, CHECKPOINT 이벤트 E2를 추가했다. diff는 일부만 제공되어 .env.example 변경 자체는 확인 불가.",
     "why": "PR #51 병합 전 작업 기록을 갱신하는 커밋. 빈 SPRING_MAIL_HOST가 JavaMailSender 빈을 생성해 콘솔 출력 대체를 막는다는 관찰이 근거로 적혀 있음."
   },
+  "BackEnd/3ac49ad7a12d1949f1e37e66fd804be7db840987": {
+    "evidence_paths": [],
+    "how": "코드 동작과 다른 코드와의 연결을 이 커밋만으로 확인할 수 없음",
+    "model": "evidence-rule",
+    "partial": true,
+    "prompt_version": 2,
+    "what": "첫 번째 부모 대비 읽을 수 있는 코드 변경이 없는 병합 커밋",
+    "why": "병합 메시지 외에 변경 목적을 확인할 근거가 없음"
+  },
   "BackEnd/3c5fc3d815b9cb6451ef4ba41f84db012994e7bc": {
     "evidence_paths": [
       "youth-guide-api/src/main/java/com/youthguide/api/admin/service/NcsStandardPlanner.java",
@@ -1457,6 +1466,15 @@
     "what": "NCS 매핑 테이블(V15 마이그레이션) 추가, 관심 직무 기반 자격증 ID 조회 쿼리 추가, RecommendReason.INTEREST_JOB 추가, 추천 서비스에 관심 직무 단계 삽입 및 관련 테스트 2건 추가.",
     "why": "관심 직무(NCS 카테고리)에 연결된 자격증을 추천에 포함하는 기능이 필요한 것으로 보이나, 시작일 없는 일정 정렬 수정의 구체적 문제 근거는 diff에서 확인되지 않음. 동기 근거 부족(정렬 수정 관련)."
   },
+  "BackEnd/5e211106ff699d835b91229cd635ae294f19483e": {
+    "evidence_paths": [],
+    "how": "코드 동작과 다른 코드와의 연결을 이 커밋만으로 확인할 수 없음",
+    "model": "evidence-rule",
+    "partial": true,
+    "prompt_version": 2,
+    "what": "첫 번째 부모 대비 읽을 수 있는 코드 변경이 없는 병합 커밋",
+    "why": "병합 메시지 외에 변경 목적을 확인할 근거가 없음"
+  },
   "BackEnd/60940ca97f97eb65e36c44fdabd3b5298267d6a9": {
     "evidence_paths": [
       "youth-guide-api/build.gradle",
@@ -1733,6 +1751,15 @@
     "what": "SPEC-13-05-INQUIRY.md 신규 작성(member_inquiry DDL, 상태 OPEN/ANSWERED/CLOSED, 검증 규칙, V14 초안)과 DECISIONS·FEATURE_STATUS·CURRENT_STATE·WBS-13-06 문서 등록, worklog 2건 추가. 코드 변경은 diff에 없음.",
     "why": "마이페이지 1:1 문의 기능(13.05 계약·13.06 사용자 API)의 DB·API 계약을 문서화하고 사용자 범위를 확정하기 위함. 근거: DEC-INQ-001 및 SPEC-13-05 r1~r5 검토 기록."
   },
+  "BackEnd/77cc761df8a42ce1d0ba69e6dbf141944eee65c0": {
+    "evidence_paths": [],
+    "how": "코드 동작과 다른 코드와의 연결을 이 커밋만으로 확인할 수 없음",
+    "model": "evidence-rule",
+    "partial": true,
+    "prompt_version": 2,
+    "what": "첫 번째 부모 대비 읽을 수 있는 코드 변경이 없는 병합 커밋",
+    "why": "병합 메시지 외에 변경 목적을 확인할 근거가 없음"
+  },
   "BackEnd/790bfd159bf8a646ee801d081598e8dfceb48f24": {
     "evidence_paths": [
       "youth-guide-api/src/main/java/com/youthguide/api/review/controller/CommunityPostCommandController.java",
@@ -1972,6 +1999,15 @@
     "prompt_version": 2,
     "what": "이메일 인증 컨트롤러·서비스·메일 발송 추가, 회원가입 시 인증 세션 확인 후 가입 처리, Gender enum과 비밀번호 정책(영문·숫자·특수문자 모두 포함) 변경, 관련 오류 코드와 보안 설정의 CSRF 예외·공개 경로 추가.",
     "why": "PR 본문·커밋에 따르면 이메일 인증 도입, 이름·성별·생년월일 저장, 비밀번호 규칙을 디자인 기준으로 바꾸는 것이 목적이다(WBS 06.03 일부). 약관 동의는 팀 회의 전이라 제외됨이 worklog에 기록돼 있다."
+  },
+  "BackEnd/8434e8143413aec4f19b51ffebd5250e1b2271ef": {
+    "evidence_paths": [],
+    "how": "코드 동작과 다른 코드와의 연결을 이 커밋만으로 확인할 수 없음",
+    "model": "evidence-rule",
+    "partial": true,
+    "prompt_version": 2,
+    "what": "첫 번째 부모 대비 읽을 수 있는 코드 변경이 없는 병합 커밋",
+    "why": "병합 메시지 외에 변경 목적을 확인할 근거가 없음"
   },
   "BackEnd/850f345b0878e51ca16537c0eba1f54b91c7fc0a": {
     "evidence_paths": [
@@ -3629,6 +3665,15 @@
     "prompt_version": 2,
     "what": "CURRENT_STATE.md·SPEC-ADMIN.md·WBS-13-16 문서의 next_action과 certificates-read 행에 PR #40을 명시하고, WBS 문서 integration_evidence에 PR URL(base develop, OPEN)을 추가함. 코드 변경은 없음.",
     "why": "PR #40 번호를 문서 상태에 기록해 PR 추적을 가능하게 함. 동기 근거: 커밋 메시지 '13.16 : PR #40 번호 기록'과 integration_evidence 추가."
+  },
+  "BackEnd/e46ffc639039b8151c5b17b8502e0f8116e6f339": {
+    "evidence_paths": [],
+    "how": "코드 동작과 다른 코드와의 연결을 이 커밋만으로 확인할 수 없음",
+    "model": "evidence-rule",
+    "partial": true,
+    "prompt_version": 2,
+    "what": "첫 번째 부모 대비 읽을 수 있는 코드 변경이 없는 병합 커밋",
+    "why": "병합 메시지 외에 변경 목적을 확인할 근거가 없음"
   },
   "BackEnd/e49d65a54dffb58ccfdaeeb856bb08f03949bee7": {
     "evidence_paths": [
