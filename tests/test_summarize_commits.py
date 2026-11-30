@@ -1,9 +1,11 @@
 import json
+from io import BytesIO
 import subprocess
 import tempfile
 import unittest
 from pathlib import Path
 from unittest.mock import patch
+from urllib.error import HTTPError
 
 from tools.summarize_commits import ask_openai, diff_for_commit, summarize_repositories
 from tools.generate import commits
@@ -14,6 +16,17 @@ def git(repo, *args):
 
 
 class SummaryTests(unittest.TestCase):
+    def test_exhausted_credits_are_not_retried(self):
+        detail = json.dumps({"error": {"code": "credit_balance_exhausted"}}).encode()
+        error = HTTPError("https://api.openai.com/v1/responses", 429, "Too Many Requests", {}, BytesIO(detail))
+        commit = {"subject": "Add feature", "files": [("A", "feature.py")]}
+        with patch("tools.summarize_commits.urlopen", side_effect=error) as mocked:
+            with patch("tools.summarize_commits.time.sleep") as sleep:
+                with self.assertRaisesRegex(RuntimeError, "credit balance exhausted"):
+                    ask_openai("fake-token", commit, "diff", False)
+                self.assertEqual(mocked.call_count, 1)
+                sleep.assert_not_called()
+
     def test_openai_summary_checks_evidence_paths(self):
         class Reply:
             def __init__(self, value):
