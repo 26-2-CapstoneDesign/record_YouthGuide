@@ -17,7 +17,7 @@ from urllib.request import Request, urlopen
 
 API_ROOT = "https://api.notion.com/v1"
 VERSION = "2026-03-11"
-LINK = re.compile(r"(?<!!)\[([^\]]+)\]\(([^)]+\.md)\)")
+LINK = re.compile(r"(?<!!)\[((?:\\.|[^\]])+)\]\(([^)]+\.md)\)")
 PARENT_NAV = re.compile(r"^## YouthGuide 자동 기록 목차\s*\n.*?^---\s*$", re.MULTILINE | re.DOTALL)
 
 
