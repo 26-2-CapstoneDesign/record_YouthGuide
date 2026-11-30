@@ -24,10 +24,17 @@ GitHub Actions 저장소 비밀 값:
 | --- | --- |
 | `SOURCE_REPOS_TOKEN` | FrontEnd·BackEnd 저장소의 Contents: read 권한을 가진 fine-grained PAT |
 | `NOTION_TOKEN` | Notion 연결 토큰. 없으면 Notion 단계만 건너뜀 |
+| `OPENAI_API_KEY` | 선택 사항. 커밋 diff를 AI로 분석할 OpenAI API 키. 없으면 기존 기록만 생성 |
 
 조직 정책상 deploy key가 비활성화되어 있습니다. GitHub의 fine-grained PAT을 만들어 `26-2-CapstoneDesign` 조직의 **FrontEnd와 BackEnd 두 저장소만** 선택하고 `Contents: read` 권한을 부여합니다. 조직의 토큰 승인 정책이 있다면 승인도 완료해야 합니다. 토큰과 Notion 연결 토큰은 GitHub Actions 비밀 값에만 저장하고 파일에는 넣지 않습니다.
 
 `SOURCE_REPOS_TOKEN`이 아직 없으면 워크플로는 경고를 남기고 수집 단계를 건너뜁니다. 비밀 값을 저장한 뒤 다음 예약 실행이나 수동 실행부터 갱신됩니다.
+
+## AI 커밋 분석
+
+`OPENAI_API_KEY`를 Actions 비밀 값에 저장하면 매 실행마다 최신 미분석 커밋 최대 5개를 OpenAI Responses API로 분석합니다. 분석 결과는 `analysis/ai-summaries.json`에 저장해 같은 커밋에 다시 비용을 쓰지 않습니다. 기존 커밋도 예약 실행마다 조금씩 채워집니다. 모델은 `gpt-6-luna`이며 API 사용량에 따라 과금됩니다. 분석이 끝난 커밋 문서에는 **작업·코드상 기여·근거 파일**이 표시되고, 팀원별 Notion 페이지에도 작업과 기여 문장이 표시됩니다.
+
+AI 입력은 해당 커밋의 제목·변경 파일·diff입니다. `.env`와 키 파일은 제외하고 일반적인 토큰 값은 가리며, 큰 diff는 16,000자까지만 보냅니다. 이 경우 문서에 일부 diff 분석임을 표시합니다. 요약은 커밋의 코드 변경에 관한 설명으로, 실제 담당자·공동 작업·성과를 확정하지 않습니다. AI 결과를 외부 포트폴리오에 사용하기 전 원본 커밋과 비교해 확인하세요.
 
 ## Notion 연결
 
