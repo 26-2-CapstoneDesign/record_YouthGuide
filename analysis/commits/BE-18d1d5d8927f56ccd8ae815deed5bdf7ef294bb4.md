@@ -11,8 +11,8 @@
 
 - `M` [youth-guide-api/docs/CURRENT_STATE.md](https://github.com/26-2-CapstoneDesign/BackEnd/blob/18d1d5d8927f56ccd8ae815deed5bdf7ef294bb4/youth-guide-api/docs/CURRENT_STATE.md)
 - `M` [youth-guide-api/docs/FEATURE_STATUS.md](https://github.com/26-2-CapstoneDesign/BackEnd/blob/18d1d5d8927f56ccd8ae815deed5bdf7ef294bb4/youth-guide-api/docs/FEATURE_STATUS.md)
-- `A` [youth-guide-api/docs/PRD-ADMIN.md](https://github.com/26-2-CapstoneDesign/BackEnd/blob/18d1d5d8927f56ccd8ae815deed5bdf7ef294bb4/youth-guide-api/docs/PRD-ADMIN.md)
 - `A` [youth-guide-api/docs/features/WBS-13-20-AUDIT-READ.md](https://github.com/26-2-CapstoneDesign/BackEnd/blob/18d1d5d8927f56ccd8ae815deed5bdf7ef294bb4/youth-guide-api/docs/features/WBS-13-20-AUDIT-READ.md)
+- `A` [youth-guide-api/docs/PRD-ADMIN.md](https://github.com/26-2-CapstoneDesign/BackEnd/blob/18d1d5d8927f56ccd8ae815deed5bdf7ef294bb4/youth-guide-api/docs/PRD-ADMIN.md)
 - `A` [youth-guide-api/docs/worklogs/WBS-13-20-AUDIT-READ__claude-code__20261106T044211Z.md](https://github.com/26-2-CapstoneDesign/BackEnd/blob/18d1d5d8927f56ccd8ae815deed5bdf7ef294bb4/youth-guide-api/docs/worklogs/WBS-13-20-AUDIT-READ__claude-code__20261106T044211Z.md)
 - `A` [youth-guide-api/src/main/java/com/youthguide/api/admin/controller/AdminAuditQueryController.java](https://github.com/26-2-CapstoneDesign/BackEnd/blob/18d1d5d8927f56ccd8ae815deed5bdf7ef294bb4/youth-guide-api/src/main/java/com/youthguide/api/admin/controller/AdminAuditQueryController.java)
 - `A` [youth-guide-api/src/main/java/com/youthguide/api/admin/dto/AdminAuditLogDetailResponse.java](https://github.com/26-2-CapstoneDesign/BackEnd/blob/18d1d5d8927f56ccd8ae815deed5bdf7ef294bb4/youth-guide-api/src/main/java/com/youthguide/api/admin/dto/AdminAuditLogDetailResponse.java)

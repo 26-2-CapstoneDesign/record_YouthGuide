@@ -11,11 +11,11 @@
 
 - `M` [youth-guide-api/docs/CURRENT_STATE.md](https://github.com/26-2-CapstoneDesign/BackEnd/blob/c9a58fdd3cca29f4542912c4fc94f1a2d0bfd4cf/youth-guide-api/docs/CURRENT_STATE.md)
 - `M` [youth-guide-api/docs/FEATURE_STATUS.md](https://github.com/26-2-CapstoneDesign/BackEnd/blob/c9a58fdd3cca29f4542912c4fc94f1a2d0bfd4cf/youth-guide-api/docs/FEATURE_STATUS.md)
+- `A` [youth-guide-api/docs/features/WBS-13-17-IMPORT-PREVIEW.md](https://github.com/26-2-CapstoneDesign/BackEnd/blob/c9a58fdd3cca29f4542912c4fc94f1a2d0bfd4cf/youth-guide-api/docs/features/WBS-13-17-IMPORT-PREVIEW.md)
 - `M` [youth-guide-api/docs/SPEC-13-17-IMPORT-PREVIEW.md](https://github.com/26-2-CapstoneDesign/BackEnd/blob/c9a58fdd3cca29f4542912c4fc94f1a2d0bfd4cf/youth-guide-api/docs/SPEC-13-17-IMPORT-PREVIEW.md)
 - `M` [youth-guide-api/docs/SPEC-13-18-IMPORT-EXECUTION.md](https://github.com/26-2-CapstoneDesign/BackEnd/blob/c9a58fdd3cca29f4542912c4fc94f1a2d0bfd4cf/youth-guide-api/docs/SPEC-13-18-IMPORT-EXECUTION.md)
 - `M` [youth-guide-api/docs/SPEC-ADMIN.md](https://github.com/26-2-CapstoneDesign/BackEnd/blob/c9a58fdd3cca29f4542912c4fc94f1a2d0bfd4cf/youth-guide-api/docs/SPEC-ADMIN.md)
 - `M` [youth-guide-api/docs/TERMS.md](https://github.com/26-2-CapstoneDesign/BackEnd/blob/c9a58fdd3cca29f4542912c4fc94f1a2d0bfd4cf/youth-guide-api/docs/TERMS.md)
-- `A` [youth-guide-api/docs/features/WBS-13-17-IMPORT-PREVIEW.md](https://github.com/26-2-CapstoneDesign/BackEnd/blob/c9a58fdd3cca29f4542912c4fc94f1a2d0bfd4cf/youth-guide-api/docs/features/WBS-13-17-IMPORT-PREVIEW.md)
 - `A` [youth-guide-api/docs/worklogs/WBS-13-17-IMPORT-PREVIEW__claude-code__20261107T174422Z.md](https://github.com/26-2-CapstoneDesign/BackEnd/blob/c9a58fdd3cca29f4542912c4fc94f1a2d0bfd4cf/youth-guide-api/docs/worklogs/WBS-13-17-IMPORT-PREVIEW__claude-code__20261107T174422Z.md)
 - `M` [youth-guide-api/src/main/java/com/youthguide/api/admin/controller/AdminAuditQueryController.java](https://github.com/26-2-CapstoneDesign/BackEnd/blob/c9a58fdd3cca29f4542912c4fc94f1a2d0bfd4cf/youth-guide-api/src/main/java/com/youthguide/api/admin/controller/AdminAuditQueryController.java)
 - `A` [youth-guide-api/src/main/java/com/youthguide/api/admin/controller/AdminImportPreviewController.java](https://github.com/26-2-CapstoneDesign/BackEnd/blob/c9a58fdd3cca29f4542912c4fc94f1a2d0bfd4cf/youth-guide-api/src/main/java/com/youthguide/api/admin/controller/AdminImportPreviewController.java)
