@@ -118,7 +118,8 @@ def ask_openai(token, commit, diff, partial):
 def ask_claude(token, commit, diff, partial):
     payload = {
         "model": CLAUDE_MODEL,
-        "max_tokens": 600,
+        "max_tokens": 1024,
+        "thinking": {"type": "disabled"},
         "system": SUMMARY_INSTRUCTIONS,
         "messages": [{"role": "user", "content": summary_input(commit, diff, partial)}],
         "output_config": {"format": {"type": "json_schema", "schema": summary_schema()}},
