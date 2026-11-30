@@ -79,10 +79,19 @@ def ask_openai(token, commit, diff, partial):
             summary = json.loads(response_text(response))
             break
         except HTTPError as error:
+            detail = error.read().decode(errors="replace")
+            try:
+                error_code = json.loads(detail).get("error", {}).get("code")
+            except (json.JSONDecodeError, AttributeError):
+                error_code = None
+            if error_code == "credit_balance_exhausted":
+                raise RuntimeError("OpenAI API credit balance exhausted; add credits in the OpenAI API billing settings") from error
+            if error_code in ("organization_spend_limit_exceeded", "project_spend_limit_exceeded"):
+                raise RuntimeError(f"OpenAI API spend limit reached: {error_code}") from error
             if error.code in (429, 500, 502, 503, 504) and attempt < 3:
                 time.sleep(min(2 ** attempt, 8))
                 continue
-            raise RuntimeError(f"OpenAI API HTTP {error.code}: {error.read().decode(errors='replace')[:300]}") from error
+            raise RuntimeError(f"OpenAI API HTTP {error.code}: {detail[:300]}") from error
         except URLError as error:
             raise RuntimeError(f"OpenAI API connection failed: {error.reason}") from error
     allowed = {path for _, path in commit["files"] if not SENSITIVE_PATH.search(path)}
