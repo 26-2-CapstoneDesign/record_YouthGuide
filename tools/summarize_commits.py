@@ -62,6 +62,21 @@ def diff_for_commit(repo, commit):
     return diff[:MAX_DIFF_CHARS], partial
 
 
+def no_diff_summary(commit):
+    merge = len(commit["parents"]) > 1
+    reason = "병합 메시지 외에 변경 목적을 확인할 근거가 없음" if merge else "읽을 수 있는 코드 diff에서 변경 목적을 확인할 근거가 없음"
+    work = "첫 번째 부모 대비 읽을 수 있는 코드 변경이 없는 병합 커밋" if merge else "읽을 수 있는 코드 diff가 없음"
+    return {
+        "why": reason,
+        "what": work,
+        "how": "코드 동작과 다른 코드와의 연결을 이 커밋만으로 확인할 수 없음",
+        "evidence_paths": [],
+        "partial": True,
+        "model": "evidence-rule",
+        "prompt_version": PROMPT_VERSION,
+    }
+
+
 def response_text(response):
     chunks = []
     for item in response.get("output", []):
@@ -177,12 +192,13 @@ def summarize_repositories(sources, cache_path, token, limit=5, analyzer=ask_ope
             break
         diff, partial = diff_for_commit(repo, commit)
         if not diff.strip():
-            continue
-        cache[f"{name}/{commit['sha']}"] = analyzer(token, commit, diff, partial)
+            cache[f"{name}/{commit['sha']}"] = no_diff_summary(commit)
+        else:
+            cache[f"{name}/{commit['sha']}"] = analyzer(token, commit, diff, partial)
         cache_path.parent.mkdir(parents=True, exist_ok=True)
         cache_path.write_text(json.dumps(cache, ensure_ascii=False, indent=2, sort_keys=True) + "\n")
         completed += 1
-    print(f"AI commit summaries: {completed} added, {len(pending) - completed} pending or without readable diff")
+    print(f"Commit summaries: {completed} added, {len(pending) - completed} pending")
     return completed
 
 

@@ -155,6 +155,25 @@ class SummaryTests(unittest.TestCase):
             self.assertEqual(len(calls), 2)
             self.assertEqual(len(json.loads(cache.read_text())), 2)
 
+    def test_commit_with_only_sensitive_files_gets_explicit_evidence_limit(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = Path(tmp) / "source"
+            repo.mkdir()
+            git(repo, "init", "-q")
+            git(repo, "config", "user.name", "Test")
+            git(repo, "config", "user.email", "test@example.com")
+            (repo / ".env").write_text("SECRET=hiddenvalue\n")
+            git(repo, "add", ".")
+            git(repo, "commit", "-qm", "Update env")
+            sha = git(repo, "rev-parse", "HEAD")
+            cache = Path(tmp) / "cache.json"
+            with patch("tools.summarize_commits.ask_openai") as analyzer:
+                summarize_repositories({"FrontEnd": repo}, cache, "unused", limit=None, analyzer=analyzer)
+                analyzer.assert_not_called()
+            result = json.loads(cache.read_text())[f"FrontEnd/{sha}"]
+            self.assertEqual(result["model"], "evidence-rule")
+            self.assertIn("확인할 수 없음", result["how"])
+
 
 if __name__ == "__main__":
     unittest.main()
