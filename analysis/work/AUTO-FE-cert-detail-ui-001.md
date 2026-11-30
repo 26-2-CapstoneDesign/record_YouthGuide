@@ -15,7 +15,7 @@
 
 ## 원본 작업 기록
 
-- 2026-11-03T10:00:59Z · [자격증 상세 디자인](https://github.com/26-2-CapstoneDesign/FrontEnd/blob/9b912c79da62dbc777717d23493900b0afbad247/ai_team_docs/docs/worklogs/cert-detail-ui-001__cursor-agent__20261103T100059Z.md)
+- 2026-11-03T10:00:59Z · [자격증 상세 디자인](https://github.com/26-2-CapstoneDesign/FrontEnd/blob/f9a3c3299fd86bb3043483f6df4aa69dc1a9dce3/ai_team_docs/docs/worklogs/cert-detail-ui-001__cursor-agent__20261103T100059Z.md)
 
 ## 기록 문서 변경 커밋
 

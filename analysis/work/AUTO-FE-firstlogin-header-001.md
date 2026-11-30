@@ -15,7 +15,7 @@
 
 ## 원본 작업 기록
 
-- 2026-10-12T15:35:05Z · [최초 로그인 상단 로고만 표시](https://github.com/26-2-CapstoneDesign/FrontEnd/blob/9b912c79da62dbc777717d23493900b0afbad247/ai_team_docs/docs/worklogs/firstlogin-header-001__jb__20261012T153505Z.md)
+- 2026-10-12T15:35:05Z · [최초 로그인 상단 로고만 표시](https://github.com/26-2-CapstoneDesign/FrontEnd/blob/f9a3c3299fd86bb3043483f6df4aa69dc1a9dce3/ai_team_docs/docs/worklogs/firstlogin-header-001__jb__20261012T153505Z.md)
 
 ## 기록 문서 변경 커밋
 

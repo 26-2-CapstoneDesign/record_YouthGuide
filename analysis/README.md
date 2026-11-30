@@ -5,7 +5,7 @@ FrontEnd와 BackEnd의 `develop` 브랜치 커밋을 기준으로 생성한 기�
 ## 멤버
 
 - [Claude](people/c857d09db23e.md) · 커밋 5개
-- [eoyan](people/246b1d12d2ef.md) · 커밋 182개
+- [eoyan](people/246b1d12d2ef.md) · 커밋 194개
 - [KimJungbin](people/3ad0ae45eff4.md) · 커밋 31개
 - [kkland100](people/4983bcd26db5.md) · 커밋 52개
 - [upbit123](people/e18eadd07160.md) · 커밋 201개
@@ -15,7 +15,7 @@ FrontEnd와 BackEnd의 `develop` 브랜치 커밋을 기준으로 생성한 기�
 
 - [2026-09](timeline/2026-09.md) · 커밋 13개
 - [2026-10](timeline/2026-10.md) · 커밋 120개
-- [2026-11](timeline/2026-11.md) · 커밋 389개
+- [2026-11](timeline/2026-11.md) · 커밋 401개
 
 ## 작업별
 
@@ -191,4 +191,4 @@ FrontEnd와 BackEnd의 `develop` 브랜치 커밋을 기준으로 생성한 기�
 ## 분석 기준
 
 - BackEnd: [`9ba3adce88c5`](https://github.com/26-2-CapstoneDesign/BackEnd/commit/9ba3adce88c5049c8b541b6dfc6e438fb2212b5d)
-- FrontEnd: [`9b912c79da62`](https://github.com/26-2-CapstoneDesign/FrontEnd/commit/9b912c79da62dbc777717d23493900b0afbad247)
+- FrontEnd: [`f9a3c3299fd8`](https://github.com/26-2-CapstoneDesign/FrontEnd/commit/f9a3c3299fd86bb3043483f6df4aa69dc1a9dce3)

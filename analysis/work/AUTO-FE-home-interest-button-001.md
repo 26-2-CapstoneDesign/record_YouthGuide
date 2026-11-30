@@ -15,7 +15,7 @@
 
 ## 원본 작업 기록
 
-- 2026-11-08T06:29:20Z · [홈 관심 자격증 등록 버튼](https://github.com/26-2-CapstoneDesign/FrontEnd/blob/9b912c79da62dbc777717d23493900b0afbad247/ai_team_docs/docs/worklogs/home-interest-button-001__cursor-agent__20261108T062920Z.md)
+- 2026-11-08T06:29:20Z · [홈 관심 자격증 등록 버튼](https://github.com/26-2-CapstoneDesign/FrontEnd/blob/f9a3c3299fd86bb3043483f6df4aa69dc1a9dce3/ai_team_docs/docs/worklogs/home-interest-button-001__cursor-agent__20261108T062920Z.md)
 
 ## 기록 문서 변경 커밋
 

@@ -12,7 +12,7 @@
 - 원본 문서의 verification_status: `PARTIAL`
 - 원본 문서의 integration_status: `PR_REVIEW`
 - 원본 문서의 deployment_status: `NOT_DEPLOYED`
-- [원본 기능 문서](https://github.com/26-2-CapstoneDesign/FrontEnd/blob/9b912c79da62dbc777717d23493900b0afbad247/ai_team_docs/docs/features/SIGNUP.md)
+- [원본 기능 문서](https://github.com/26-2-CapstoneDesign/FrontEnd/blob/f9a3c3299fd86bb3043483f6df4aa69dc1a9dce3/ai_team_docs/docs/features/SIGNUP.md)
 
 ## 관련 작업
 

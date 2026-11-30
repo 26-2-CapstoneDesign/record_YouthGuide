@@ -16,7 +16,7 @@
 
 ## 원본 작업 기록
 
-- 2026-10-01T07:07:33Z · [로그인 화면 UI 구현 (백엔드 미연결)](https://github.com/26-2-CapstoneDesign/FrontEnd/blob/9b912c79da62dbc777717d23493900b0afbad247/ai_team_docs/docs/worklogs/login-feature-001__jb__20260930T121505Z.md)
+- 2026-10-01T07:07:33Z · [로그인 화면 UI 구현 (백엔드 미연결)](https://github.com/26-2-CapstoneDesign/FrontEnd/blob/f9a3c3299fd86bb3043483f6df4aa69dc1a9dce3/ai_team_docs/docs/worklogs/login-feature-001__jb__20260930T121505Z.md)
 
 ## 기록 문서 변경 커밋
 

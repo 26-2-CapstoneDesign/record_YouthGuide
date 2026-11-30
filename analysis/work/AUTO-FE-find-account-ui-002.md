@@ -15,7 +15,7 @@
 
 ## 원본 작업 기록
 
-- 2026-11-05T03:16:00Z · [아이디 찾기·비밀번호 찾기 화면](https://github.com/26-2-CapstoneDesign/FrontEnd/blob/9b912c79da62dbc777717d23493900b0afbad247/ai_team_docs/docs/worklogs/find-account-ui-002__cursor-agent__20261105T031600Z.md)
+- 2026-11-05T03:16:00Z · [아이디 찾기·비밀번호 찾기 화면](https://github.com/26-2-CapstoneDesign/FrontEnd/blob/f9a3c3299fd86bb3043483f6df4aa69dc1a9dce3/ai_team_docs/docs/worklogs/find-account-ui-002__cursor-agent__20261105T031600Z.md)
 
 ## 기록 문서 변경 커밋
 

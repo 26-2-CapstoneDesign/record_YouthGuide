@@ -10527,7 +10527,7 @@
   "FrontEnd/52": {
     "author": "eoyan",
     "base": "develop",
-    "closed_at": null,
+    "closed_at": "2026-11-30T11:20:52Z",
     "commits": [
       "5e6e7a052b68d3a5b5b6f42121c2cf4dc32a567c",
       "a9cd8151b745923505a06adab00c74e4c2dc861a",
@@ -10585,11 +10585,11 @@
       }
     ],
     "head_sha": "6bfaeffa98a932127b9676e1013c86a4af273508",
-    "merged_at": null,
+    "merged_at": "2026-11-30T11:20:52Z",
     "number": 52,
     "repo": "FrontEnd",
     "title": "프로필 사진 업로드 및 조회 API 연결",
-    "updated_at": "2026-11-30T11:18:57Z",
+    "updated_at": "2026-11-30T11:20:52Z",
     "url": "https://github.com/26-2-CapstoneDesign/FrontEnd/pull/52"
   },
   "FrontEnd/53": {

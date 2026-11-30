@@ -13,7 +13,7 @@
 
 ## 원본 작업 기록
 
-- 2026-10-16T17:35:20Z · [직무 3단 분류](https://github.com/26-2-CapstoneDesign/FrontEnd/blob/9b912c79da62dbc777717d23493900b0afbad247/ai_team_docs/docs/worklogs/firstlogin-job-levels-001__jb__20261016T173520Z.md)
+- 2026-10-16T17:35:20Z · [직무 3단 분류](https://github.com/26-2-CapstoneDesign/FrontEnd/blob/f9a3c3299fd86bb3043483f6df4aa69dc1a9dce3/ai_team_docs/docs/worklogs/firstlogin-job-levels-001__jb__20261016T173520Z.md)
 
 ## 기록 문서 변경 커밋
 

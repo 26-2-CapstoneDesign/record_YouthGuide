@@ -15,7 +15,7 @@
 
 ## 원본 작업 기록
 
-- 2026-10-31T12:33:19Z · [시험 후기 일러스트 교체](https://github.com/26-2-CapstoneDesign/FrontEnd/blob/9b912c79da62dbc777717d23493900b0afbad247/ai_team_docs/docs/worklogs/review-list-art-001__cursor-agent__20261031T123319Z.md)
+- 2026-10-31T12:33:19Z · [시험 후기 일러스트 교체](https://github.com/26-2-CapstoneDesign/FrontEnd/blob/f9a3c3299fd86bb3043483f6df4aa69dc1a9dce3/ai_team_docs/docs/worklogs/review-list-art-001__cursor-agent__20261031T123319Z.md)
 
 ## 기록 문서 변경 커밋
 

@@ -2126,13 +2126,13 @@
       "youth_guide/src/pages/review/ReviewDetail.jsx"
     ],
     "head_sha": "6bfaeffa98a932127b9676e1013c86a4af273508",
-    "how": "FormData일 때 Content-Type을 지정하지 않고 body를 그대로 전달한다. 저장은 새 파일이면 PUT, 기본 이미지면 DELETE를 호출하며 성공 시 버전을 올려 재조회한다. 다만 diff는 일부 파일만 제공되어 BE 응답 필드와 ProfileAvatar 컴포넌트 전체 동작은 확인할 수 없다.",
+    "how": "FormData면 Content-Type을 지정하지 않고 body를 그대로 전송한다. 사진 변경 후 getMe 재조회와 버전 쿼리로 헤더·마이페이지에 반영된다. 실제 BE author-image 응답과 연동은 diff로 확인되지 않으며, 로컬 동작 검증 체크는 체크리스트상 일부만 완료다.",
     "model": "claude-haiku-5-5",
     "partial": false,
     "prompt_version": 2,
-    "updated_at": "2026-11-30T11:18:57Z",
-    "what": "apiRequest가 FormData를 보낼 수 있게 수정하고, uploadProfileImage·deleteProfileImage·profileImageUrl 등 API 함수를 추가했다. Layout에서 사진 버전을 올려 주소를 갱신하고, MyPage 편집 창은 2MB 사전 검사 후 저장·기본 이미지 복귀를 처리하며, 리뷰 상세는 작성자 사진 주소를 연결했다.",
-    "why": "PR 본문에 따르면 마이페이지 프로필 사진 변경 창(#51)을 BE #76 프로필 사진 API에 연결하고, 사진을 바꾸면 헤더·마이페이지에 즉시 반영하는 것이 목적이다. 시험 후기 댓글·답글 작성자 사진 표시도 포함한다."
+    "updated_at": "2026-11-30T11:20:52Z",
+    "what": "MyPage.jsx의 저장을 PUT·DELETE 프로필 사진 API 호출로 바꾸고, 2MB 사전 검사를 추가했다. apiRequest가 FormData를 그대로 보내도록 수정했고, Layout에서 사진 버전을 올려 주소를 갱신하며, 후기 상세·댓글에 작성자 사진 주소를 연결했다.",
+    "why": "프로필 사진 변경 창(#51)을 BE #76 사진 API에 연결하고, 사진 업로드 전 2MB 초과를 안내하려는 목적이 PR 본문에 명시되어 있다. 시험 후기 작성자 사진 표시 요구도 함께 적혀 있다."
   },
   "FrontEnd/53": {
     "evidence_paths": [

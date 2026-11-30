@@ -15,7 +15,7 @@
 
 ## 원본 작업 기록
 
-- 2026-09-20T08:35:42Z · [한국어 기록 규칙·포트폴리오 문서 작성](https://github.com/26-2-CapstoneDesign/FrontEnd/blob/9b912c79da62dbc777717d23493900b0afbad247/ai_team_docs/docs/worklogs/TASK-DOC-003__codex__20260920T082615Z.md)
+- 2026-09-20T08:35:42Z · [한국어 기록 규칙·포트폴리오 문서 작성](https://github.com/26-2-CapstoneDesign/FrontEnd/blob/f9a3c3299fd86bb3043483f6df4aa69dc1a9dce3/ai_team_docs/docs/worklogs/TASK-DOC-003__codex__20260920T082615Z.md)
 
 ## 기록 문서 변경 커밋
 

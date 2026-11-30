@@ -15,7 +15,7 @@
 
 ## 원본 작업 기록
 
-- 2026-10-28T16:36:13Z · [브랜드 색상 팔레트 변경](https://github.com/26-2-CapstoneDesign/FrontEnd/blob/9b912c79da62dbc777717d23493900b0afbad247/ai_team_docs/docs/worklogs/color-palette-001__cursor-agent__20261028T163613Z.md)
+- 2026-10-28T16:36:13Z · [브랜드 색상 팔레트 변경](https://github.com/26-2-CapstoneDesign/FrontEnd/blob/f9a3c3299fd86bb3043483f6df4aa69dc1a9dce3/ai_team_docs/docs/worklogs/color-palette-001__cursor-agent__20261028T163613Z.md)
 
 ## 기록 문서 변경 커밋
 

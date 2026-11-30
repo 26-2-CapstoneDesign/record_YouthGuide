@@ -15,7 +15,7 @@
 
 ## 원본 작업 기록
 
-- 2026-10-01T17:21:59Z · [회원가입 이메일 인증 버튼 클릭 시 이메일 형식 검증 (이메일 인증 API 미구현)](https://github.com/26-2-CapstoneDesign/FrontEnd/blob/9b912c79da62dbc777717d23493900b0afbad247/ai_team_docs/docs/worklogs/signup-email-validation-001__jb__20261001T055853Z.md)
+- 2026-10-01T17:21:59Z · [회원가입 이메일 인증 버튼 클릭 시 이메일 형식 검증 (이메일 인증 API 미구현)](https://github.com/26-2-CapstoneDesign/FrontEnd/blob/f9a3c3299fd86bb3043483f6df4aa69dc1a9dce3/ai_team_docs/docs/worklogs/signup-email-validation-001__jb__20261001T055853Z.md)
 
 ## 기록 문서 변경 커밋
 

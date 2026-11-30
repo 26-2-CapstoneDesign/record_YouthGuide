@@ -16,7 +16,7 @@
 
 ## 원본 작업 기록
 
-- 2026-10-04T07:31:06Z · [회원가입 비밀번호 안내 문구를 조건 충족 시 숨김](https://github.com/26-2-CapstoneDesign/FrontEnd/blob/9b912c79da62dbc777717d23493900b0afbad247/ai_team_docs/docs/worklogs/signup-password-hint-001__jb__20261004T073106Z.md)
+- 2026-10-04T07:31:06Z · [회원가입 비밀번호 안내 문구를 조건 충족 시 숨김](https://github.com/26-2-CapstoneDesign/FrontEnd/blob/f9a3c3299fd86bb3043483f6df4aa69dc1a9dce3/ai_team_docs/docs/worklogs/signup-password-hint-001__jb__20261004T073106Z.md)
 
 ## 기록 문서 변경 커밋
 

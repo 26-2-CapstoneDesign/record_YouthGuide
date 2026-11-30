@@ -15,7 +15,7 @@
 
 ## 원본 작업 기록
 
-- 2026-11-08T07:34:25Z · [관심 자격증 페이지 비로그인 열람](https://github.com/26-2-CapstoneDesign/FrontEnd/blob/9b912c79da62dbc777717d23493900b0afbad247/ai_team_docs/docs/worklogs/interest-cert-public-001__cursor-agent__20261108T073425Z.md)
+- 2026-11-08T07:34:25Z · [관심 자격증 페이지 비로그인 열람](https://github.com/26-2-CapstoneDesign/FrontEnd/blob/f9a3c3299fd86bb3043483f6df4aa69dc1a9dce3/ai_team_docs/docs/worklogs/interest-cert-public-001__cursor-agent__20261108T073425Z.md)
 
 ## 기록 문서 변경 커밋
 

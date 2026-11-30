@@ -15,7 +15,7 @@ Login.jsx에 빈 값 검사와 AUTH-01(POST /api/v1/auth/login) 요청, SignUp.j
 
 ## 원본 작업 기록
 
-- 2026-10-01T17:21:59Z · [로그인·회원가입 화면 API 요청 연결 (MEM-01·AUTH-01, 백엔드 NOT_IMPLEMENTED)](https://github.com/26-2-CapstoneDesign/FrontEnd/blob/9b912c79da62dbc777717d23493900b0afbad247/ai_team_docs/docs/worklogs/member-auth-api-001__jb__20261001T165919Z.md)
+- 2026-10-01T17:21:59Z · [로그인·회원가입 화면 API 요청 연결 (MEM-01·AUTH-01, 백엔드 NOT_IMPLEMENTED)](https://github.com/26-2-CapstoneDesign/FrontEnd/blob/f9a3c3299fd86bb3043483f6df4aa69dc1a9dce3/ai_team_docs/docs/worklogs/member-auth-api-001__jb__20261001T165919Z.md)
 
 ## 기록 문서 변경 커밋
 
