@@ -141,27 +141,27 @@
   },
   "analysis/people/246b1d12d2ef.md": {
     "id": "4287ea03-2e98-81aa-b062-ff373f06d042",
-    "sha256": "ba11f9f606b86eee929af189102aa0518e641d6450da4a9ee2d68ebcb245ff21"
+    "sha256": "a9ec11899852793bc5f9cd7e3cb3d2a0bd2161536c62942a663f18a76d9c5a63"
   },
   "analysis/people/3ad0ae45eff4.md": {
     "id": "4287ea03-2e98-817f-8130-f50c464d4f47",
-    "sha256": "999ff75402b3fdbbe23ed67af1ac1cde04d63814dd30053a8d9eb42b7cca3e58"
+    "sha256": "7036b97897cde8594a7b176500e3395aeee20447691d94143d55572d8e469f47"
   },
   "analysis/people/4983bcd26db5.md": {
     "id": "4287ea03-2e98-8168-af2c-ea27f8fde62c",
-    "sha256": "59c3c4e7bc0d2d0c171940cf93264e2b41e446cba85eda66cd04b22a380a5f60"
+    "sha256": "6950368c908bea40f7ffc265f3e4fb07967bbcc9ec03dcfc1a106bcd5d21700a"
   },
   "analysis/people/596e11d9245e.md": {
     "id": "4287ea03-2e98-8167-bd7a-e8a1339e33d2",
-    "sha256": "d6b78f5b8ab63b3c9f0ff469209854fe073c2975a24a7b816e333d2e41f53a02"
+    "sha256": "71b96b102105a2658e259ec8cdf4a004370c0bd48a137e0f65707621666b1720"
   },
   "analysis/people/c857d09db23e.md": {
     "id": "4287ea03-2e98-81d1-bdd0-e437d52a8f29",
-    "sha256": "629e81d824022a2e5604cb5bbdfdc9afc51d1f95e1ea2f07c69b6439b0f61b61"
+    "sha256": "adc5ed0e5bd6bb58313fdc836a9e8e814e44ac93ac57736a72a7093de2096004"
   },
   "analysis/people/e18eadd07160.md": {
     "id": "4287ea03-2e98-81b9-9a03-d480f19bcc18",
-    "sha256": "53ad8526b9681f536c8f66cf1d482f3d9ff2f703df69c980d3d3ce4781ce35eb"
+    "sha256": "664cbb432d09f9efe5ff53db34375cb97b50e0d15553eeeabb76fe234e0739da"
   },
   "analysis/pull-requests/BE-1.md": {
     "id": "4287ea03-2e98-8172-b50e-e80008befe17",
@@ -701,23 +701,23 @@
   },
   "analysis/timeline/2026-09.md": {
     "id": "4287ea03-2e98-81bd-9681-f6b78d52b562",
-    "sha256": "c0fe9fa5c3aee1c6463d45a50c6f6118424955e04e009c465e0c762c9c0df6f0"
+    "sha256": "1abc11aa1cf297c23817c86d8c6972678b2d5643642ec5a4341846fe079467a9"
   },
   "analysis/timeline/2026-10.md": {
     "id": "4287ea03-2e98-8196-8cb3-ec28813e3df0",
-    "sha256": "982fdbbd9626614747345183adb7ffbb9343cb9fe8d0d2b61c544c7fbe3cdd15"
+    "sha256": "9dfed2979dbd1336680737985b6431182f709f0aad7ce4878e54be707bbdde54"
   },
   "analysis/timeline/2026-11.md": {
     "id": "4287ea03-2e98-818a-82cf-f96a12494a83",
-    "sha256": "cef5acb1dabbb3e6be7ccabc1b49036b4525d2632465f5f97c33b3fede79b670"
+    "sha256": "1416a88ad4be6271fbe0d7fcdfd5b0b5c0efdbe9fe9b1c35fdb814f1d9fc4318"
   },
   "analysis/work/AUTO-BE-REVIEW-PROFANITY-FILTER.md": {
     "id": "4287ea03-2e98-81ae-aed7-ed28f2384988",
-    "sha256": "24d3b1b7ae386ea03a724cacabb1d6a55847b5e6c6bdb7ea7398712a2697b7d6"
+    "sha256": "8e89633e76bbd2e891d7929aa491731431172a7ab314687bf9773162d864af64"
   },
   "analysis/work/AUTO-BE-TASK-09-02-VERSION-CONFLICT.md": {
     "id": "4287ea03-2e98-81ab-af65-f61e0e0e1eb3",
-    "sha256": "ea1c81fdcb4ed453bde2efd8ae81bbdcd126e8ad80b94ee4919216dbea18e881"
+    "sha256": "c4673aa0a3a91d66850b0f2a224e67e3fa619fceb528278d51ddcac8d1bbb4f2"
   },
   "analysis/work/AUTO-BE-TASK-DEPLOY-AZURE.md": {
     "id": "4287ea03-2e98-81ea-884d-e011acc72cfb",
