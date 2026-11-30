@@ -118,7 +118,7 @@ class NotionClient:
 
 def notes_to_sync(analysis):
     yield analysis / "README.md"
-    for folder in ("people", "timeline", "work", "features"):
+    for folder in ("people", "timeline", "work", "features", "pull-requests"):
         yield from (path for path in sorted((analysis / folder).glob("*.md")) if path.name != "TEMPLATE.md")
 
 
@@ -161,7 +161,7 @@ def sync_notes(client, analysis, mapping_path, parent, repository, branch):
 
 def build_parent_navigation(index_markdown, mapping):
     """Build links to generated Notion pages in the index's category order."""
-    lines = ["## YouthGuide 자동 기록 목차", "", "멤버 · 월별 기록 · 작업별 · 기능별 순서로 정리한 자동 생성 기록입니다.", ""]
+    lines = ["## YouthGuide 자동 기록 목차", "", "멤버 · 월별 기록 · 작업별 · 기능별 · PR별 순서로 정리한 자동 생성 기록입니다.", ""]
     in_navigation = False
     for line in index_markdown.splitlines():
         if line == "## 멤버":

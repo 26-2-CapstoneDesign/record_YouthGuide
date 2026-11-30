@@ -46,12 +46,12 @@ def safe(value):
 
 
 def commits(repo):
-    log = git(repo, "log", "--reverse", "--format=%H%x1f%an%x1f%ae%x1f%aI%x1f%cn%x1f%cI%x1f%s%x1e", "HEAD")
+    log = git(repo, "log", "--reverse", "--format=%H%x1f%an%x1f%ae%x1f%aI%x1f%cn%x1f%cI%x1f%s%x1f%b%x1e", "HEAD")
     for record in log.split("\x1e"):
         fields = record.strip("\n").split("\x1f")
-        if len(fields) != 7:
+        if len(fields) != 8:
             continue
-        sha, author, email, authored, committer, committed, subject = fields
+        sha, author, email, authored, committer, committed, subject, body = fields
         parents = git(repo, "rev-list", "--parents", "-n", "1", sha).strip().split()[1:]
         if parents:
             changes = git(repo, "diff", "--name-status", "-M", parents[0], sha)
@@ -70,6 +70,7 @@ def commits(repo):
             "committer": committer,
             "committed": committed,
             "subject": subject,
+            "context": body.strip(),
             "files": files,
             "parents": parents,
         }
@@ -235,10 +236,65 @@ def generate_source_analysis(sources, output, all_commits):
                 path.unlink()
 
 
+def generate_pr_analysis(output, index, summaries, all_commits, people):
+    known_commits = {(item["repo"], item["sha"]): item for item in all_commits}
+    accounts = {}
+    for pid, entries in people.items():
+        for item in entries:
+            identity = author_identity(item["author"], item["email"])
+            if identity:
+                accounts[identity[0].casefold()] = pid
+            accounts[item["author"].casefold()] = pid
+    pr_entries = sorted(index.values(), key=lambda item: (parse_date(item["created_at"]), item["repo"], item["number"]))
+    expected = set()
+    for pr in pr_entries:
+        filename = f"{REPOS[pr['repo']]}-{pr['number']}.md"
+        expected.add(filename)
+        summary = summaries.get(f"{pr['repo']}/{pr['number']}", {})
+        author = safe(pr["author"])
+        pid = accounts.get(pr["author"].casefold())
+        author_link = f"[{author}](../people/{pid}.md)" if pid else f"[{author}](https://github.com/{quote(pr['author'])})"
+        lines = [f"# PR #{pr['number']}: {safe(pr['title'])}", "", f"- 저장소: {pr['repo']}", f"- 작성자: {author_link}", f"- 생성 시각: {kst(pr['created_at'])}", f"- 병합 시각: {kst(pr['merged_at']) if pr.get('merged_at') else '병합되지 않음'}", f"- 대상 브랜치: `{safe(pr['base'])}`", f"- 원본: [PR #{pr['number']}]({pr['url']})", ""]
+        for field, heading in (("why", "왜"), ("what", "무엇을"), ("how", "어떻게")):
+            lines.extend([f"## {heading}", "", safe(summary.get(field, "분석 대기")), ""])
+        lines.extend(["## 근거", ""])
+        for path in summary.get("evidence_paths", []):
+            url = f"https://github.com/{ORG}/{pr['repo']}/blob/{pr['head_sha']}/{quote(path, safe='/')}"
+            lines.append(f"- [{safe(path)}]({url})")
+        if not summary.get("evidence_paths"):
+            lines.append("- 변경 파일의 텍스트 diff에서 직접 근거를 지정하지 못함")
+        if summary.get("partial"):
+            lines.append("- 분석 범위: 큰 변경 또는 민감 파일을 제외한 일부 diff")
+        lines.extend(["", "## 연결된 커밋", ""])
+        for sha in pr.get("commits", []):
+            commit = known_commits.get((pr["repo"], sha))
+            if commit:
+                lines.append(f"- [{safe(commit['subject']) or sha[:12]}](../commits/{commit['filename']})")
+            else:
+                lines.append(f"- [커밋 `{sha[:12]}`](https://github.com/{ORG}/{pr['repo']}/commit/{sha}) · 현재 수집 브랜치 밖")
+        if not pr.get("commits"):
+            lines.append("- 연결된 커밋을 찾지 못함")
+        lines.extend(["", "분석은 PR 본문과 변경 파일 기준입니다. 병합 여부는 위 상태를 확인하세요.", ""])
+        write(output / "pull-requests" / filename, "\n".join(lines))
+    for path in (output / "pull-requests").glob("*.md"):
+        if path.name != "README.md" and path.name not in expected:
+            path.unlink()
+    lines = ["# PR별 분석", "", "생성 시각 기준 오름차순입니다. 각 PR의 왜·무엇을·어떻게와 연결된 커밋을 확인할 수 있습니다.", ""]
+    for pr in pr_entries:
+        filename = f"{REPOS[pr['repo']]}-{pr['number']}.md"
+        lines.append(f"- {kst(pr['created_at'])} · {pr['repo']} · [#{pr['number']} {safe(pr['title'])}]({filename})")
+    write(output / "pull-requests" / "README.md", "\n".join(lines))
+    return pr_entries
+
+
 def generate(sources, output):
     output = Path(output)
     summaries_path = output / "ai-summaries.json"
     summaries = json.loads(summaries_path.read_text()) if summaries_path.exists() else {}
+    pr_index_path = output / "pr-index.json"
+    pr_summary_path = output / "ai-pr-summaries.json"
+    pr_index = json.loads(pr_index_path.read_text()) if pr_index_path.exists() else {}
+    pr_summaries = json.loads(pr_summary_path.read_text()) if pr_summary_path.exists() else {}
     all_commits = []
     snapshots = []
     for name, repo in sorted(sources.items()):
@@ -264,21 +320,21 @@ def generate(sources, output):
             file_url = f"https://github.com/{ORG}/{c['repo']}/blob/{c['sha']}/{quote(path, safe='/')}"
             file_lines.append(f"- `{status}` [{safe(path)}]({file_url})")
         summary = summaries.get(f"{c['repo']}/{c['sha']}")
-        if summary:
+        if summary and all(summary.get(field) for field in ("why", "what", "how")):
             evidence = []
             for path in summary["evidence_paths"]:
                 file_url = f"https://github.com/{ORG}/{c['repo']}/blob/{c['sha']}/{quote(path, safe='/')}"
                 evidence.append(f"[{safe(path)}]({file_url})")
             analysis = (
-                "## AI 분석\n\n"
-                f"- 작업: {safe(summary['work'])}\n"
-                f"- 코드상 기여: {safe(summary['contribution'])}\n"
+                "## 왜\n\n" + safe(summary['why']) + "\n\n"
+                "## 무엇을\n\n" + safe(summary['what']) + "\n\n"
+                "## 어떻게\n\n" + safe(summary['how']) + "\n\n"
                 f"- 근거 파일: {', '.join(evidence) if evidence else '확인 가능한 텍스트 diff 없음'}\n"
                 + ("- 분석 범위: 큰 변경 또는 민감 파일을 제외한 일부 diff\n" if summary.get("partial") else "")
                 + "\nAI 요약은 코드 변경 기준이며 실제 담당 범위·성과는 별도 확인이 필요합니다.\n"
             )
         else:
-            analysis = "## 해석\n\n실행 흐름과 변경 이유는 관련 코드·PR·이슈를 확인한 뒤 [작업 문서](../work/README.md)에 기록합니다.\n"
+            analysis = "## 왜\n\n분석 대기\n\n## 무엇을\n\n분석 대기\n\n## 어떻게\n\n분석 대기\n"
         note = (
             f"# {safe(c['subject']) or c['sha'][:12]}\n\n"
             f"- 저장소: [{c['repo']}](https://github.com/{ORG}/{c['repo']})\n"
@@ -292,6 +348,22 @@ def generate(sources, output):
         )
         write(output / "commits" / c["filename"], note)
 
+    pr_by_person = defaultdict(list)
+    pr_by_month = defaultdict(list)
+    account_to_pid = {}
+    for pid, entries in people.items():
+        for entry in entries:
+            account_to_pid[entry["author"].casefold()] = pid
+            identity = author_identity(entry["author"], entry["email"])
+            if identity:
+                account_to_pid[identity[0].casefold()] = pid
+    for pr in pr_index.values():
+        pid = account_to_pid.get(pr["author"].casefold())
+        if pid:
+            pr_by_person[pid].append(pr)
+        month = parse_date(pr["created_at"]).astimezone(KST).strftime("%Y-%m")
+        pr_by_month[month].append(pr)
+
     for pid, entries in people.items():
         name = safe(person_display(entries[-1]["author"], entries[-1]["email"]))
         aliases = sorted({c["author"] for c in entries}, key=str.casefold)
@@ -302,14 +374,22 @@ def generate(sources, output):
         for c in entries:
             lines.append(f"- {kst(c['authored'])} · {c['repo']} · [{safe(c['subject']) or c['sha'][:12]}](../commits/{c['filename']})")
             summary = summaries.get(f"{c['repo']}/{c['sha']}")
-            if summary:
-                lines.append(f"  - AI 작업: {safe(summary['work'])} · 코드상 기여: {safe(summary['contribution'])}")
+            if summary and all(summary.get(field) for field in ("why", "what", "how")):
+                lines.append(f"  - 왜: {safe(summary['why'])} · 무엇을: {safe(summary['what'])} · 어떻게: {safe(summary['how'])}")
+        if pr_by_person[pid]:
+            lines.extend(["", "## PR", ""])
+            for pr in sorted(pr_by_person[pid], key=lambda item: (parse_date(item["created_at"]), item["repo"], item["number"])):
+                lines.append(f"- {kst(pr['created_at'])} · {pr['repo']} · [#{pr['number']} {safe(pr['title'])}](../pull-requests/{REPOS[pr['repo']]}-{pr['number']}.md)")
         write(output / "people" / f"{pid}.md", "\n".join(lines) + "\n")
 
     for month, entries in sorted(months.items()):
         lines = [f"# {month} 작업 기록", ""]
         for c in entries:
             lines.append(f"- {kst(c['authored'])} · [{safe(person_display(c['author'], c['email']))}](../people/{c['person_id']}.md) · {c['repo']} · [{safe(c['subject']) or c['sha'][:12]}](../commits/{c['filename']})")
+        if pr_by_month[month]:
+            lines.extend(["", "## PR", ""])
+            for pr in sorted(pr_by_month[month], key=lambda item: (parse_date(item["created_at"]), item["repo"], item["number"])):
+                lines.append(f"- {kst(pr['created_at'])} · {pr['repo']} · [#{pr['number']} {safe(pr['title'])}](../pull-requests/{REPOS[pr['repo']]}-{pr['number']}.md)")
         write(output / "timeline" / f"{month}.md", "\n".join(lines) + "\n")
 
     expected = {
@@ -323,6 +403,7 @@ def generate(sources, output):
                 path.unlink()
 
     generate_source_analysis(sources, output, all_commits)
+    pr_entries = generate_pr_analysis(output, pr_index, pr_summaries, all_commits, people)
 
     lines = ["# YouthGuide 작업 기록", "", "FrontEnd와 BackEnd의 `develop` 브랜치 커밋을 기준으로 생성한 기록입니다. 시각은 한국 시간으로 표시하고 커밋에는 원본 시간대를 함께 보존합니다.", "", "## 멤버", ""]
     for pid, entries in sorted(people.items(), key=lambda item: person_display(item[1][-1]["author"], item[1][-1]["email"]).casefold()):
@@ -334,6 +415,7 @@ def generate(sources, output):
         lines.extend(["", f"## {heading}", "", f"- [{label}]({folder}/README.md)"])
         for title, filename in curated_documents(output, folder):
             lines.append(f"- [{safe(title)}]({folder}/{quote(filename, safe='-_.')})")
+    lines.extend(["", "## PR별", "", f"- [PR별 분석](pull-requests/README.md) · PR {len(pr_entries)}개"])
     lines.extend(["", "## 분석 기준", "", *snapshots, ""])
     write(output / "README.md", "\n".join(lines))
 

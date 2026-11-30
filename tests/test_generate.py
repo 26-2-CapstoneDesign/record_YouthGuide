@@ -62,8 +62,9 @@ class GenerateTests(unittest.TestCase):
             output = root / "analysis"
             output.mkdir()
             (output / "ai-summaries.json").write_text(json.dumps({f"FrontEnd/{sha}": {
-                "work": "서비스 출력 추가",
-                "contribution": "새 서비스 파일 작성",
+                "why": "출력 서비스가 필요함",
+                "what": "서비스 출력 추가",
+                "how": "새 서비스 파일 작성",
                 "evidence_paths": ["service.py"],
                 "partial": False,
             }}, ensure_ascii=False))
@@ -74,12 +75,14 @@ class GenerateTests(unittest.TestCase):
             self.assertIn("2026-11-20 10:00 KST", commit.read_text())
             self.assertIn("service.py", commit.read_text())
             self.assertIn("../people/", commit.read_text())
-            self.assertIn("## AI 분석", commit.read_text())
-            self.assertIn("- 코드상 기여: 새 서비스 파일 작성", commit.read_text())
+            self.assertIn("## 왜", commit.read_text())
+            self.assertIn("## 무엇을", commit.read_text())
+            self.assertIn("## 어떻게", commit.read_text())
+            self.assertIn("새 서비스 파일 작성", commit.read_text())
             people = list((output / "people").glob("*.md"))
             self.assertEqual(len(people), 1)
             self.assertIn(f"../commits/FE-{sha}.md", people[0].read_text())
-            self.assertIn("AI 작업: 서비스 출력 추가", people[0].read_text())
+            self.assertIn("무엇을: 서비스 출력 추가", people[0].read_text())
             self.assertIn(f"../commits/FE-{sha}.md", (output / "timeline" / "2026-11.md").read_text())
 
             first = {p.relative_to(output): p.read_bytes() for p in output.rglob("*.md")}
@@ -159,6 +162,38 @@ class GenerateTests(unittest.TestCase):
             generate({"FrontEnd": source}, output)
             self.assertFalse(work.exists())
             self.assertTrue(manual.exists())
+
+    def test_pr_summary_links_to_commit_person_and_notion_index(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            source = root / "source"
+            source.mkdir()
+            git(source, "init", "-q")
+            git(source, "config", "user.name", "alice")
+            git(source, "config", "user.email", "alice@example.com")
+            (source / "login.py").write_text("def login(): pass\n")
+            git(source, "add", ".")
+            git(source, "commit", "-qm", "Add login")
+            sha = git(source, "rev-parse", "HEAD")
+            output = root / "analysis"
+            output.mkdir()
+            (output / "pr-index.json").write_text(json.dumps({"FrontEnd/7": {
+                "repo": "FrontEnd", "number": 7, "title": "Login", "author": "alice",
+                "created_at": "2026-11-20T00:00:00Z", "merged_at": "2026-11-21T00:00:00Z",
+                "base": "develop", "head_sha": sha, "url": "https://github.com/example/pull/7", "commits": [sha],
+            }}))
+            (output / "ai-pr-summaries.json").write_text(json.dumps({"FrontEnd/7": {
+                "why": "Login needed", "what": "Added login", "how": "Added login.py",
+                "evidence_paths": ["login.py"], "partial": False,
+            }}))
+            generate({"FrontEnd": source}, output)
+            pr_note = (output / "pull-requests" / "FE-7.md").read_text()
+            self.assertIn("## 왜\n\nLogin needed", pr_note)
+            self.assertIn("## 무엇을\n\nAdded login", pr_note)
+            self.assertIn("## 어떻게\n\nAdded login.py", pr_note)
+            self.assertIn(f"../commits/FE-{sha}.md", pr_note)
+            self.assertIn("pull-requests/README.md", (output / "README.md").read_text())
+            self.assertIn("../pull-requests/FE-7.md", (output / "people" / f"{person_id('alice', 'alice@example.com')}.md").read_text())
 
 
 if __name__ == "__main__":
