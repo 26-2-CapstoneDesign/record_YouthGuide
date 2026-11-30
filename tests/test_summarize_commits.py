@@ -7,7 +7,7 @@ from pathlib import Path
 from unittest.mock import patch
 from urllib.error import HTTPError
 
-from tools.summarize_commits import ask_openai, diff_for_commit, summarize_repositories
+from tools.summarize_commits import ask_claude, ask_openai, diff_for_commit, summarize_repositories
 from tools.generate import commits
 
 
@@ -16,6 +16,41 @@ def git(repo, *args):
 
 
 class SummaryTests(unittest.TestCase):
+    def test_claude_summary_uses_linked_api_key_and_checks_evidence(self):
+        class Reply:
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *args):
+                pass
+
+            def read(self):
+                return json.dumps({"stop_reason": "end_turn", "content": [{"type": "text", "text": json.dumps({"work": "기능 추가", "contribution": "함수 작성", "evidence_paths": ["feature.py"]})}]}).encode()
+
+        commit = {"subject": "Add feature", "files": [("A", "feature.py")]}
+        with patch("tools.summarize_commits.urlopen", return_value=Reply()) as mocked:
+            result = ask_claude("fake-key", commit, "diff", False)
+        request = mocked.call_args.args[0]
+        payload = json.loads(request.data)
+        self.assertEqual(request.full_url, "https://api.anthropic.com/v1/messages")
+        self.assertEqual(request.get_header("Authorization"), "Bearer fake-key")
+        self.assertEqual(request.get_header("Anthropic-version"), "2026-10-21")
+        self.assertEqual(payload["model"], "claude-haiku-5-5")
+        self.assertEqual(payload["output_config"]["format"]["type"], "json_schema")
+        self.assertEqual(result["model"], "claude-haiku-5-5")
+        self.assertEqual(result["evidence_paths"], ["feature.py"])
+
+    def test_claude_billing_error_is_not_retried(self):
+        detail = json.dumps({"error": {"type": "billing_error", "message": "No credits"}}).encode()
+        error = HTTPError("https://api.anthropic.com/v1/messages", 402, "Payment Required", {}, BytesIO(detail))
+        commit = {"subject": "Add feature", "files": [("A", "feature.py")]}
+        with patch("tools.summarize_commits.urlopen", side_effect=error) as mocked:
+            with patch("tools.summarize_commits.time.sleep") as sleep:
+                with self.assertRaisesRegex(RuntimeError, "Claude API billing"):
+                    ask_claude("fake-key", commit, "diff", False)
+                self.assertEqual(mocked.call_count, 1)
+                sleep.assert_not_called()
+
     def test_exhausted_credits_are_not_retried(self):
         detail = json.dumps({"error": {"code": "credit_balance_exhausted"}}).encode()
         error = HTTPError("https://api.openai.com/v1/responses", 429, "Too Many Requests", {}, BytesIO(detail))

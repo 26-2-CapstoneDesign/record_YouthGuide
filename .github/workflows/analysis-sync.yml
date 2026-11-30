@@ -67,12 +67,13 @@ jobs:
         if: ${{ steps.source_access.outputs.enabled == 'true' }}
         continue-on-error: true
         env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
         run: |
-          if [ -n "$OPENAI_API_KEY" ]; then
+          if [ -n "$ANTHROPIC_API_KEY" ] || [ -n "$OPENAI_API_KEY" ]; then
             python3 -m tools.summarize_commits --frontend _sources/FrontEnd --backend _sources/BackEnd --limit 5
           else
-            echo '::notice::Set OPENAI_API_KEY to enable AI commit summaries.'
+            echo '::notice::Set ANTHROPIC_API_KEY or OPENAI_API_KEY to enable AI commit summaries.'
           fi
 
       - name: Generate Obsidian notes
