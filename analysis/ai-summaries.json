@@ -13,6 +13,18 @@
     "prompt_version": 1,
     "work": "프로필 사진 업로드·조회 시 JPEG·PNG·WebP의 촬영 위치 등 메타데이터를 제거하는 ImageMetadataStripper 추가 및 ProfileImageService 연동"
   },
+  "BackEnd/37373bab209160a5cb33a8ccdccb2901d2becde3": {
+    "contribution": "커밋 작성자는 숨김 저장 시각을 UTC로 고정하고 조회 응답에서 Instant로 변환하는 코드와 테스트를 작성한 것으로 보임. import 정리도 포함됨.",
+    "evidence_paths": [
+      "youth-guide-api/src/main/java/com/youthguide/api/home/dto/HiddenExamSessionResponse.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/home/service/CalendarExclusionService.java",
+      "youth-guide-api/src/test/java/com/youthguide/api/home/service/CalendarExclusionServiceTest.java"
+    ],
+    "model": "claude-haiku-5-5",
+    "partial": false,
+    "prompt_version": 1,
+    "work": "숨긴 회차의 hiddenAt을 UTC 기준 LocalDateTime으로 저장하고, 응답 DTO 타입을 Instant로 변환하도록 수정함. 관련 테스트에 hiddenAt 검증 추가."
+  },
   "BackEnd/544fc5f0707798d66272839460331367e1be05a3": {
     "contribution": "커밋 작성자는 조회 API 전 계층(컨트롤러, 서비스, 레포지토리 쿼리, DTO, 단위 테스트)을 구현한 것으로 diff에서 확인된다.",
     "evidence_paths": [
@@ -39,6 +51,34 @@
     "prompt_version": 1,
     "work": "자격증 displayName 검색 쿼리에 정확 일치, 접두 일치, 기타 순의 정렬 우선순위와 displayName, id 보조 정렬을 추가하고, 서비스에서 exact 파라미터를 전달하도록 변경함."
   },
+  "BackEnd/9899ce2b703ce5c577fea4895c46c85075dca36f": {
+    "contribution": "커밋 작성자는 코드상 SecurityConfig에 WithdrawnMemberSessionFilter 등록과 ErrorCode 추가 변경을 담당했다. 실제 탈퇴 서비스 로직의 작성자 범위는 제공된 diff만으로 확정할 수 없다.",
+    "evidence_paths": [
+      "youth-guide-api/src/main/java/com/youthguide/api/global/config/SecurityConfig.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/global/exception/ErrorCode.java",
+      "youth-guide-api/docs/features/WBS-12-07-WITHDRAWAL.md",
+      "youth-guide-api/docs/worklogs/WBS-12-07-WITHDRAWAL__claude__20261124T113000Z.md"
+    ],
+    "model": "claude-haiku-5-5",
+    "partial": true,
+    "prompt_version": 1,
+    "work": "회원 탈퇴 API(WBS 12.07) 구현: DELETE /api/v1/me, 소셜 재인증 시작 API, V19 마이그레이션(member.withdrawn_at), 다른 기기 세션 무효화 필터, 관련 ErrorCode 3종과 단위 테스트 추가. diff가 일부만 제공되어 SessionLoginHandler 이하 변경과 대부분의 테스트 파일 내용은 확인하지 못했다."
+  },
+  "BackEnd/9984871cd20e3ccba6049ee1c940d6decbfb5903": {
+    "contribution": "커밋 diff에서 확인되는 범위에서 SecurityConfig에 탈퇴 세션 필터를 등록하고 ErrorCode 3개를 추가했다. 문서에는 작성자가 구현했다고 기록되어 있으나 diff만으로는 세부 기여를 판단할 수 없다.",
+    "evidence_paths": [
+      "youth-guide-api/src/main/java/com/youthguide/api/global/config/SecurityConfig.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/global/exception/ErrorCode.java",
+      "youth-guide-api/src/main/resources/db/migration/V19__add_member_withdrawn_at.sql",
+      "youth-guide-api/src/main/java/com/youthguide/api/user/controller/MemberWithdrawalController.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/user/service/MemberWithdrawalService.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/global/security/WithdrawnMemberSessionFilter.java"
+    ],
+    "model": "claude-haiku-5-5",
+    "partial": true,
+    "prompt_version": 1,
+    "work": "회원 탈퇴 API(DELETE /api/v1/me)와 소셜 재인증 시작 API, V19 member.withdrawn_at 마이그레이션, 다른 기기 세션 무효화 필터, 관련 에러 코드와 단위 테스트를 추가했다. diff가 일부만 제공되어 서비스·컨트롤러 구현 세부와 테스트 본문은 확인하지 못했다."
+  },
   "BackEnd/a42405d942c003b78e516bf9db2fe6800e6ec673": {
     "contribution": "작성자 코드상 프로필 사진 서비스·컨트롤러, 연령대 공개 설정 서비스, 후기 연령대 저장 필드와 예외 코드를 구현했다. 커밋 diff가 일부만 제공되어 나머지 구현은 확인할 수 없다.",
     "evidence_paths": [
@@ -55,6 +95,19 @@
     "partial": true,
     "prompt_version": 1,
     "work": "마이페이지 프로필 사진 업로드·조회·삭제 API와 시험 후기 작성자 연령대 표시 설정 API를 추가하고 V20 마이그레이션을 작성했다. 단위 테스트는 통과했으나 MySQL 테스트는 실행하지 못했다."
+  },
+  "BackEnd/c43192e2b1c780c0fbf29efa2341d8496e45df5f": {
+    "contribution": "diff에 포함된 문서 변경만 확인되며, 실제 Java 코드와 V20 SQL은 diff에 없어 구현 세부는 확인할 수 없다. 기록상 작성자는 기능 구현과 단위 테스트 작성을 맡았고, MySQL 테스트는 작성만 되었고 실행되지 않았다.",
+    "evidence_paths": [
+      "youth-guide-api/docs/CURRENT_STATE.md",
+      "youth-guide-api/docs/FEATURE_STATUS.md",
+      "youth-guide-api/docs/features/WBS-12-07-PROFILE-IMAGE-AGE-BAND.md",
+      "youth-guide-api/docs/worklogs/WBS-12-07-PROFILE-IMAGE-AGE-BAND__claude-code__20261125T090000Z.md"
+    ],
+    "model": "claude-haiku-5-5",
+    "partial": false,
+    "prompt_version": 1,
+    "work": "프로필 사진 저장·조회·삭제 API와 시험 후기 연령대 표시 설정 API, V20 마이그레이션 추가 기능을 구현하고 관련 상태 문서와 작업 로그를 갱신했다."
   },
   "BackEnd/c5a7254851db35cc4cfd4fe0dafdf61bbb66ffd6": {
     "contribution": "커밋 작성자는 세 테스트 파일의 INSERT 구문을 수정함. 연결마다 LAST_INSERT_ID가 0이 되는 문제를 주석과 함께 우회함.",
@@ -81,6 +134,17 @@
     "partial": true,
     "prompt_version": 1,
     "work": "프로필 사진의 촬영 위치·기기 등 메타데이터를 지우는 ImageMetadataStripper를 추가하고, 저장·조회 서비스에 적용했다."
+  },
+  "BackEnd/fdeafc66f2e7921dc0c2afa4d100a8ca99012a6a": {
+    "contribution": "diff 기준으로 해당 커밋 작성자가 탈퇴 삭제 목록 상수와 deleteMemberData 로직, MySQL 테스트를 변경했다. 동기나 리뷰 여부는 diff에서 확인되지 않는다.",
+    "evidence_paths": [
+      "youth-guide-api/src/main/java/com/youthguide/api/user/repository/MemberWithdrawalRepository.java",
+      "youth-guide-api/src/test/java/com/youthguide/api/user/repository/MemberWithdrawalMySqlTest.java"
+    ],
+    "model": "claude-haiku-5-5",
+    "partial": false,
+    "prompt_version": 1,
+    "work": "회원 탈퇴 시 member_profile_image 행을 지우고, 탈퇴 회원이 쓴 community_post의 author_age_band를 NULL로 바꾸며 updated_at은 유지하도록 MemberWithdrawalRepository를 수정했다. 테스트 시드와 검증 케이스도 함께 추가했다."
   },
   "FrontEnd/0f46ac1d05b5921427821bfa29d5751749aecfc5": {
     "contribution": "커밋 작성자는 API 함수 추가, 관심 자격증 페이지의 저장 분기, 마이페이지 링크 변경 등 제공된 diff 범위의 코드를 수정함.",
