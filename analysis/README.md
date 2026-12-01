@@ -186,7 +186,7 @@ FrontEnd와 BackEnd의 `develop` 브랜치 커밋을 기준으로 생성한 기�
 
 ## PR별
 
-- [PR별 분석](pull-requests/README.md) · PR 135개
+- [PR별 분석](pull-requests/README.md) · PR 138개
 
 ## 분석 기준
 

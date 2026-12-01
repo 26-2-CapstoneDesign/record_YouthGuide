@@ -2232,6 +2232,20 @@
     "what": "소셜 OAuth2 로그인 설정과 소셜 가입 API, member_social_account(V18) 테이블, 성공·실패 핸들러, 소셜 전용 회원의 아이디·비밀번호 기능 차단(SOCIAL_ACCOUNT_ONLY)을 추가했다. 기존 회원 자동 연결과 프론트 화면은 범위 밖이다.",
     "why": "카카오·네이버·구글 계정으로 아이디·비밀번호 없이 가입·로그인하도록 하기 위함(SOCIAL-LOGIN.md 목표, 팀 회의 결정 근거). 기존 회원·일반 가입은 유지한다."
   },
+  "BackEnd/8ebb6daaa188b3c6e32717b27a167c32316f2e8f": {
+    "evidence_paths": [
+      "youth-guide-api/src/main/java/com/youthguide/api/home/domain/RecommendReason.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/home/repository/CertificateRecommendQueryRepository.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/home/service/CertificateRecommendService.java",
+      "youth-guide-api/src/test/java/com/youthguide/api/home/service/CertificateRecommendServiceTest.java"
+    ],
+    "how": "여러 이유가 한 자격증에 겹치면 가중치 합으로 순위가 결정되고, 대표 사유는 최대 가중치 항목으로 설정됨. findUpcomingCertificateIds의 LIMIT이 제거되어 전체 일정 목록을 가져온 뒤 정렬·보충 단계에서 limit으로 자름. diff가 일부만 제공되어 쿼리 내 나머지 조건과 CertificateGrade 구현은 확인 불가.",
+    "model": "claude-haiku-5-5",
+    "partial": true,
+    "prompt_version": 2,
+    "what": "RecommendReason에 가중치(getWeight) 추가, 추천 후보를 Map으로 모아 이유 집합(EnumSet)별 점수 합산 후 점수·등급·일정·이름·id 순으로 정렬. 자격증 NCS 공유 조회 쿼리(findCertificateIdsSharingNcs)와 관심직무 조회를 추가하고 UPCOMING은 일정 순 보충으로 처리. 작성자가 서비스 로직과 테스트를 함께 수정함.",
+    "why": "기존 학력·관심 기반 단계별 선택 방식을 가중치 합산 정렬로 바꾸려는 목적이 커밋 제목에서 드러나나, 본문에 별도 동기 설명은 없어 근거 부족. 다만 INTEREST_SAME_ITEM(1000)>SAME_FIELD(500)>INTEREST_JOB(100)>UPCOMING(10)으로 우선순위를 수치화한 점은 코드에 명확함."
+  },
   "BackEnd/90c8c16378e95e0e9a6673ec4b790bb3f43fcd2b": {
     "evidence_paths": [
       "youth-guide-api/src/main/java/com/youthguide/api/onboarding/controller/MyOnboardingController.java",
@@ -4560,6 +4574,20 @@
     "what": "문의 목록(상태·유형 필터, 서버 페이지)·상세·답변 등록 화면을 추가하고, 운영 개요 답변 대기 카드, 사이드바 대기 수 배지, 운영 기록의 문의 대상 링크를 연결. 모의 API 기반 브라우저 검증 스크립트와 문서 갱신 포함.",
     "why": "1:1 문의 답변 대기 현황을 운영 개요·메뉴 배지·운영 기록에서 바로 확인하고 답변 처리할 수 있도록 하기 위함(WBS 13.07). PR 본문에 명시된 동기는 제한적이나 문서에 답변 대기 처리 필요성이 언급됨."
   },
+  "FrontEnd/1c990d494ab15084495dad933dcb517bcdc82ed9": {
+    "evidence_paths": [
+      "youth_guide/README.md",
+      "youth_guide/docs/ADMIN-FE-IMPLEMENTATION.md",
+      "youth_guide/scripts/admin-inquiries-browser-check.mjs",
+      "youth_guide/scripts/admin-imports-browser-check.mjs"
+    ],
+    "how": "vercel.json rewrite 목적지를 실제 백엔드 도메인으로 두는 구조로 문서화됐다. 문의 스크립트는 로컬 Vite에 모의 응답을 붙여 목록·상세·답변 흐름을 검증한다. diff가 일부만 제공되어 App.jsx 등 나머지 변경의 효과와 다른 코드와의 연결은 확인하지 못했다.",
+    "model": "claude-haiku-5-5",
+    "partial": true,
+    "prompt_version": 2,
+    "what": "README의 API 프록시 설명과 백엔드 주소·HTTPS 요건을 갱신하고, 관리자 1:1 문의 화면·모의 API 검증 스크립트·NCS 대상 안내 검증을 추가했다. 소셜 버튼, 마이페이지, 리뷰, 온보딩 등 다수 프론트 파일이 함께 변경되었다.",
+    "why": "develop 최신 변경을 병합하며 충돌을 해결하는 목적이다. 문의 기능·NCS 수집·소셜 로그인·온보딩 등 여러 기능이 함께 들어와 있으나 PR 본문 근거가 부족해 구체적 동기는 확인되지 않는다. 동기 근거 부족"
+  },
   "FrontEnd/1d4f5c98c38fbeaaad1ef34ab9b313f61543f5ac": {
     "evidence_paths": [
       "youth_guide/src/styles/MyPage.css"
@@ -4984,6 +5012,24 @@
     "prompt_version": 2,
     "what": "Home.css에 home-float-bounce, home-float-pop 키프레임을 추가하고 calendar, cert, caption, check 그림 카드에 적용. 기존 transform을 덮어쓰지 않도록 translate·scale 속성만 사용.",
     "why": "동기 근거 부족. 커밋 메시지와 코드만으로는 상단 그림 카드에 반동 애니메이션을 추가한 구체적 문제나 목적이 드러나지 않음."
+  },
+  "FrontEnd/3ac0dc77184089b52d9f3ee56cbb215936a3caff": {
+    "evidence_paths": [
+      "youth_guide/src/App.jsx",
+      "youth_guide/src/api/auth.js",
+      "youth_guide/src/pages/mypage/ChangeId.jsx",
+      "youth_guide/src/pages/mypage/ChangeIdComplete.jsx",
+      "youth_guide/src/pages/mypage/ChangePassword.jsx",
+      "youth_guide/src/pages/mypage/ChangePasswordComplete.jsx",
+      "youth_guide/src/pages/mypage/Withdraw.jsx",
+      "youth_guide/src/pages/home/Home.jsx"
+    ],
+    "how": "완료 페이지는 location.state.completed로 직접 진입을 막고 authStatus에 따라 리다이렉트한다. Withdraw.jsx diff가 중간에서 끊겨 탈퇴 로직 전체는 확인 불가. 실행·테스트 결과도 확인되지 않음.",
+    "model": "claude-haiku-5-5",
+    "partial": true,
+    "prompt_version": 2,
+    "what": "아이디·비밀번호 변경 성공 시 완료 화면(/change-id/complete, /change-password/complete)으로 라우팅하고, 완료 페이지 컴포넌트·스타일을 추가했다. 회원탈퇴는 withdrawAccount·소셜 재인증 API 호출로 교체했다. 홈에 탈퇴 완료 안내 문구를 표시한다.",
+    "why": "PR 본문·커밋 메시지에 명시된 동기 근거는 부족하다. 제목상 아이디·비밀번호 변경 완료 화면 추가와 회원탈퇴의 실제 API 연결이 목적으로 보이나, 상세 배경은 확인되지 않는다. 동기 근거 부족."
   },
   "FrontEnd/3c0d7e0df8507a08fab97a8256025e1915595031": {
     "evidence_paths": [
@@ -5912,6 +5958,20 @@
     "what": "App.jsx에서 /login, /signup 라우트를 AuthLayout 하위로 옮기고, 홈·상세·리뷰 등은 기존 Layout 하위에 유지했다. AuthLayout 임포트가 추가되었다.",
     "why": "PR 본문·커밋 메시지에 명시된 동기가 없고, 제목상 /login·/signup 라우트를 별도 레이아웃으로 분리하려는 목적으로 보인다. 근거 부족으로 세부 동기는 단정하지 않는다."
   },
+  "FrontEnd/9880b92bfc190c6774e2d129126fd5bfb5355afb": {
+    "evidence_paths": [
+      "youth_guide/src/pages/auth/SignUp.jsx",
+      "youth_guide/src/pages/mypage/MyPage.jsx",
+      "youth_guide/src/styles/MyPage.css",
+      "youth_guide/src/styles/SignUp.css"
+    ],
+    "how": "객체 URL로 미리보기를 만들고 해제하며, 요청 id로 비동기 검사 경합을 막는다. 저장 버튼은 항상 오류 메시지만 띄워 실제 서버 저장은 없다. diff가 일부만 제공되어 SignUp 폼 제출 로직과 ProfileAvatar 컴포넌트 구현은 확인 불가. 실행·테스트 결과도 근거 없음.",
+    "model": "claude-haiku-5-5",
+    "partial": true,
+    "prompt_version": 2,
+    "what": "SignUp.jsx에 파일 선택·형식 검사·디코드 검사·미리보기·삭제 UI를 추가하고, MyPage.jsx에 프로필 사진 변경 모달(미리보기, 기본 이미지 복원, 저장 시 저장 불가 안내)을 추가. 관련 스타일을 CSS에 추가. 작성자가 Cursor로 작업한 기여가 드러남.",
+    "why": "프로필 사진을 선택 전에 미리 확인할 수 있도록 회원가입 화면과 마이페이지에 미리보기 기능을 추가하려는 목적. 백엔드 회원가입·내 정보 API에 프로필 사진 필드가 없다는 주석이 있어 저장 연동은 보류 상태."
+  },
   "FrontEnd/9a858e848188dd0e3a6aef3724fcb86e17753407": {
     "evidence_paths": [
       "youth_guide/src/api/onboarding.js"
@@ -6213,6 +6273,20 @@
     "prompt_version": 2,
     "what": "youth_guide 신규 React+Vite 프로젝트 추가: 설정(.gitignore, .oxlintrc.json, vite.config.js, package.json), 엔트리(index.html, main.jsx, App.jsx), 페이지(Home, Login, SignUp, ReviewList/Detail/Write, CertificationDetail), 공통 Layout 컴포넌트 등.",
     "why": "PR 본문·커밋 메시지에 목적이 없어 동기 근거 부족. 다만 커밋 메시지 'youth_guide 프로젝트 추가'와 React+Vite 템플릿 구조로 보아 신규 프로젝트 초기 세팅으로 판단됨."
+  },
+  "FrontEnd/b7802bd0ded7257e1c2b0a66ba311d59a4a7c2e1": {
+    "evidence_paths": [
+      "youth_guide/src/pages/review/ReviewDetail.jsx",
+      "youth_guide/src/pages/error/HiddenPostError.jsx",
+      "youth_guide/src/styles/HiddenPostError.css",
+      "youth_guide/src/styles/ReviewDetail.css"
+    ],
+    "how": "useLayoutEffect에서 getReview 결과의 hidden===true를 검사해 HIDDEN 상태로 전환하고, 조회 실패 시 FAILED 처리함. 조회수 증가와 댓글 저장 effect는 READY 상태에서만 실행됨. 다만 hidden 필드를 설정하는 쪽 코드는 diff에 없어 실제 숨김 처리와의 연결은 확인되지 않음. 'hidden 체크 전에 주입되는 review 데이터의 존재'는 diff 범위 밖임.",
+    "model": "claude-haiku-5-5",
+    "partial": false,
+    "prompt_version": 2,
+    "what": "HiddenPostError 컴포넌트와 전용 CSS, 일러스트 이미지를 새로 추가하고, ReviewDetail에서 로딩·숨김·실패·없음·정상 상태를 나누어 hidden 후기는 HiddenPostError를 렌더링하도록 변경함. 개발 환경의 hiddenPreview 쿼리로 숨김 화면을 미리 볼 수 있게 함.",
+    "why": "숨김 처리된 후기에 접근했을 때 일반 상세 화면 대신 안내 화면을 보여 주려는 목적. 신고 접수와 운영 정책에 따른 숨김 상태가 근거로 언급되나, 해당 신고 처리 로직은 diff에 없어 동기 근거는 코드상 hidden 플래그 확인 분기에 한정됨."
   },
   "FrontEnd/b80966210804f94197cb88e8891a576536531c07": {
     "evidence_paths": [

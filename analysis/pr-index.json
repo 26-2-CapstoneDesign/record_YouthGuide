@@ -6452,7 +6452,9 @@
       "9bab7a638e72382bd49d96a331c2689e9faf8aa1",
       "1ac6b8fe784c346d7bac987425c980df708540ab",
       "700bdd05bc3402e6038ccc97914b216170cc5070",
-      "f41c9faf82c63facf1134fdd4ff6e1ec7aca5a18"
+      "f41c9faf82c63facf1134fdd4ff6e1ec7aca5a18",
+      "93e85531a8ff7f28832b8f9678126931ac46ad26",
+      "8c1a37f381f212362ad89862a0f45a27340ef41b"
     ],
     "created_at": "2026-11-21T16:03:49Z",
     "files": [
@@ -6461,12 +6463,12 @@
         "status": "added"
       }
     ],
-    "head_sha": "f41c9faf82c63facf1134fdd4ff6e1ec7aca5a18",
+    "head_sha": "8c1a37f381f212362ad89862a0f45a27340ef41b",
     "merged_at": null,
     "number": 72,
     "repo": "BackEnd",
-    "title": "06.05 : 이용약관·개인정보 동의·처리방침 초안 (팀 확인용)",
-    "updated_at": "2026-11-30T15:34:20Z",
+    "title": "06.05 : 이용약관·개인정보 동의·처리방침 확정 v1",
+    "updated_at": "2026-12-01T15:52:12Z",
     "url": "https://github.com/26-2-CapstoneDesign/BackEnd/pull/72"
   },
   "BackEnd/73": {
@@ -7274,7 +7276,8 @@
     "base": "develop",
     "closed_at": null,
     "commits": [
-      "d9f2f85fcd301727d6b266838f8b14b41237fd0e"
+      "d9f2f85fcd301727d6b266838f8b14b41237fd0e",
+      "88c002f7671b0500e166eb99fe909e6c5400f666"
     ],
     "created_at": "2026-11-29T12:29:32Z",
     "files": [
@@ -7299,12 +7302,12 @@
         "status": "modified"
       }
     ],
-    "head_sha": "d9f2f85fcd301727d6b266838f8b14b41237fd0e",
+    "head_sha": "88c002f7671b0500e166eb99fe909e6c5400f666",
     "merged_at": null,
     "number": 78,
     "repo": "BackEnd",
     "title": "12.07 : 시험 후기 연령대는 서로 공개한 회원끼리만 보이도록 수정",
-    "updated_at": "2026-11-29T12:29:32Z",
+    "updated_at": "2026-12-01T16:08:43Z",
     "url": "https://github.com/26-2-CapstoneDesign/BackEnd/pull/78"
   },
   "BackEnd/79": {
@@ -7583,7 +7586,8 @@
     "base": "develop",
     "closed_at": null,
     "commits": [
-      "c8a195f76ed97fd87be74b7c5e371059ef7ce199"
+      "c8a195f76ed97fd87be74b7c5e371059ef7ce199",
+      "f68d9f02fd3fc87ca3255d6c1ed2c349c76a36fc"
     ],
     "created_at": "2026-11-30T12:21:30Z",
     "files": [
@@ -7624,12 +7628,12 @@
         "status": "modified"
       }
     ],
-    "head_sha": "c8a195f76ed97fd87be74b7c5e371059ef7ce199",
+    "head_sha": "f68d9f02fd3fc87ca3255d6c1ed2c349c76a36fc",
     "merged_at": null,
     "number": 81,
     "repo": "BackEnd",
     "title": "09.02 : 시험 후기 본문을 허용 태그만 남기도록 서버에서 정리 (멘토링 보안 지적 보완)",
-    "updated_at": "2026-11-30T12:21:30Z",
+    "updated_at": "2026-12-01T15:51:18Z",
     "url": "https://github.com/26-2-CapstoneDesign/BackEnd/pull/81"
   },
   "BackEnd/9": {
@@ -10575,7 +10579,7 @@
     "number": 51,
     "repo": "FrontEnd",
     "title": "feat: 아이디·비밀번호 찾기 및 변경, 닉네임 변경, 회원탈퇴 API 연동",
-    "updated_at": "2026-11-30T11:10:37Z",
+    "updated_at": "2026-12-01T06:10:42Z",
     "url": "https://github.com/26-2-CapstoneDesign/FrontEnd/pull/51"
   },
   "FrontEnd/52": {
@@ -10714,6 +10718,86 @@
     "title": "홈 내 캘린더에서 숨긴 시험 회차를 다시 볼 수 있는 화면 추가 (API 연결완료)",
     "updated_at": "2026-11-30T16:09:30Z",
     "url": "https://github.com/26-2-CapstoneDesign/FrontEnd/pull/54"
+  },
+  "FrontEnd/55": {
+    "author": "eoyan",
+    "base": "develop",
+    "closed_at": null,
+    "commits": [
+      "33ad9cd48c5868294f1604e3acdd883a9257487a",
+      "7422c73fed1af599ab261653a7596d55160d3f10"
+    ],
+    "created_at": "2026-12-01T05:18:58Z",
+    "files": [
+      {
+        "path": "youth_guide/src/api/recommendations.js",
+        "status": "modified"
+      },
+      {
+        "path": "youth_guide/src/pages/home/Home.jsx",
+        "status": "modified"
+      }
+    ],
+    "head_sha": "7422c73fed1af599ab261653a7596d55160d3f10",
+    "merged_at": null,
+    "number": 55,
+    "repo": "FrontEnd",
+    "title": "홈 자격증 추천API를 새로운 추천 영역에 다시 연결",
+    "updated_at": "2026-12-01T05:20:53Z",
+    "url": "https://github.com/26-2-CapstoneDesign/FrontEnd/pull/55"
+  },
+  "FrontEnd/56": {
+    "author": "eoyan",
+    "base": "develop",
+    "closed_at": null,
+    "commits": [
+      "4c3c36758fec39b4dcca11acc65124301087c8eb",
+      "5cc6ba65952067337ed03d951e3b6806e6dc8047"
+    ],
+    "created_at": "2026-12-01T12:25:01Z",
+    "files": [
+      {
+        "path": "youth_guide/src/api/client.js",
+        "status": "modified"
+      },
+      {
+        "path": "youth_guide/src/components/Layout.jsx",
+        "status": "modified"
+      }
+    ],
+    "head_sha": "5cc6ba65952067337ed03d951e3b6806e6dc8047",
+    "merged_at": null,
+    "number": 56,
+    "repo": "FrontEnd",
+    "title": "세션이 만료되면 상단 바를 로그아웃 상태로 바로 반영",
+    "updated_at": "2026-12-01T12:25:06Z",
+    "url": "https://github.com/26-2-CapstoneDesign/FrontEnd/pull/56"
+  },
+  "FrontEnd/57": {
+    "author": "qwerpoiu1020",
+    "base": "develop",
+    "closed_at": null,
+    "commits": [
+      "f2f3fa096e5f51018474eec8a7863dfbf1a93113"
+    ],
+    "created_at": "2026-12-01T16:03:48Z",
+    "files": [
+      {
+        "path": "youth_guide/src/pages/auth/SignUp.jsx",
+        "status": "modified"
+      },
+      {
+        "path": "youth_guide/src/styles/SignUp.css",
+        "status": "modified"
+      }
+    ],
+    "head_sha": "f2f3fa096e5f51018474eec8a7863dfbf1a93113",
+    "merged_at": null,
+    "number": 57,
+    "repo": "FrontEnd",
+    "title": "회원가입 완료 시 발생하는 오류 해결 및 회원가입 화면에서 프로필 사진 등록 기능 제거",
+    "updated_at": "2026-12-01T16:03:57Z",
+    "url": "https://github.com/26-2-CapstoneDesign/FrontEnd/pull/57"
   },
   "FrontEnd/6": {
     "author": "eoyan",
