@@ -15,7 +15,7 @@
 
 ## 원본 작업 기록
 
-- 2026-11-01T13:15:00Z · [WBS 01.03-modify-001 없는 주소 404 응답 작업 기록](https://github.com/26-2-CapstoneDesign/BackEnd/blob/9ba3adce88c5049c8b541b6dfc6e438fb2212b5d/youth-guide-api/docs/worklogs/WBS-01-03-MODIFY-001-NOT-FOUND__claude__20261101T131500Z.md)
+- 2026-11-01T13:15:00Z · [WBS 01.03-modify-001 없는 주소 404 응답 작업 기록](https://github.com/26-2-CapstoneDesign/BackEnd/blob/de41e6c9345f9738be56a78abe7d219b031e0500/youth-guide-api/docs/worklogs/WBS-01-03-MODIFY-001-NOT-FOUND__claude__20261101T131500Z.md)
 
 ## 기록 문서 변경 커밋
 

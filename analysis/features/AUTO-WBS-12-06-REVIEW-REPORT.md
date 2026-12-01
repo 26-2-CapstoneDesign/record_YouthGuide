@@ -12,7 +12,7 @@
 - 원본 문서의 verification_status: `PARTIAL`
 - 원본 문서의 integration_status: `LOCAL_ONLY`
 - 원본 문서의 deployment_status: `NOT_APPLICABLE`
-- [원본 기능 문서](https://github.com/26-2-CapstoneDesign/BackEnd/blob/9ba3adce88c5049c8b541b6dfc6e438fb2212b5d/youth-guide-api/docs/features/WBS-12-06-REVIEW-REPORT.md)
+- [원본 기능 문서](https://github.com/26-2-CapstoneDesign/BackEnd/blob/de41e6c9345f9738be56a78abe7d219b031e0500/youth-guide-api/docs/features/WBS-12-06-REVIEW-REPORT.md)
 
 ## 관련 작업
 

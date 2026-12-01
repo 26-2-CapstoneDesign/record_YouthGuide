@@ -16,7 +16,7 @@ ONB-01/02와 member_onboarding(V17)을 구현하고 단위 테스트를 작성�
 
 ## 원본 작업 기록
 
-- 2026-11-16T02:40:00Z · [WBS 07.03 온보딩 완료·건너뛰기 상태 API 작업 기록](https://github.com/26-2-CapstoneDesign/BackEnd/blob/9ba3adce88c5049c8b541b6dfc6e438fb2212b5d/youth-guide-api/docs/worklogs/WBS-07-03-ONBOARDING-STATUS__claude__20261116T024000Z.md)
+- 2026-11-16T02:40:00Z · [WBS 07.03 온보딩 완료·건너뛰기 상태 API 작업 기록](https://github.com/26-2-CapstoneDesign/BackEnd/blob/de41e6c9345f9738be56a78abe7d219b031e0500/youth-guide-api/docs/worklogs/WBS-07-03-ONBOARDING-STATUS__claude__20261116T024000Z.md)
 
 ## 기록 문서 변경 커밋
 

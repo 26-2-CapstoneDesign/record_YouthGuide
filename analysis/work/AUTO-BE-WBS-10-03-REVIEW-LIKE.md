@@ -16,7 +16,7 @@
 
 ## 원본 작업 기록
 
-- 2026-10-11T13:03:00Z · [WBS 10.03 시험후기 좋아요 API 작업 기록](https://github.com/26-2-CapstoneDesign/BackEnd/blob/9ba3adce88c5049c8b541b6dfc6e438fb2212b5d/youth-guide-api/docs/worklogs/WBS-10-03-REVIEW-LIKE__codex__20261011T125740Z.md)
+- 2026-10-11T13:03:00Z · [WBS 10.03 시험후기 좋아요 API 작업 기록](https://github.com/26-2-CapstoneDesign/BackEnd/blob/de41e6c9345f9738be56a78abe7d219b031e0500/youth-guide-api/docs/worklogs/WBS-10-03-REVIEW-LIKE__codex__20261011T125740Z.md)
 
 ## 기록 문서 변경 커밋
 

@@ -15,7 +15,7 @@
 
 ## 원본 작업 기록
 
-- 2026-11-01T10:45:00Z · [WBS 05.02 NCS 버전·분류 조회 API 작업 기록](https://github.com/26-2-CapstoneDesign/BackEnd/blob/9ba3adce88c5049c8b541b6dfc6e438fb2212b5d/youth-guide-api/docs/worklogs/WBS-05-02-NCS-QUERY__claude__20261101T104500Z.md)
+- 2026-11-01T10:45:00Z · [WBS 05.02 NCS 버전·분류 조회 API 작업 기록](https://github.com/26-2-CapstoneDesign/BackEnd/blob/de41e6c9345f9738be56a78abe7d219b031e0500/youth-guide-api/docs/worklogs/WBS-05-02-NCS-QUERY__claude__20261101T104500Z.md)
 
 ## 기록 문서 변경 커밋
 

@@ -16,7 +16,7 @@
 
 ## 원본 작업 기록
 
-- 2026-10-16T15:12:33Z · [WBS 12.05 시험후기 조회수 작업 기록](https://github.com/26-2-CapstoneDesign/BackEnd/blob/9ba3adce88c5049c8b541b6dfc6e438fb2212b5d/youth-guide-api/docs/worklogs/WBS-12-05-REVIEW-VIEW__codex__20261016T095526Z.md)
+- 2026-10-16T15:12:33Z · [WBS 12.05 시험후기 조회수 작업 기록](https://github.com/26-2-CapstoneDesign/BackEnd/blob/de41e6c9345f9738be56a78abe7d219b031e0500/youth-guide-api/docs/worklogs/WBS-12-05-REVIEW-VIEW__codex__20261016T095526Z.md)
 
 ## 기록 문서 변경 커밋
 

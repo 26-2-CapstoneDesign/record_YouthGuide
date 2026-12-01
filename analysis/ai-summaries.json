@@ -3627,6 +3627,20 @@
     "what": "상세 DTO에 liked 필드를 추가하고, nullable LoginMember의 memberId를 Controller→Service→Repository로 전달해 상세 native query의 community_post_like EXISTS로 계산한다. 비로그인은 false이며 목록·조회수 증가·likeCount는 유지된다.",
     "why": "시험후기 상세 응답에 로그인 사용자의 좋아요 여부(liked)가 없어 클라이언트가 별도 조회 없이 상태를 알 수 없는 문제를 해결하려는 목적으로 보인다. PR 본문과 worklog의 목표 진술('상세 조회 한 번으로 liked 반환')에 근거한다."
   },
+  "BackEnd/de41e6c9345f9738be56a78abe7d219b031e0500": {
+    "evidence_paths": [
+      "youth-guide-api/src/main/java/com/youthguide/api/home/domain/RecommendReason.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/home/repository/CertificateRecommendQueryRepository.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/home/service/CertificateRecommendService.java",
+      "youth-guide-api/src/test/java/com/youthguide/api/home/service/CertificateRecommendServiceTest.java"
+    ],
+    "how": "점수 내림차순 정렬 후 limit만큼 자름. 부족하면 UPCOMING 목록으로 채움. findUpcomingCertificateIds에서 LIMIT을 제거해 전체 목록을 받으므로 데이터량에 따라 비용 증가 가능. diff가 일부만 제공되어 쿼리 구현·도메인 세부 및 실행 결과는 확인 불가.",
+    "model": "claude-haiku-5-5",
+    "partial": true,
+    "prompt_version": 2,
+    "what": "RecommendReason에 weight 필드 추가. 서비스에서 사유를 EnumSet으로 모아 점수 합산 후 점수·등급·마감순·이름·ID로 정렬. 공통 NCS 분야 공유 자격증 조회 쿼리 신규 추가, 마감 임박 조회의 LIMIT 제거 및 테스트 갱신.",
+    "why": "기존 단계별 채우기 방식은 사유 간 우선순위가 고정되어 있었고, 한 자격증이 여러 사유에 해당해도 하나만 기록됨. diff에서 사유별 가중치(1000/500/100/10)를 합산해 정렬하도록 바꾼 것으로 보이나, 도입 목적을 밝힌 PR 본문·이슈 근거는 제공되지 않아 명시 근거 부족."
+  },
   "BackEnd/df1ae0a8ac0902c5bafa842c65674c8fdddb35cb": {
     "evidence_paths": [
       "youth-guide-api/src/main/java/com/youthguide/api/admin/dto/AdminLatestImportResponse.java",
@@ -5291,6 +5305,17 @@
     "what": "SocialButtons 공통 컴포넌트와 스타일을 새로 만들고, Login.jsx의 소셜 버튼 로직을 이 컴포넌트로 옮겼다. SignUp.jsx에 일반 가입 폼 위 소셜 버튼과 구분선을 추가했다.",
     "why": "회원가입 화면에도 소셜 가입 경로가 필요했고, 로그인 화면의 소셜 버튼 코드가 두 화면에서 중복될 수 있었다. 커밋 메시지는 회원가입 화면 소셜 버튼 추가만 명시하며 구체적 문제 배경은 근거 부족."
   },
+  "FrontEnd/5e6e7a052b68d3a5b5b6f42121c2cf4dc32a567c": {
+    "evidence_paths": [
+      "youth_guide/src/api/client.js"
+    ],
+    "how": "FormData면 브라우저가 multipart 경계값을 포함한 Content-Type을 자동 설정한다. 기존 JSON 경로와 CSRF 헤더 처리는 그대로 유지된다. 실제 업로드 호출부와 테스트는 제공되지 않아 동작 검증 범위는 확인되지 않는다.",
+    "model": "claude-haiku-5-5",
+    "partial": false,
+    "prompt_version": 2,
+    "what": "apiRequest에서 body가 FormData인지 검사해, FormData이면 Content-Type 헤더를 지정하지 않고 body를 JSON.stringify 없이 그대로 전달하도록 변경했다.",
+    "why": "FormData 본문(파일 업로드)을 보내려면 JSON 직렬화와 Content-Type 고정이 방해가 되므로, 이를 우회해야 한다는 목적이 코드 주석과 분기 로직에서 드러난다. PR 본문 근거는 없다."
+  },
   "FrontEnd/5f72507fd12f01b2f93b8c79b3a948df7700de46": {
     "evidence_paths": [
       "youth_guide/src/styles/Home.css"
@@ -5523,6 +5548,17 @@
     "what": "alert와 자동 리다이렉트 로직을 제거하고 loginOpen 상태로 제어되는 로그인 안내 모달을 추가했다. 취소는 /reviews, 로그인은 /login으로 이동한다.",
     "why": "비로그인 상태에서 alert 후 즉시 /login으로 리다이렉트하던 흐름을 사이트 모달로 바꾸기 위한 변경으로 보인다. 명시적 목적 문서는 없어 동기 근거 부족은 아니나 세부 배경은 확인 불가."
   },
+  "FrontEnd/75d4d10fa6fafa1b28b8eccd815a4e73f91a6dba": {
+    "evidence_paths": [
+      "youth_guide/src/components/ProfileAvatar.jsx"
+    ],
+    "how": "imageUrl이 있고 실패하지 않았으면 img 요소를 렌더링하고, 아니면 기존 마스코트 로직으로 진행한다. 기존 호출부는 imageUrl을 넘기지 않으므로 동작이 유지된다. 이미지 주소가 바뀌면 재시도된다. 호출부와 CSS 연동은 diff에 없어 확인할 수 없다.",
+    "model": "claude-haiku-5-5",
+    "partial": false,
+    "prompt_version": 2,
+    "what": "ProfileAvatar에 imageUrl prop을 추가해 사진 표시 분기를 만들고, 로드 실패 상태(imageFailed)를 두어 onError 시 마스코트 렌더링으로 돌아가도록 했다. useEffect로 imageUrl 변경 시 실패 상태를 리셋한다.",
+    "why": "프로필 사진이 있으면 보여 주고, 이미지를 불러오지 못하면 기본 마스코트로 대체하려는 목적으로 보인다. 사진 주소 변경 시 실패 상태를 초기화하는 처리도 포함된다."
+  },
   "FrontEnd/765d8e996975841519665a17b34c81ce11951cd4": {
     "evidence_paths": [
       "youth_guide/src/pages/onboarding/FirstLogin.jsx"
@@ -5701,6 +5737,17 @@
     "prompt_version": 2,
     "what": "certificates.js 신규 파일로 목록 조회, 상세 조회, 관심 목록 조회·등록·해제 함수와 일정 날짜 포맷, 현재 회차 선택, 태그 추출 유틸을 추가했다.",
     "why": "자격증 목록·상세·관심 등록을 서버 API와 연결하기 위한 클라이언트 함수가 필요하다는 점이 제목과 WBS 계약 주석에서 드러나지만, 구체적 문제 배경 설명은 없어 동기 근거 부족에 가깝다."
+  },
+  "FrontEnd/88bce02118b3df05819460d429094c535a3d63a1": {
+    "evidence_paths": [
+      "youth_guide/src/styles/ProfileAvatar.css"
+    ],
+    "how": "기존 .profile-avatar 스타일에 덧붙이는 modifier 클래스라 사진이 있는 아바타에만 적용됨. 해당 클래스가 실제 JSX에 붙는지와 부모 원형 컨테이너의 overflow 설정은 diff 범위 밖이라 확인 불가.",
+    "model": "claude-haiku-5-5",
+    "partial": false,
+    "prompt_version": 2,
+    "what": "ProfileAvatar.css에 .profile-avatar--photo 클래스를 추가해 테두리 두께를 0으로 두고 배경색을 설정하며, 내부 img가 100% 크기로 object-fit: cover를 적용해 원을 꽉 채우도록 작성함.",
+    "why": "프로필 사진이 원 안에 여백이나 테두리와 함께 어색하게 보이는 문제를 해결하려는 목적으로 보이나, 본문·context가 없어 구체적 동기 근거는 부족함."
   },
   "FrontEnd/8a0d0cb4437f62c60efd6ac866b6852dcd76befa": {
     "evidence_paths": [
@@ -6032,6 +6079,17 @@
     "prompt_version": 2,
     "what": "index.css에서 Vite 기본 :root 변수와 다크모드 블록을 제거하고, styles/tokens.css를 import해 --font-*, --color-*, --content-max-width 등 토큰을 전역 스타일에 적용. box-sizing 리셋, a/focus-visible/.layout-main 스타일 추가.",
     "why": "Vite 기본 템플릿 스타일(다크모드 변수, 1126px 고정 레이아웃, 카운터용 code 스타일)이 남아 있어 프로젝트 디자인 토큰과 맞지 않음. 근거 명시: 커밋 제목의 '기본 스타일 제거 및 토큰 기반 전역 스타일 적용'."
+  },
+  "FrontEnd/a9cd8151b745923505a06adab00c74e4c2dc861a": {
+    "evidence_paths": [
+      "youth_guide/src/api/mypage.js"
+    ],
+    "how": "uploadProfileImage는 FormData에 image 파트를 담아 PUT, deleteProfileImage는 DELETE를 호출하며 profileImageUrl은 version으로 캐시를 우회함. 다른 모듈에서의 사용처는 이 diff에 없어 연결 효과는 확인 불가.",
+    "model": "claude-haiku-5-5",
+    "partial": false,
+    "prompt_version": 2,
+    "what": "mypage.js에 프로필 사진 PUT·GET·DELETE /api/v1/me/profile-image 호출 함수, 최대 용량 상수 PROFILE_IMAGE_MAX_BYTES, 버전 쿼리를 붙이는 profileImageUrl을 추가함.",
+    "why": "프로필 사진을 올리고 지우는 기능이 필요하다는 동기는 PR 본문·커밋 메시지에 명시되어 있지 않아 동기 근거 부족. 다만 서버 거절 조건(2MB, 이미지 형식)을 프론트에서 다루려는 의도는 코드 주석에서 확인됨."
   },
   "FrontEnd/ab21664e453fa28d6d3c31ef5d8af855b2a671d2": {
     "evidence_paths": [

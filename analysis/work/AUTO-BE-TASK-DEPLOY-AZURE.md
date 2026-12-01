@@ -15,7 +15,7 @@ Azure VM(B2ts_v2) + Azure MySQL(B1ms) 운영 배포 구성을 PR #51 로 올렸�
 
 ## 원본 작업 기록
 
-- 2026-11-08T06:35:34Z · [TASK-DEPLOY-AZURE 작업 기록](https://github.com/26-2-CapstoneDesign/BackEnd/blob/9ba3adce88c5049c8b541b6dfc6e438fb2212b5d/youth-guide-api/docs/worklogs/TASK-DEPLOY-AZURE__claude-code__20261108T063534Z.md)
+- 2026-11-08T06:35:34Z · [TASK-DEPLOY-AZURE 작업 기록](https://github.com/26-2-CapstoneDesign/BackEnd/blob/de41e6c9345f9738be56a78abe7d219b031e0500/youth-guide-api/docs/worklogs/TASK-DEPLOY-AZURE__claude-code__20261108T063534Z.md)
 
 ## 기록 문서 변경 커밋
 

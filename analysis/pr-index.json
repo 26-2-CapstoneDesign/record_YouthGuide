@@ -6277,7 +6277,7 @@
   "BackEnd/69": {
     "author": "hyelin93",
     "base": "develop",
-    "closed_at": null,
+    "closed_at": "2026-11-30T14:47:03Z",
     "commits": [
       "8ebb6daaa188b3c6e32717b27a167c32316f2e8f"
     ],
@@ -6301,11 +6301,11 @@
       }
     ],
     "head_sha": "8ebb6daaa188b3c6e32717b27a167c32316f2e8f",
-    "merged_at": null,
+    "merged_at": "2026-11-30T14:47:03Z",
     "number": 69,
     "repo": "BackEnd",
     "title": "feat: 홈 자격증 추천 가중치 적용",
-    "updated_at": "2026-11-25T07:17:14Z",
+    "updated_at": "2026-11-30T15:19:06Z",
     "url": "https://github.com/26-2-CapstoneDesign/BackEnd/pull/69"
   },
   "BackEnd/7": {
@@ -6466,7 +6466,7 @@
     "number": 72,
     "repo": "BackEnd",
     "title": "06.05 : 이용약관·개인정보 동의·처리방침 초안 (팀 확인용)",
-    "updated_at": "2026-11-29T13:20:01Z",
+    "updated_at": "2026-11-30T15:34:20Z",
     "url": "https://github.com/26-2-CapstoneDesign/BackEnd/pull/72"
   },
   "BackEnd/73": {
@@ -7577,6 +7577,60 @@
     "title": "06.03 : 약관 동의 저장 API 추가 (V21)",
     "updated_at": "2026-11-29T13:48:49Z",
     "url": "https://github.com/26-2-CapstoneDesign/BackEnd/pull/80"
+  },
+  "BackEnd/81": {
+    "author": "kkland100",
+    "base": "develop",
+    "closed_at": null,
+    "commits": [
+      "c8a195f76ed97fd87be74b7c5e371059ef7ce199"
+    ],
+    "created_at": "2026-11-30T12:21:30Z",
+    "files": [
+      {
+        "path": "youth-guide-api/build.gradle",
+        "status": "modified"
+      },
+      {
+        "path": "youth-guide-api/docs/worklogs/WBS-09-02-REVIEW-BODY-SANITIZE__claude-code__20261130T060000Z.md",
+        "status": "added"
+      },
+      {
+        "path": "youth-guide-api/src/main/java/com/youthguide/api/global/exception/ErrorCode.java",
+        "status": "modified"
+      },
+      {
+        "path": "youth-guide-api/src/main/java/com/youthguide/api/review/domain/ReviewBodySanitizer.java",
+        "status": "added"
+      },
+      {
+        "path": "youth-guide-api/src/main/java/com/youthguide/api/review/dto/CommunityPostCreateRequest.java",
+        "status": "modified"
+      },
+      {
+        "path": "youth-guide-api/src/main/java/com/youthguide/api/review/dto/CommunityPostUpdateRequest.java",
+        "status": "modified"
+      },
+      {
+        "path": "youth-guide-api/src/main/java/com/youthguide/api/review/service/CommunityPostCommandService.java",
+        "status": "modified"
+      },
+      {
+        "path": "youth-guide-api/src/test/java/com/youthguide/api/review/domain/ReviewBodySanitizerTest.java",
+        "status": "added"
+      },
+      {
+        "path": "youth-guide-api/src/test/java/com/youthguide/api/review/service/CommunityPostCommandServiceTest.java",
+        "status": "modified"
+      }
+    ],
+    "head_sha": "c8a195f76ed97fd87be74b7c5e371059ef7ce199",
+    "merged_at": null,
+    "number": 81,
+    "repo": "BackEnd",
+    "title": "09.02 : 시험 후기 본문을 허용 태그만 남기도록 서버에서 정리 (멘토링 보안 지적 보완)",
+    "updated_at": "2026-11-30T12:21:30Z",
+    "url": "https://github.com/26-2-CapstoneDesign/BackEnd/pull/81"
   },
   "BackEnd/9": {
     "author": "kkland100",
@@ -10623,6 +10677,43 @@
     "title": "관심 자격증 추가 시 기존 항목이 지워지는 문제와 직무 설정 링크 수정",
     "updated_at": "2026-11-29T16:14:02Z",
     "url": "https://github.com/26-2-CapstoneDesign/FrontEnd/pull/53"
+  },
+  "FrontEnd/54": {
+    "author": "eoyan",
+    "base": "develop",
+    "closed_at": null,
+    "commits": [
+      "13cf31d3ad3ae6f0e939d74d760bb65413b1732f",
+      "8d424aede0793071e2f480eda4467aee1d38f558",
+      "ef72092341e16e30131f5ee1dc71f41edf78e689",
+      "b7a0ea44ec57de76856d56a8a488595e1f1346a7"
+    ],
+    "created_at": "2026-11-30T13:33:27Z",
+    "files": [
+      {
+        "path": "youth_guide/src/api/calendar.js",
+        "status": "modified"
+      },
+      {
+        "path": "youth_guide/src/pages/home/HiddenSessionsDialog.jsx",
+        "status": "added"
+      },
+      {
+        "path": "youth_guide/src/pages/home/Home.jsx",
+        "status": "modified"
+      },
+      {
+        "path": "youth_guide/src/styles/HiddenSessionsDialog.css",
+        "status": "added"
+      }
+    ],
+    "head_sha": "b7a0ea44ec57de76856d56a8a488595e1f1346a7",
+    "merged_at": null,
+    "number": 54,
+    "repo": "FrontEnd",
+    "title": "홈 내 캘린더에서 숨긴 시험 회차를 다시 볼 수 있는 화면 추가 (API 연결완료)",
+    "updated_at": "2026-11-30T16:09:30Z",
+    "url": "https://github.com/26-2-CapstoneDesign/FrontEnd/pull/54"
   },
   "FrontEnd/6": {
     "author": "eoyan",

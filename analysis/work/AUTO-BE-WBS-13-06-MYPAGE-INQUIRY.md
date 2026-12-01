@@ -16,7 +16,7 @@ SPEC-13-05-INQUIRY(사용자 범위 승인, DEC-INQ-001)대로 V14 마이그레�
 
 ## 원본 작업 기록
 
-- 2026-11-10T20:10:00Z · [WBS 13.06 마이페이지 1:1 문의 구현 작업 기록](https://github.com/26-2-CapstoneDesign/BackEnd/blob/9ba3adce88c5049c8b541b6dfc6e438fb2212b5d/youth-guide-api/docs/worklogs/WBS-13-06-MYPAGE-INQUIRY__claude-code__20261110T201000Z.md)
+- 2026-11-10T20:10:00Z · [WBS 13.06 마이페이지 1:1 문의 구현 작업 기록](https://github.com/26-2-CapstoneDesign/BackEnd/blob/de41e6c9345f9738be56a78abe7d219b031e0500/youth-guide-api/docs/worklogs/WBS-13-06-MYPAGE-INQUIRY__claude-code__20261110T201000Z.md)
 
 ## 기록 문서 변경 커밋
 

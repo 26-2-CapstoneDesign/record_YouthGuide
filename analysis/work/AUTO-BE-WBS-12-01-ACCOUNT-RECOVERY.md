@@ -16,7 +16,7 @@
 
 ## 원본 작업 기록
 
-- 2026-11-18T06:00:00Z · [WBS 12.01 아이디 찾기·비밀번호 재설정 API 작업 기록](https://github.com/26-2-CapstoneDesign/BackEnd/blob/9ba3adce88c5049c8b541b6dfc6e438fb2212b5d/youth-guide-api/docs/worklogs/WBS-12-01-ACCOUNT-RECOVERY__claude__20261118T060000Z.md)
+- 2026-11-18T06:00:00Z · [WBS 12.01 아이디 찾기·비밀번호 재설정 API 작업 기록](https://github.com/26-2-CapstoneDesign/BackEnd/blob/de41e6c9345f9738be56a78abe7d219b031e0500/youth-guide-api/docs/worklogs/WBS-12-01-ACCOUNT-RECOVERY__claude__20261118T060000Z.md)
 
 ## 기록 문서 변경 커밋
 

@@ -16,7 +16,7 @@
 
 ## 원본 작업 기록
 
-- 2026-10-10T14:50:26Z · [WBS 09.01 PR 리뷰 대응 작업 기록](https://github.com/26-2-CapstoneDesign/BackEnd/blob/9ba3adce88c5049c8b541b6dfc6e438fb2212b5d/youth-guide-api/docs/worklogs/WBS-09-01-PR-REVIEW__codex__20261010T145026Z.md)
+- 2026-10-10T14:50:26Z · [WBS 09.01 PR 리뷰 대응 작업 기록](https://github.com/26-2-CapstoneDesign/BackEnd/blob/de41e6c9345f9738be56a78abe7d219b031e0500/youth-guide-api/docs/worklogs/WBS-09-01-PR-REVIEW__codex__20261010T145026Z.md)
 
 ## 기록 문서 변경 커밋
 
