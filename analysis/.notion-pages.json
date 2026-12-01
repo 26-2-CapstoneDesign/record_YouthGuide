@@ -150,20 +150,19 @@
   },
   "analysis/people/246b1d12d2ef.md": {
     "id": "4287ea03-2e98-81aa-b062-ff373f06d042",
-    "sha256": "7b36047ab943e4347aafbe9677dc6ce9387335de91ec2e80f27fdaeb59b244d6"
+    "sha256": "4827da5e3362494e0323e0f23e676cfaf19a12f260ef35c6c5eac0f1a6472de4"
   },
   "analysis/people/3ad0ae45eff4.md": {
     "id": "4287ea03-2e98-817f-8130-f50c464d4f47",
-    "parent": "4287ea03-2e98-8120-abee-ca1b3af07840",
-    "sha256": "5ae80ddbe03113892bfbd7d4fe2364147e4634ef000da6406986a4b81ae238be"
+    "sha256": "04d7b15e45857c1826009de07f559f13f46765d220c2277e0220918d2c68fbcc"
   },
   "analysis/people/4983bcd26db5.md": {
     "id": "4287ea03-2e98-8168-af2c-ea27f8fde62c",
-    "sha256": "0d75f5d7d5eb18277c87ee064412970d92e62cc57d53da1e3cffa6d8c9aa203d"
+    "sha256": "611f139037417eb6e80e241c46f0a15628dff02ee99ed85b702bf15981f9a8d4"
   },
   "analysis/people/596e11d9245e.md": {
     "id": "4287ea03-2e98-8167-bd7a-e8a1339e33d2",
-    "sha256": "358ba3353ebc6fc5255fa88339b25e6d0268d5eb3a8f0410d23c5f30088be66b"
+    "sha256": "f495d920f3d388ed1136594df8b0d1b2924b211cd75aece957869cce4558f120"
   },
   "analysis/people/c857d09db23e.md": {
     "id": "4287ea03-2e98-81d1-bdd0-e437d52a8f29",
@@ -521,7 +520,7 @@
   },
   "analysis/pull-requests/BE-72.md": {
     "id": "4287ea03-2e98-814d-9252-d5d7674fabb1",
-    "sha256": "ffd4747e27abef91d8808df796d894aaca93f9d773f8b63b609b63decf44ec89"
+    "sha256": "7674d5825bc4b01cfd3ffe4c62327a593c2174f8b9e1b9f205e026a26ec347db"
   },
   "analysis/pull-requests/BE-73.md": {
     "id": "4287ea03-2e98-816e-aeb7-e822e0007cb1",
@@ -550,8 +549,7 @@
   },
   "analysis/pull-requests/BE-78.md": {
     "id": "4287ea03-2e98-8183-8dfd-fd0715c4b238",
-    "parent": "4287ea03-2e98-81c6-a3b9-ee041202b6ab",
-    "sha256": "7f2dfa8c4973107069f5202b851e31702b1c0d9fc8826fdbe1383e93dcb6a080"
+    "sha256": "9a9d98cd33f496d8673bf147920fb7ec754fe22b99f2392be13027c30e533afe"
   },
   "analysis/pull-requests/BE-79.md": {
     "id": "4287ea03-2e98-81d5-a92f-ed7a079c73d5",
@@ -570,7 +568,7 @@
   },
   "analysis/pull-requests/BE-81.md": {
     "id": "4297ea03-2e98-8107-bb7c-c9ad37e562d8",
-    "sha256": "179bca7628626276eac39adaa89257d99c975b00aa6533c8aad643a0efcd5101"
+    "sha256": "8bed145449344074f32d11c359d2b1c64eda9bf34e95196e790dbc82e2a9667f"
   },
   "analysis/pull-requests/BE-9.md": {
     "id": "4287ea03-2e98-8128-9fc9-fc49d21c2e21",
@@ -809,8 +807,7 @@
   },
   "analysis/pull-requests/FE-51.md": {
     "id": "4287ea03-2e98-8142-9217-d98ce64adf09",
-    "parent": "4287ea03-2e98-81c6-a3b9-ee041202b6ab",
-    "sha256": "96be78d7ebb20bc7d76ae7565b375a2e6db1b3d9ca1125b4fdacb2e62e764ec2"
+    "sha256": "d9a3870dd1a36bcc95d56cb436bb92eb2ca82897b536aeba6c543e1723cd166a"
   },
   "analysis/pull-requests/FE-52.md": {
     "id": "4287ea03-2e98-81ce-87a7-f3463953ccef",
@@ -825,6 +822,18 @@
   "analysis/pull-requests/FE-54.md": {
     "id": "4297ea03-2e98-81e8-a6e0-c872a3b3dcdb",
     "sha256": "ff57629d2e1157b57a99789591904a5675c05ea31f16f61c0b7d4ce8b304ac92"
+  },
+  "analysis/pull-requests/FE-55.md": {
+    "id": "4297ea03-2e98-8167-9263-d3c3c0db6556",
+    "sha256": "b6015e075cf9cc89a9905dfe786f448cd154d8e81a575b75f84a94b5a4eb19f0"
+  },
+  "analysis/pull-requests/FE-56.md": {
+    "id": "4297ea03-2e98-81f5-b0bd-ebb8b307892e",
+    "sha256": "86e325cfb80c1fb4d7a8fde1e2f5be23dfcc51b8ed15ef854c075ae5f0c01257"
+  },
+  "analysis/pull-requests/FE-57.md": {
+    "id": "4297ea03-2e98-819c-94d9-db08fbf1ed49",
+    "sha256": "5255b6f1dd50ca3202be270e363ae979d21baa6a674da30e3a59feb112195021"
   },
   "analysis/pull-requests/FE-6.md": {
     "id": "4287ea03-2e98-8132-9c60-c9bd7c3d1ad4",
@@ -848,7 +857,7 @@
   },
   "analysis/pull-requests/README.md": {
     "id": "4287ea03-2e98-81de-8cab-f1fe219e8ef7",
-    "sha256": "dd384e1eddadcddf330c38184a728c4684943dda52a32b196df45dcda8082823"
+    "sha256": "e77796976993494a447e4dfb8c1d90f6226bbca5940b7550a87b30a0b4db60a9"
   },
   "analysis/timeline/2026-09.md": {
     "id": "4287ea03-2e98-81bd-9681-f6b78d52b562",
@@ -862,7 +871,7 @@
   },
   "analysis/timeline/2026-11.md": {
     "id": "4287ea03-2e98-818a-82cf-f96a12494a83",
-    "sha256": "12e64c69531f7caced9cf06d13cbff69beaefcfb6a62a9c6571b0e41b188c89a"
+    "sha256": "4cf4cbf362baa7845000f876c54768f82cbbd0c74f574663d060eead3cacb55c"
   },
   "analysis/work/AUTO-BE-REVIEW-PROFANITY-FILTER.md": {
     "id": "4287ea03-2e98-81ae-aed7-ed28f2384988",
