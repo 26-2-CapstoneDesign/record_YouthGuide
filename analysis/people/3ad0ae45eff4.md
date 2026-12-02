@@ -103,7 +103,13 @@ Git 작성자 이름: KimJungbin, qwerpoiu1020. [계정 연결 근거](../../doc
   - **무엇을**: CertificationList.jsx에서 getExamList 기반 localPage 함수와 formatRange를 삭제하고, loadPage가 listCertificates 실패 시 예외를 그대로 전파하며 응답 content가 없으면 빈 배열로 처리하도록 변경했다.
   - **어떻게**: listCertificates 호출의 try/catch와 localPage 폴백이 사라져 API 오류는 상위 호출부로 던져진다. 상위에서 LOAD_ERROR 표시 등으로 처리되는지는 이 diff만으로 확인되지 않는다. 또한 CERTIFICATE_PAGE_SIZE import 제거로 페이지 계산 로직이 다른 곳에 의존하지 않는지 전체 파일 확인이 필요하다.
 - 2026-11-16 11:00 KST · FrontEnd · [feat: 회원탈퇴 화면을 추가하고 마이페이지에서 이동하게 한다.](../commits/FE-b20593629666327db491459675527dbe6a2557f7.md)
+  - **왜**: 마이페이지의 회원 탈퇴 버튼이 준비 중 상태(비활성)였고, 탈퇴 전 확인 화면이 필요해 보임. 탈퇴 API와 비밀번호 확인 API는 명세에 없어 동기 근거 중 연결 필요성은 있으나 서버 정책은 확인되지 않음.
+  - **무엇을**: 회원탈퇴 화면(Withdraw.jsx)과 스타일(Withdraw.css)을 추가하고, App.jsx에 /mypage/withdraw 라우트를 등록했다. 마이페이지 버튼은 disabled에서 Link로 바꿔 해당 화면으로 이동하게 했다. API 호출은 미연결 스텁(null 반환)이다.
+  - **어떻게**: 탈퇴 요청은 withdrawAccount가 null을 반환해 '연결되지 않았습니다' 메시지만 표시하고 로그아웃·이동·성공 처리는 하지 않는다. 비밀번호와 동의 체크가 모두 있어야 제출 버튼이 활성화된다. 전체 diff가 아니라 일부만 제공되어 Layout·CSS 세부와 실제 서버 연동 여부는 확인하지 못했다. 검증 기록상 빌드 성공, 실제 탈퇴 성공은 미확인.
 - 2026-11-21 00:30 KST · FrontEnd · [feat: 아이디·비밀번호·닉네임 변경과 계정 찾기를 실제 API에 연결한다.](../commits/FE-e76d523577bedd24eace9a1b573ab30fb615222f.md)
+  - **왜**: 계정 정보 변경과 찾기·재설정 기능을 실제 API에 연결하고, 계정 존재 여부를 드러내지 않도록 하기 위함. 근거는 커밋 제목과 worklog의 목표 설명에 있음.
+  - **무엇을**: 아이디·비밀번호·닉네임 변경 API 함수와 Account Recovery API 모듈을 추가하고, 마이페이지 변경 라우트와 아이디 찾기 화면을 API 호출로 교체함. 로그인 세션은 유지하도록 설계됨.
+  - **어떻게**: auth.js와 accountRecovery.js가 apiRequest로 PUT/POST 요청을 보내고, FindId.jsx는 인증번호 발송·재발송 쿨다운·확인 흐름을 연결함. 일부 diff만 제공되어 FindPassword, ChangeId 등 세부 구현과 200/204 응답 동작은 확인 불가. 백엔드 미기동으로 실제 응답 검증은 안 됨.
 - 2026-11-21 19:58 KST · FrontEnd · [feat: 숨김 처리된 후기에 접근하면 전용 오류 화면을 보여 준다.](../commits/FE-b7802bd0ded7257e1c2b0a66ba311d59a4a7c2e1.md)
   - **왜**: 숨김 처리된 후기에 접근했을 때 일반 상세 화면 대신 안내 화면을 보여 주려는 목적. 신고 접수와 운영 정책에 따른 숨김 상태가 근거로 언급되나, 해당 신고 처리 로직은 diff에 없어 동기 근거는 코드상 hidden 플래그 확인 분기에 한정됨.
   - **무엇을**: HiddenPostError 컴포넌트와 전용 CSS, 일러스트 이미지를 새로 추가하고, ReviewDetail에서 로딩·숨김·실패·없음·정상 상태를 나누어 hidden 후기는 HiddenPostError를 렌더링하도록 변경함. 개발 환경의 hiddenPreview 쿼리로 숨김 화면을 미리 볼 수 있게 함.

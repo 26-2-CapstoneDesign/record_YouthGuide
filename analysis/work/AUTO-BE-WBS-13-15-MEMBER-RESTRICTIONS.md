@@ -16,8 +16,8 @@
 
 ## 원본 작업 기록
 
-- 시각 미기록 · [작업 기록: WBS-13-15 이용 제한 범위를 커뮤니티 전체 차단으로 수정](https://github.com/26-2-CapstoneDesign/BackEnd/blob/de41e6c9345f9738be56a78abe7d219b031e0500/youth-guide-api/docs/worklogs/WBS-13-15-MEMBER-RESTRICTIONS__claude-code__20261115T052700Z.md)
-- 2026-11-06T18:26:49Z · [작업 기록: WBS-13-15 관리자 회원 이용 제한](https://github.com/26-2-CapstoneDesign/BackEnd/blob/de41e6c9345f9738be56a78abe7d219b031e0500/youth-guide-api/docs/worklogs/WBS-13-15-MEMBER-RESTRICTIONS__claude-fable__20261106T182649Z.md)
+- 시각 미기록 · [작업 기록: WBS-13-15 이용 제한 범위를 커뮤니티 전체 차단으로 수정](https://github.com/26-2-CapstoneDesign/BackEnd/blob/3d300cc8d9eed28dbced3143e133eede623971d3/youth-guide-api/docs/worklogs/WBS-13-15-MEMBER-RESTRICTIONS__claude-code__20261115T052700Z.md)
+- 2026-11-06T18:26:49Z · [작업 기록: WBS-13-15 관리자 회원 이용 제한](https://github.com/26-2-CapstoneDesign/BackEnd/blob/3d300cc8d9eed28dbced3143e133eede623971d3/youth-guide-api/docs/worklogs/WBS-13-15-MEMBER-RESTRICTIONS__claude-fable__20261106T182649Z.md)
 
 ## 기록 문서 변경 커밋
 

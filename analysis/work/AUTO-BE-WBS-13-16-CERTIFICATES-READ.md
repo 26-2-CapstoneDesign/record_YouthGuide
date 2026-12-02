@@ -16,7 +16,7 @@
 
 ## 원본 작업 기록
 
-- 2026-11-06T21:01:21Z · [작업 기록: WBS-13-16 관리자 자격증 조회](https://github.com/26-2-CapstoneDesign/BackEnd/blob/de41e6c9345f9738be56a78abe7d219b031e0500/youth-guide-api/docs/worklogs/WBS-13-16-CERTIFICATES-READ__claude-code__20261106T210121Z.md)
+- 2026-11-06T21:01:21Z · [작업 기록: WBS-13-16 관리자 자격증 조회](https://github.com/26-2-CapstoneDesign/BackEnd/blob/3d300cc8d9eed28dbced3143e133eede623971d3/youth-guide-api/docs/worklogs/WBS-13-16-CERTIFICATES-READ__claude-code__20261106T210121Z.md)
 
 ## 기록 문서 변경 커밋
 

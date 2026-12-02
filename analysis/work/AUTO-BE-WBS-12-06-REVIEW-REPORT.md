@@ -16,9 +16,9 @@ PR #11 리뷰에서 확인된 댓글 API의 게시글 가시성 누락을 보완
 
 ## 원본 작업 기록
 
-- 2026-10-17T02:38:09Z · [WBS 12.06 시험후기 신고 작업 기록](https://github.com/26-2-CapstoneDesign/BackEnd/blob/de41e6c9345f9738be56a78abe7d219b031e0500/youth-guide-api/docs/worklogs/WBS-12-06-REVIEW-REPORT__codex__20261016T163030Z.md)
-- 2026-10-20T16:54:17Z · [WBS 12.06 신고 자동 전체 숨김 제거 작업 기록](https://github.com/26-2-CapstoneDesign/BackEnd/blob/de41e6c9345f9738be56a78abe7d219b031e0500/youth-guide-api/docs/worklogs/WBS-12-06-REPORT-POLICY__codex__20261020T164457Z.md)
-- 2026-11-01T23:50:17+09:00 · [WBS 12.06 댓글 API 숨김 정책 보완 작업 기록](https://github.com/26-2-CapstoneDesign/BackEnd/blob/de41e6c9345f9738be56a78abe7d219b031e0500/youth-guide-api/docs/worklogs/WBS-12-06-REVIEW-REPORT__codex__20261101T145017Z.md)
+- 2026-10-17T02:38:09Z · [WBS 12.06 시험후기 신고 작업 기록](https://github.com/26-2-CapstoneDesign/BackEnd/blob/3d300cc8d9eed28dbced3143e133eede623971d3/youth-guide-api/docs/worklogs/WBS-12-06-REVIEW-REPORT__codex__20261016T163030Z.md)
+- 2026-10-20T16:54:17Z · [WBS 12.06 신고 자동 전체 숨김 제거 작업 기록](https://github.com/26-2-CapstoneDesign/BackEnd/blob/3d300cc8d9eed28dbced3143e133eede623971d3/youth-guide-api/docs/worklogs/WBS-12-06-REPORT-POLICY__codex__20261020T164457Z.md)
+- 2026-11-01T23:50:17+09:00 · [WBS 12.06 댓글 API 숨김 정책 보완 작업 기록](https://github.com/26-2-CapstoneDesign/BackEnd/blob/3d300cc8d9eed28dbced3143e133eede623971d3/youth-guide-api/docs/worklogs/WBS-12-06-REVIEW-REPORT__codex__20261101T145017Z.md)
 
 ## 기록 문서 변경 커밋
 

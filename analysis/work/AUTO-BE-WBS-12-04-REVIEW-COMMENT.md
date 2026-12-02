@@ -16,7 +16,7 @@
 
 ## 원본 작업 기록
 
-- 2026-10-12T13:40:19Z · [WBS 12.04 시험후기 댓글 기능 작업 기록](https://github.com/26-2-CapstoneDesign/BackEnd/blob/de41e6c9345f9738be56a78abe7d219b031e0500/youth-guide-api/docs/worklogs/WBS-12-04-REVIEW-COMMENT__codex__20261012T134019Z.md)
+- 2026-10-12T13:40:19Z · [WBS 12.04 시험후기 댓글 기능 작업 기록](https://github.com/26-2-CapstoneDesign/BackEnd/blob/3d300cc8d9eed28dbced3143e133eede623971d3/youth-guide-api/docs/worklogs/WBS-12-04-REVIEW-COMMENT__codex__20261012T134019Z.md)
 
 ## 기록 문서 변경 커밋
 

@@ -16,7 +16,7 @@
 
 ## 원본 작업 기록
 
-- 2026-11-24T11:30:00Z · [WBS 12.07 회원 탈퇴 API 작업 기록](https://github.com/26-2-CapstoneDesign/BackEnd/blob/de41e6c9345f9738be56a78abe7d219b031e0500/youth-guide-api/docs/worklogs/WBS-12-07-WITHDRAWAL__claude__20261124T113000Z.md)
+- 2026-11-24T11:30:00Z · [WBS 12.07 회원 탈퇴 API 작업 기록](https://github.com/26-2-CapstoneDesign/BackEnd/blob/3d300cc8d9eed28dbced3143e133eede623971d3/youth-guide-api/docs/worklogs/WBS-12-07-WITHDRAWAL__claude__20261124T113000Z.md)
 
 ## 기록 문서 변경 커밋
 

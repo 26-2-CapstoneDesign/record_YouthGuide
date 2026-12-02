@@ -7584,7 +7584,7 @@
   "BackEnd/81": {
     "author": "kkland100",
     "base": "develop",
-    "closed_at": null,
+    "closed_at": "2026-12-02T07:28:08Z",
     "commits": [
       "c8a195f76ed97fd87be74b7c5e371059ef7ce199",
       "f68d9f02fd3fc87ca3255d6c1ed2c349c76a36fc"
@@ -7629,12 +7629,42 @@
       }
     ],
     "head_sha": "f68d9f02fd3fc87ca3255d6c1ed2c349c76a36fc",
-    "merged_at": null,
+    "merged_at": "2026-12-02T07:28:08Z",
     "number": 81,
     "repo": "BackEnd",
     "title": "09.02 : 시험 후기 본문을 허용 태그만 남기도록 서버에서 정리 (멘토링 보안 지적 보완)",
-    "updated_at": "2026-12-01T15:51:18Z",
+    "updated_at": "2026-12-02T07:28:14Z",
     "url": "https://github.com/26-2-CapstoneDesign/BackEnd/pull/81"
+  },
+  "BackEnd/82": {
+    "author": "kkland100",
+    "base": "develop",
+    "closed_at": null,
+    "commits": [
+      "e2cbd324643aee47afe88b105736b09a00bc994c"
+    ],
+    "created_at": "2026-12-02T07:29:10Z",
+    "files": [
+      {
+        "path": "youth-guide-api/docs/worklogs/WBS-09-07-REVIEW-CONCURRENCY__claude-code__20261201T172901Z.md",
+        "status": "added"
+      },
+      {
+        "path": "youth-guide-api/src/main/java/com/youthguide/api/review/service/CommunityPostCommandService.java",
+        "status": "modified"
+      },
+      {
+        "path": "youth-guide-api/src/test/java/com/youthguide/api/review/service/CommunityPostConcurrencyMySqlIntegrationTest.java",
+        "status": "added"
+      }
+    ],
+    "head_sha": "e2cbd324643aee47afe88b105736b09a00bc994c",
+    "merged_at": null,
+    "number": 82,
+    "repo": "BackEnd",
+    "title": "09.07 : 시험후기 경쟁 상황을 실제 MySQL 로 검증하고, 같은 회원 동시 좋아요 500 문제 해결",
+    "updated_at": "2026-12-02T08:31:24Z",
+    "url": "https://github.com/26-2-CapstoneDesign/BackEnd/pull/82"
   },
   "BackEnd/9": {
     "author": "kkland100",

@@ -16,7 +16,7 @@
 
 ## 원본 작업 기록
 
-- 2026-11-06T20:46:38Z · [작업 기록: WBS-13-00 개발용 동기화 주소 잠금](https://github.com/26-2-CapstoneDesign/BackEnd/blob/de41e6c9345f9738be56a78abe7d219b031e0500/youth-guide-api/docs/worklogs/WBS-13-00-DEV-SYNC-LOCKDOWN__claude-code__20261106T204638Z.md)
+- 2026-11-06T20:46:38Z · [작업 기록: WBS-13-00 개발용 동기화 주소 잠금](https://github.com/26-2-CapstoneDesign/BackEnd/blob/3d300cc8d9eed28dbced3143e133eede623971d3/youth-guide-api/docs/worklogs/WBS-13-00-DEV-SYNC-LOCKDOWN__claude-code__20261106T204638Z.md)
 
 ## 기록 문서 변경 커밋
 

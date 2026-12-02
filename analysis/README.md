@@ -7,7 +7,7 @@ FrontEnd와 BackEnd의 `develop` 브랜치 커밋을 기준으로 생성한 기�
 - [Claude](people/c857d09db23e.md) · 커밋 5개
 - [eoyan](people/246b1d12d2ef.md) · 커밋 194개
 - [KimJungbin](people/3ad0ae45eff4.md) · 커밋 31개
-- [kkland100](people/4983bcd26db5.md) · 커밋 52개
+- [kkland100](people/4983bcd26db5.md) · 커밋 55개
 - [upbit123](people/e18eadd07160.md) · 커밋 201개
 - [김혜린](people/596e11d9245e.md) · 커밋 53개
 
@@ -15,7 +15,8 @@ FrontEnd와 BackEnd의 `develop` 브랜치 커밋을 기준으로 생성한 기�
 
 - [2026-09](timeline/2026-09.md) · 커밋 13개
 - [2026-10](timeline/2026-10.md) · 커밋 120개
-- [2026-11](timeline/2026-11.md) · 커밋 403개
+- [2026-11](timeline/2026-11.md) · 커밋 404개
+- [2026-12](timeline/2026-12.md) · 커밋 2개
 
 ## 작업별
 
@@ -39,6 +40,7 @@ FrontEnd와 BackEnd의 `develop` 브랜치 커밋을 기준으로 생성한 기�
 - [WBS 09.01 상세 조회 liked 보완 작업 기록](work/AUTO-BE-WBS-09-01-REVIEW-QUERY.md)
 - [WBS 09.02 시험후기 버전 충돌 처리 작업 기록](work/AUTO-BE-TASK-09-02-VERSION-CONFLICT.md)
 - [WBS 09.02 시험후기 작성·수정·버전 충돌 API 작업 기록](work/AUTO-BE-WBS-09-02-REVIEW-WRITE-UPDATE.md)
+- [WBS 09.02·09.03 시험 후기 본문 HTML 정리 작업 기록](work/AUTO-BE-WBS-09-02-REVIEW-BODY-SANITIZE.md)
 - [WBS 09.03 시험후기 삭제·연관 처리 작업 기록](work/AUTO-BE-WBS-09-03-REVIEW-DELETE.md)
 - [WBS 10.03 시험후기 좋아요 API 작업 기록](work/AUTO-BE-WBS-10-03-REVIEW-LIKE.md)
 - [WBS 12.01 아이디 찾기·비밀번호 재설정 API 작업 기록](work/AUTO-BE-WBS-12-01-ACCOUNT-RECOVERY.md)
@@ -186,9 +188,9 @@ FrontEnd와 BackEnd의 `develop` 브랜치 커밋을 기준으로 생성한 기�
 
 ## PR별
 
-- [PR별 분석](pull-requests/README.md) · PR 138개
+- [PR별 분석](pull-requests/README.md) · PR 139개
 
 ## 분석 기준
 
-- BackEnd: [`de41e6c9345f`](https://github.com/26-2-CapstoneDesign/BackEnd/commit/de41e6c9345f9738be56a78abe7d219b031e0500)
+- BackEnd: [`3d300cc8d9ee`](https://github.com/26-2-CapstoneDesign/BackEnd/commit/3d300cc8d9eed28dbced3143e133eede623971d3)
 - FrontEnd: [`f9a3c3299fd8`](https://github.com/26-2-CapstoneDesign/FrontEnd/commit/f9a3c3299fd86bb3043483f6df4aa69dc1a9dce3)

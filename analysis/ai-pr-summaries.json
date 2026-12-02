@@ -1277,16 +1277,17 @@
       "youth-guide-api/src/main/java/com/youthguide/api/review/repository/CommunityPostQueryRepository.java",
       "youth-guide-api/src/test/java/com/youthguide/api/user/repository/ProfileImageAgeBandMySqlTest.java",
       "youth-guide-api/src/main/java/com/youthguide/api/user/service/MemberAgeBandService.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/user/controller/MyProfileController.java",
       "youth-guide-api/docs/features/WBS-12-07-PROFILE-IMAGE-AGE-BAND.md"
     ],
-    "head_sha": "d9f2f85fcd301727d6b266838f8b14b41237fd0e",
-    "how": "viewerMemberId가 null이면 EXISTS가 거짓이 되어 비회원에게 연령대가 null로 나간다. 테스트는 공개 조합 4가지를 검증하지만 MySQL 전용 환경이 필요해 실행 결과는 PR에 확인되지 않음. diff 일부만 제공되어 findMyDetail 변경이 본문 설명(내 글 미변경)과 일치하는지는 확인 불가. 자세한 차이는 이 diff만으로 단정하기 어려움.",
+    "head_sha": "88c002f7671b0500e166eb99fe909e6c5400f666",
+    "how": "viewerMemberId가 null인 비회원은 EXISTS 조건이 거짓이 되어 연령대가 null로 나온다. findMyDetail도 같은 조건을 쓰므로 보는 사람이 작성자 본인이면 공개 설정에 따라 달라질 수 있어 본문의 '바꾸지 않았다'는 설명과 실제 diff가 일치하는지 확인이 필요하다. 쿼리 본체 일부만 제공되어 findPage 목록 전체 동작은 확인하지 못했다.",
     "model": "claude-haiku-5-5",
     "partial": false,
     "prompt_version": 2,
-    "updated_at": "2026-11-29T12:29:32Z",
-    "what": "후기 목록(findPage)·상세(findDetail) 쿼리의 authorAgeBand 식에 보는 사람의 age_band_public 공개 여부를 EXISTS 조건으로 추가. 내 글 목록·상세(findMyDetail)도 같은 식으로 바뀌었으나 본문은 내 글은 바꾸지 않았다고 기술.",
-    "why": "시험 후기 연령대가 작성자가 공개만 켜면 누구에게나 보였던 문제를 고치기 위함. PR 본문에 서로 공개한 회원끼리만 보이게 한다는 목적이 명시되어 있고, 2026-11-29 사용자 결정(D7)도 문서에 기록됨."
+    "updated_at": "2026-12-01T16:08:43Z",
+    "what": "후기 목록(findPage)·상세(findDetail) 쿼리의 authorAgeBand 식에 보는 사람의 age_band_public 공개 조건을 추가했고, 내 글 목록·상세(findMyDetail)도 같은 식으로 바뀌었다. 테스트는 공개 조합 검증을 추가했다.",
+    "why": "시험 후기 연령대가 공개 설정만으로 누구에게나 보이던 문제를 막기 위해, 서로 공개한 회원끼리만 보이도록 한다는 목적이 PR 본문과 WBS 12.07 설명에서 확인된다."
   },
   "BackEnd/79": {
     "evidence_paths": [
@@ -1348,17 +1349,31 @@
       "youth-guide-api/src/main/java/com/youthguide/api/review/dto/CommunityPostUpdateRequest.java",
       "youth-guide-api/src/main/java/com/youthguide/api/global/exception/ErrorCode.java",
       "youth-guide-api/src/test/java/com/youthguide/api/review/domain/ReviewBodySanitizerTest.java",
-      "youth-guide-api/src/test/java/com/youthguide/api/review/service/CommunityPostCommandServiceTest.java",
-      "youth-guide-api/build.gradle"
+      "youth-guide-api/src/test/java/com/youthguide/api/review/service/CommunityPostCommandServiceTest.java"
     ],
-    "head_sha": "c8a195f76ed97fd87be74b7c5e371059ef7ce199",
-    "how": "Safelist로 허용 태그·http/https 링크·rel 강제를 설정하고, 정리 본문으로 금칙어 검사 후 저장한다. 단위 테스트 6개와 서비스 테스트 1개가 변경되었다. 실제 DB 연동 및 프론트 DOMPurify 연계 동작은 diff만으로 확인되지 않는다.",
+    "head_sha": "f68d9f02fd3fc87ca3255d6c1ed2c349c76a36fc",
+    "how": "작성·수정 경로 모두 cleanBody를 거쳐 정리된 본문으로 금칙어 검사 후 저장. 정리 후 텍스트가 비면 400. 단위 테스트가 정리 규칙과 서비스 적용을 검증. 기존 저장 후기 정리는 포함되지 않아 과거 데이터는 그대로 남음. 프론트 DOMPurify·붙여넣기 차단은 이 diff 범위 밖.",
     "model": "claude-haiku-5-5",
     "partial": false,
     "prompt_version": 2,
-    "updated_at": "2026-11-30T12:21:30Z",
-    "what": "ReviewBodySanitizer(jsoup)를 추가해 서식 태그만 남기고 미디어·스크립트·속성을 제거한다. 작성·수정 서비스에 적용하고, 정리 후 글자가 없으면 POST_BODY_EMPTY 400을 던지며, 본문에 @Size(max=20000)을 추가했다.",
-    "why": "멘토링 지적으로 후기 본문에 사진·미디어·스크립트가 저장되는 구멍이 확인되어 서버에서 허용 태그만 남기도록 정리하는 동기가 명확하다. PR 본문에 근거가 있다."
+    "updated_at": "2026-12-02T07:28:14Z",
+    "what": "ReviewBodySanitizer(jsoup Safelist)를 추가해 서식 태그만 남기고 img·video·audio·script·속성을 제거. 작성·수정 서비스에서 정리 후 금칙어 검사·저장, 글자 없으면 POST_BODY_EMPTY, DTO에 @Size(max=20000) 추가.",
+    "why": "멘토링에서 지적된 후기 본문의 사진·미디어 저장 구멍과 길이 제한 부재를 막기 위함. PR 본문에 붙여넣기로 base64 이미지가 저장되고 API로 video·audio·외부 이미지 저장이 가능하다고 명시되어 있음."
+  },
+  "BackEnd/82": {
+    "evidence_paths": [
+      "youth-guide-api/src/main/java/com/youthguide/api/review/service/CommunityPostCommandService.java",
+      "youth-guide-api/src/test/java/com/youthguide/api/review/service/CommunityPostConcurrencyMySqlIntegrationTest.java",
+      "youth-guide-api/docs/worklogs/WBS-09-07-REVIEW-CONCURRENCY__claude-code__20261201T172901Z.md"
+    ],
+    "head_sha": "e2cbd324643aee47afe88b105736b09a00bc994c",
+    "how": "잠금 획득 후 조회가 앞 요청의 커밋을 보게 되어 중복 INSERT와 옛 likeCount 문제가 해소된다는 설계다. 제공된 diff가 일부만 있어 테스트 본문 끝부분과 addLike 이외 로직은 확인하지 못했고, 격리 수준 변경의 다른 호출 경로 영향은 검증되지 않았다.",
+    "model": "claude-haiku-5-5",
+    "partial": true,
+    "prompt_version": 2,
+    "updated_at": "2026-12-02T08:31:24Z",
+    "what": "CommunityPostCommandService의 addLike·removeLike에 READ_COMMITTED 격리 수준을 적용하고, MySQL에서 동시성 경쟁을 재현하는 테스트 4개를 추가했다. 작업 기록 문서도 함께 추가됐다.",
+    "why": "같은 회원이 좋아요를 동시에 누르면 Duplicate entry로 500이 나고 화면과 DB가 어긋나는 문제가 PR 본문에 명시되어 있다. 원인은 REPEATABLE READ 스냅샷으로 인한 중복 INSERT다."
   },
   "BackEnd/9": {
     "evidence_paths": [
