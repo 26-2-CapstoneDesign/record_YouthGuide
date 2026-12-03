@@ -15,7 +15,7 @@
 
 ## 원본 작업 기록
 
-- 2026-11-25T09:00:00Z · [WBS 12.07 프로필 사진·연령대 표시 작업 기록](https://github.com/26-2-CapstoneDesign/BackEnd/blob/3d300cc8d9eed28dbced3143e133eede623971d3/youth-guide-api/docs/worklogs/WBS-12-07-PROFILE-IMAGE-AGE-BAND__claude-code__20261125T090000Z.md)
+- 2026-11-25T09:00:00Z · [WBS 12.07 프로필 사진·연령대 표시 작업 기록](https://github.com/26-2-CapstoneDesign/BackEnd/blob/d9ba8dfff9ae365f9d25dd8561c76364cccde3e7/youth-guide-api/docs/worklogs/WBS-12-07-PROFILE-IMAGE-AGE-BAND__claude-code__20261125T090000Z.md)
 
 ## 기록 문서 변경 커밋
 

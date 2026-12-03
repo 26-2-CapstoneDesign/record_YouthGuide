@@ -15,8 +15,8 @@ PR #14 금칙어 필터 브랜치에 최신 origin/develop의 신고·숨김 및
 
 ## 원본 작업 기록
 
-- 2026-10-21T02:26:48+09:00 · [시험후기 금칙어 작성 차단 작업 기록](https://github.com/26-2-CapstoneDesign/BackEnd/blob/3d300cc8d9eed28dbced3143e133eede623971d3/youth-guide-api/docs/worklogs/REVIEW-PROFANITY-FILTER__codex__20261020T172648Z.md)
-- 2026-11-02T04:28:01+09:00 · [시험후기 금칙어 필터 최신 develop 통합 작업 기록](https://github.com/26-2-CapstoneDesign/BackEnd/blob/3d300cc8d9eed28dbced3143e133eede623971d3/youth-guide-api/docs/worklogs/REVIEW-PROFANITY-FILTER__codex__20261101T192801Z.md)
+- 2026-10-21T02:26:48+09:00 · [시험후기 금칙어 작성 차단 작업 기록](https://github.com/26-2-CapstoneDesign/BackEnd/blob/d9ba8dfff9ae365f9d25dd8561c76364cccde3e7/youth-guide-api/docs/worklogs/REVIEW-PROFANITY-FILTER__codex__20261020T172648Z.md)
+- 2026-11-02T04:28:01+09:00 · [시험후기 금칙어 필터 최신 develop 통합 작업 기록](https://github.com/26-2-CapstoneDesign/BackEnd/blob/d9ba8dfff9ae365f9d25dd8561c76364cccde3e7/youth-guide-api/docs/worklogs/REVIEW-PROFANITY-FILTER__codex__20261101T192801Z.md)
 
 ## 기록 문서 변경 커밋
 

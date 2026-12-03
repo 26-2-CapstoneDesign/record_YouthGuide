@@ -16,8 +16,8 @@
 
 ## 원본 작업 기록
 
-- 2026-10-10T10:15:46Z · [WBS 09.01 시험후기 조회 API 작업 기록](https://github.com/26-2-CapstoneDesign/BackEnd/blob/3d300cc8d9eed28dbced3143e133eede623971d3/youth-guide-api/docs/worklogs/WBS-09-01-REVIEW-QUERY__codex__20261010T101546Z.md)
-- 2026-10-20T16:19:40Z · [WBS 09.01 상세 조회 liked 보완 작업 기록](https://github.com/26-2-CapstoneDesign/BackEnd/blob/3d300cc8d9eed28dbced3143e133eede623971d3/youth-guide-api/docs/worklogs/WBS-09-01-LIKED__codex__20261020T161940Z.md)
+- 2026-10-10T10:15:46Z · [WBS 09.01 시험후기 조회 API 작업 기록](https://github.com/26-2-CapstoneDesign/BackEnd/blob/d9ba8dfff9ae365f9d25dd8561c76364cccde3e7/youth-guide-api/docs/worklogs/WBS-09-01-REVIEW-QUERY__codex__20261010T101546Z.md)
+- 2026-10-20T16:19:40Z · [WBS 09.01 상세 조회 liked 보완 작업 기록](https://github.com/26-2-CapstoneDesign/BackEnd/blob/d9ba8dfff9ae365f9d25dd8561c76364cccde3e7/youth-guide-api/docs/worklogs/WBS-09-01-LIKED__codex__20261020T161940Z.md)
 
 ## 기록 문서 변경 커밋
 

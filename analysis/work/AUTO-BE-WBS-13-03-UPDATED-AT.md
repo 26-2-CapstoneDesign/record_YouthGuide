@@ -15,7 +15,7 @@
 
 ## 원본 작업 기록
 
-- 2026-11-03T15:51:52Z · [관리자 신고 조치의 게시글 수정 시각 보존](https://github.com/26-2-CapstoneDesign/BackEnd/blob/3d300cc8d9eed28dbced3143e133eede623971d3/youth-guide-api/docs/worklogs/WBS-13-03-UPDATED-AT__codex__20261103T155152Z.md)
+- 2026-11-03T15:51:52Z · [관리자 신고 조치의 게시글 수정 시각 보존](https://github.com/26-2-CapstoneDesign/BackEnd/blob/d9ba8dfff9ae365f9d25dd8561c76364cccde3e7/youth-guide-api/docs/worklogs/WBS-13-03-UPDATED-AT__codex__20261103T155152Z.md)
 
 ## 기록 문서 변경 커밋
 

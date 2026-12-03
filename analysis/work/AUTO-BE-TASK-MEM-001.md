@@ -15,7 +15,7 @@
 
 ## 원본 작업 기록
 
-- 2026-10-08T21:30:00Z · [TASK-MEM-001 회원가입·로그인 기본 API 작업 기록](https://github.com/26-2-CapstoneDesign/BackEnd/blob/3d300cc8d9eed28dbced3143e133eede623971d3/youth-guide-api/docs/worklogs/TASK-MEM-001__claude__20261008T210700Z.md)
+- 2026-10-08T21:30:00Z · [TASK-MEM-001 회원가입·로그인 기본 API 작업 기록](https://github.com/26-2-CapstoneDesign/BackEnd/blob/d9ba8dfff9ae365f9d25dd8561c76364cccde3e7/youth-guide-api/docs/worklogs/TASK-MEM-001__claude__20261008T210700Z.md)
 
 ## 기록 문서 변경 커밋
 

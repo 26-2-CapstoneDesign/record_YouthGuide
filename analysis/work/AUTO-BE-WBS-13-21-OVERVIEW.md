@@ -16,7 +16,7 @@
 
 ## 원본 작업 기록
 
-- 2026-11-06T20:51:49Z · [작업 기록: WBS-13-21 관리자 운영 개요](https://github.com/26-2-CapstoneDesign/BackEnd/blob/3d300cc8d9eed28dbced3143e133eede623971d3/youth-guide-api/docs/worklogs/WBS-13-21-OVERVIEW__claude-code__20261106T205149Z.md)
+- 2026-11-06T20:51:49Z · [작업 기록: WBS-13-21 관리자 운영 개요](https://github.com/26-2-CapstoneDesign/BackEnd/blob/d9ba8dfff9ae365f9d25dd8561c76364cccde3e7/youth-guide-api/docs/worklogs/WBS-13-21-OVERVIEW__claude-code__20261106T205149Z.md)
 
 ## 기록 문서 변경 커밋
 

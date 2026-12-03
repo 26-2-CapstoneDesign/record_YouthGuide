@@ -7,7 +7,7 @@ FrontEnd와 BackEnd의 `develop` 브랜치 커밋을 기준으로 생성한 기�
 - [Claude](people/c857d09db23e.md) · 커밋 5개
 - [eoyan](people/246b1d12d2ef.md) · 커밋 194개
 - [KimJungbin](people/3ad0ae45eff4.md) · 커밋 31개
-- [kkland100](people/4983bcd26db5.md) · 커밋 55개
+- [kkland100](people/4983bcd26db5.md) · 커밋 65개
 - [upbit123](people/e18eadd07160.md) · 커밋 201개
 - [김혜린](people/596e11d9245e.md) · 커밋 53개
 
@@ -15,8 +15,8 @@ FrontEnd와 BackEnd의 `develop` 브랜치 커밋을 기준으로 생성한 기�
 
 - [2026-09](timeline/2026-09.md) · 커밋 13개
 - [2026-10](timeline/2026-10.md) · 커밋 120개
-- [2026-11](timeline/2026-11.md) · 커밋 404개
-- [2026-12](timeline/2026-12.md) · 커밋 2개
+- [2026-11](timeline/2026-11.md) · 커밋 406개
+- [2026-12](timeline/2026-12.md) · 커밋 10개
 
 ## 작업별
 
@@ -30,6 +30,7 @@ FrontEnd와 BackEnd의 `develop` 브랜치 커밋을 기준으로 생성한 기�
 - [TASK-MEM-001 회원가입·로그인 기본 API 작업 기록](work/AUTO-BE-TASK-MEM-001.md)
 - [WBS 01.03-modify-001 없는 주소 404 응답 작업 기록](work/AUTO-BE-WBS-01-03-MODIFY-001-NOT-FOUND.md)
 - [WBS 05.02 NCS 버전·분류 조회 API 작업 기록](work/AUTO-BE-WBS-05-02-NCS-QUERY.md)
+- [WBS 06.03 약관 동의 저장 작업 기록](work/AUTO-BE-WBS-06-03-TERMS-AGREEMENT.md)
 - [WBS 07.01 관심 자격증 목록·등록·해제 API 작업 기록](work/AUTO-BE-WBS-07-01-CERTIFICATE-INTEREST.md)
 - [WBS 07.03 온보딩 완료·건너뛰기 상태 API 작업 기록](work/AUTO-BE-WBS-07-03-ONBOARDING-STATUS.md)
 - [WBS 07.05 / 07.06 기존 마이페이지 API 재사용 검증 작업 기록](work/AUTO-BE-WBS-07-05-07-06-MYPAGE-REUSE.md)
@@ -42,6 +43,7 @@ FrontEnd와 BackEnd의 `develop` 브랜치 커밋을 기준으로 생성한 기�
 - [WBS 09.02 시험후기 작성·수정·버전 충돌 API 작업 기록](work/AUTO-BE-WBS-09-02-REVIEW-WRITE-UPDATE.md)
 - [WBS 09.02·09.03 시험 후기 본문 HTML 정리 작업 기록](work/AUTO-BE-WBS-09-02-REVIEW-BODY-SANITIZE.md)
 - [WBS 09.03 시험후기 삭제·연관 처리 작업 기록](work/AUTO-BE-WBS-09-03-REVIEW-DELETE.md)
+- [WBS 09.07 시험후기 경쟁 상황 실제 MySQL 검증 작업 기록](work/AUTO-BE-WBS-09-07-REVIEW-CONCURRENCY.md)
 - [WBS 10.03 시험후기 좋아요 API 작업 기록](work/AUTO-BE-WBS-10-03-REVIEW-LIKE.md)
 - [WBS 12.01 아이디 찾기·비밀번호 재설정 API 작업 기록](work/AUTO-BE-WBS-12-01-ACCOUNT-RECOVERY.md)
 - [WBS 12.02 최초 로그인 관심·현재 직무 조회·저장 API 작업 기록](work/AUTO-BE-WBS-12-02-JOB-PREFERENCE.md)
@@ -180,6 +182,7 @@ FrontEnd와 BackEnd의 `develop` 브랜치 커밋을 기준으로 생성한 기�
 - [아이디 찾기 (FIND_ID)](features/AUTO-FIND_ID.md)
 - [아이디 찾기·비밀번호 재설정 API (WBS 12.01)](features/AUTO-WBS-12-01-ACCOUNT-RECOVERY.md)
 - [아이디·비밀번호·닉네임 변경 API (WBS 12.07 일부)](features/AUTO-WBS-12-07-ACCOUNT-CHANGE.md)
+- [약관 동의 저장 (WBS 06.03)](features/AUTO-WBS-06-03-TERMS-AGREEMENT.md)
 - [온보딩 완료·건너뛰기 상태 조회·저장 API (WBS 07.03, ONB-01/02)](features/AUTO-WBS-07-03-ONBOARDING-STATUS.md)
 - [작성자 숨김 게시글 조회 및 관리자 숨김 사유 안내 (WBS 07.05)](features/AUTO-WBS-07-05-HIDDEN-POSTS.md)
 - [프로필 사진·시험 후기 연령대 표시 API (WBS 12.07 일부)](features/AUTO-WBS-12-07-PROFILE-IMAGE-AGE-BAND.md)
@@ -192,5 +195,5 @@ FrontEnd와 BackEnd의 `develop` 브랜치 커밋을 기준으로 생성한 기�
 
 ## 분석 기준
 
-- BackEnd: [`3d300cc8d9ee`](https://github.com/26-2-CapstoneDesign/BackEnd/commit/3d300cc8d9eed28dbced3143e133eede623971d3)
+- BackEnd: [`d9ba8dfff9ae`](https://github.com/26-2-CapstoneDesign/BackEnd/commit/d9ba8dfff9ae365f9d25dd8561c76364cccde3e7)
 - FrontEnd: [`f9a3c3299fd8`](https://github.com/26-2-CapstoneDesign/FrontEnd/commit/f9a3c3299fd86bb3043483f6df4aa69dc1a9dce3)

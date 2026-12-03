@@ -12,7 +12,7 @@ READY 미리보기를 저장된 항목만으로 서비스 데이터에 반영하
 - 원본 문서의 verification_status: `PASSED`
 - 원본 문서의 integration_status: `BRANCH_ONLY`
 - 원본 문서의 deployment_status: `NOT_DEPLOYED`
-- [원본 기능 문서](https://github.com/26-2-CapstoneDesign/BackEnd/blob/3d300cc8d9eed28dbced3143e133eede623971d3/youth-guide-api/docs/features/WBS-13-18-IMPORT-EXECUTION.md)
+- [원본 기능 문서](https://github.com/26-2-CapstoneDesign/BackEnd/blob/d9ba8dfff9ae365f9d25dd8561c76364cccde3e7/youth-guide-api/docs/features/WBS-13-18-IMPORT-EXECUTION.md)
 
 문서화된 코드 연결:
 

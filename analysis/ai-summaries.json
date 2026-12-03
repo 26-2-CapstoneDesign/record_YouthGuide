@@ -499,6 +499,33 @@
     "what": "내 사진과 후기/댓글 작성자 사진 응답을 ProfileImageResponses로 모아 updated_at 기반 ETag를 붙이고, If-None-Match 일치 시 본문 없이 304를 반환하도록 함. 작성자 사진 두 엔드포인트와 내 사진 엔드포인트가 같은 헬퍼를 사용.",
     "why": "프로필 사진이 바뀌지 않았을 때도 매번 최대 2MB 본문을 다시 받는 문제를 줄이려는 목적. 커밋 제목·맥락에 ETag·304 도입 의도가 명시됨."
   },
+  "BackEnd/21c6757d51fd03f01a54a7cf3cc4da797827cbb8": {
+    "evidence_paths": [
+      "youth-guide-api/src/main/java/com/youthguide/api/review/service/CommunityPostCommandService.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/review/repository/CommunityPostCommandRepository.java",
+      "youth-guide-api/src/test/java/com/youthguide/api/review/repository/CommunityPostCommandRepositoryTest.java",
+      "youth-guide-api/src/test/java/com/youthguide/api/review/service/CommunityPostConcurrencyMySqlIntegrationTest.java",
+      "youth-guide-api/docs/worklogs/WBS-09-07-REVIEW-CONCURRENCY__claude-code__20261201T172901Z.md"
+    ],
+    "how": "잠금 뒤 조회가 앞 요청의 커밋을 보도록 격리 수준을 낮춰 중복 INSERT를 막는다. 세션 로그상 수정 전 3회 실패, 수정 후 3회 통과다. 제공된 diff가 일부뿐이라 삭제 경쟁 테스트 본문과 나머지 검증은 확인하지 못했다. 운영 DB에서는 실행하지 않았다.",
+    "model": "claude-haiku-5-5",
+    "partial": true,
+    "prompt_version": 2,
+    "what": "시험후기 경쟁 상황(동시 수정, 삭제·좋아요 경쟁, 같은 회원 동시 좋아요)을 로컬 MySQL에서 재현하는 통합 테스트를 추가했다. 좋아요 INSERT에 ON DUPLICATE KEY UPDATE를 넣고 addLike/removeLike를 READ_COMMITTED로 바꿨다.",
+    "why": "같은 회원의 동시 좋아요가 PK 중복 INSERT로 500을 내는 문제가 있었고, 테스트로 재현해 원인을 REPEATABLE READ 스냅샷으로 짚었다."
+  },
+  "BackEnd/230a8d93180866dce1ce928adb679adb5ea05547": {
+    "evidence_paths": [
+      "youth-guide-api/src/main/java/com/youthguide/api/review/repository/CommunityPostCommandRepository.java",
+      "youth-guide-api/src/test/java/com/youthguide/api/review/repository/CommunityPostCommandRepositoryTest.java"
+    ],
+    "how": "no-op 대입으로 중복 행은 바뀌지 않고, 외래키 등 다른 오류는 그대로 전파됨. 유니크 키 존재 여부와 MySQL 전용 문법 여부는 diff만으로 확인 불가. 실제 동시성 동작은 테스트 실행 결과로 확인되지 않음.",
+    "model": "claude-haiku-5-5",
+    "partial": false,
+    "prompt_version": 2,
+    "what": "community_post_like INSERT 쿼리에 ON DUPLICATE KEY UPDATE member_id = member_id를 추가해 중복 좋아요 시 아무 변경 없이 넘어가도록 함. 테스트에도 해당 문구 검증을 추가함.",
+    "why": "리뷰(#82)에서 좋아요 중복 요청을 격리 수준과 무관하게 막자는 지적이 있었고, READ_COMMITTED에서도 같은 좋아요가 이중 INSERT될 수 있는 우려를 전제로 함. 근거: 커밋 본문 '리뷰(#82) 반영'."
+  },
   "BackEnd/24084ed09892944cfcdd212854be793243200099": {
     "evidence_paths": [
       "youth-guide-api/docs/SPEC-13-17-IMPORT-PREVIEW.md",
@@ -1873,6 +1900,20 @@
     "prompt_version": 2,
     "what": "CURRENT_STATE.md 의 WBS-13-18 next_action 을 PR #49 기준으로 수정. 13.18 기능 기록의 next_action 과 integration_evidence 에 PR #49 링크(base jh-13-17-import-preview, OPEN)를 추가.",
     "why": "PR #49 링크를 기능 기록에 반영하고 다음 행동을 명확히 하기 위한 문서 갱신. 근거: next_action 과 integration_evidence 가 PR #49 (스택, OPEN) 검토를 가리키도록 변경됨."
+  },
+  "BackEnd/7ae11fa3464971b74e2e068fac683cbb4c549193": {
+    "evidence_paths": [
+      "youth-guide-api/src/main/java/com/youthguide/api/review/repository/CommunityPostQueryRepository.java",
+      "youth-guide-api/src/test/java/com/youthguide/api/user/repository/ProfileImageAgeBandMySqlTest.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/user/service/MemberAgeBandService.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/user/controller/MyProfileController.java"
+    ],
+    "how": "작성자와 보는 사람이 모두 age_band_public을 true로 가질 때만 p.author_age_band가 반환되고, 그 외(비회원 포함 viewerMemberId null)에는 null이 된다. 내 글 목록·상세는 보는 사람이 작성자 본인이라 변경하지 않았다. 테스트는 쿼리 식을 복제해 검증하므로 실제 리포지토리 쿼리와 동기화가 필요하다는 주석이 있다. diff에 CommunityPostQueryRepository의 findPage·findDetail 외 파라미터 바인딩(:viewerMemberId) 선언부는 보이지 않아 확인 범위에 한계가 있다.",
+    "model": "claude-haiku-5-5",
+    "partial": false,
+    "prompt_version": 2,
+    "what": "후기 목록·상세 쿼리의 authorAgeBand 조건에 보는 사람(viewerMemberId)의 age_band_public 여부를 EXISTS로 추가했고, 서비스 주석과 컨트롤러 설명, 기능 문서 D7 결정을 갱신했으며, 두 조건의 조합을 검증하는 MySQL 테스트를 추가했다.",
+    "why": "시험 후기 연령대를 서로 공개한 회원끼리만 보이도록 해야 한다는 사용자 결정(2026-11-29)이 동기다. 작성자만 공개해도 비회원·미공개 회원에게 연령대가 노출되는 문제가 있었다."
   },
   "BackEnd/7e4c1c725edf2b9897d03e1a68d10c78344ae9f9": {
     "evidence_paths": [
@@ -3612,6 +3653,23 @@
     "what": "MemberCertificateInterest 엔티티에 @Entity(name=\"PersonalCertificateInterest\")를 지정하고, 리포지토리의 JPQL 세 곳(select, findCertificateIds, deleteSelection)을 새 엔티티 이름으로 바꿨다.",
     "why": "홈 캘린더(home.domain)에도 같은 테이블·같은 클래스 이름의 엔티티가 있어 머지 시 JPA 엔티티 이름이 충돌하고 서버 기동이 실패한다는 주석의 문제 인식이 근거다."
   },
+  "BackEnd/d9ba8dfff9ae365f9d25dd8561c76364cccde3e7": {
+    "evidence_paths": [
+      "youth-guide-api/src/main/java/com/youthguide/api/terms/service/TermsService.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/terms/controller/TermsController.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/terms/domain/TermsType.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/terms/repository/MemberTermsAgreementRepository.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/global/config/SecurityConfig.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/global/exception/ErrorCode.java",
+      "youth-guide-api/docs/features/WBS-06-03-TERMS-AGREEMENT.md"
+    ],
+    "how": "시행 중인 버전을 종류별 최신 effective_from으로 고르고 PRIVACY_POLICY는 동의 대상에서 제외한다. 제공된 diff는 일부(약관 서비스 중간까지)만 있어 가입 검증 로직과 V21 SQL 본문, MemberService 연동은 확인할 수 없다. 작업 기록상 V21의 MySQL 적용과 전체 테스트는 실행되지 않았다.",
+    "model": "claude-haiku-5-5",
+    "partial": true,
+    "prompt_version": 2,
+    "what": "terms 패키지 신설(TermsDocument·TermsType·TermsService·TermsController·저장소), GET /api/v1/terms/current 공개 엔드포인트, V21 마이그레이션, 가입 요청 agreedTermsIds 필드, 탈퇴 시 동의 기록 삭제 목록, 관련 오류 코드와 테스트가 포함된다.",
+    "why": "동기 근거 부족: PR 본문·커밋 메시지에 명시된 목적은 없으나, 작업 기록과 기능 문서의 가입 시 약관 동의 버전·시각 저장 요구(11/14 회의, 채팅 결정)를 근거로 가입 약관 동의 저장 기능 추가로 해석된다."
+  },
   "BackEnd/d9c0723b8cffa7e5fddaf6955bff87144a9839f9": {
     "evidence_paths": [
       "youth-guide-api/docs/SPEC-05-01-NCS-IMPORT.md",
@@ -3926,6 +3984,17 @@
     "prompt_version": 2,
     "what": "신고 API(POST .../reports)와 V2 migration(report 컬럼·복합 UNIQUE·hidden_at), 게시글 목록·상세 및 댓글 조회·쓰기 필터를 추가했다. ErrorCode, Controller, Service, Repository, DTO가 변경되었고 관련 단위·통합 테스트가 포함되었다.",
     "why": "PR #11은 시험후기 신고 기능(신고 접수, 사유 검증, 중복·본인 신고 차단, 신고자 개인 숨김)을 도입하며, 리뷰 대응으로 댓글 API에도 숨김 정책을 보완한 것으로 보인다. 신고 건수 기반 자동 전체 숨김을 제거한 결정이 문서에 명시되어 있다."
+  },
+  "BackEnd/ec31f0e855f28e2bc2ea4b8037467280b7d319e9": {
+    "evidence_paths": [
+      "youth-guide-api/src/main/java/com/youthguide/api/terms/service/TermsService.java"
+    ],
+    "how": "주석만 변경되어 실행 로직은 그대로임. clock.instant()(UTC) 비교 전제를 근거로 UTC 저장을 권장하나, 실제 시각 비교 코드와 프론트 처리 구현은 diff에 없어 확인 범위 밖임.",
+    "model": "claude-haiku-5-5",
+    "partial": false,
+    "prompt_version": 2,
+    "what": "TermsService.java 클래스 주석에 effective_from UTC 저장 원칙과 AGE_CONFIRMATION 제거 방식 보류 사항을 추가하고, 가입 검증 메서드 주석에 시행 전환 시 INVALID_TERMS 발생 및 프론트 재조회·재동의 흐름을 기술함.",
+    "why": "약관 버전 전환 시 가입 중 INVALID_TERMS 처리와 시행일 UTC 저장, 만 14세 항목 제거 방법에 대한 정리 계획이 필요해 주석으로 명시함. 리뷰(#80) 반영이며 코드 동작 변경은 없음."
   },
   "BackEnd/ec601042d2d5eda1bbc1b4e280361d95027585df": {
     "evidence_paths": [

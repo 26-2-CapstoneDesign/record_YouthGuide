@@ -16,8 +16,8 @@
 
 ## 원본 작업 기록
 
-- 2026-11-18T02:00:00Z · [WBS 12.07 아이디·비밀번호 변경 API 작업 기록](https://github.com/26-2-CapstoneDesign/BackEnd/blob/3d300cc8d9eed28dbced3143e133eede623971d3/youth-guide-api/docs/worklogs/WBS-12-07-ACCOUNT-CHANGE__claude__20261118T020000Z.md)
-- 2026-11-20T13:00:00Z · [WBS 12.07 닉네임 변경 API 작업 기록](https://github.com/26-2-CapstoneDesign/BackEnd/blob/3d300cc8d9eed28dbced3143e133eede623971d3/youth-guide-api/docs/worklogs/WBS-12-07-ACCOUNT-CHANGE__claude__20261120T130000Z.md)
+- 2026-11-18T02:00:00Z · [WBS 12.07 아이디·비밀번호 변경 API 작업 기록](https://github.com/26-2-CapstoneDesign/BackEnd/blob/d9ba8dfff9ae365f9d25dd8561c76364cccde3e7/youth-guide-api/docs/worklogs/WBS-12-07-ACCOUNT-CHANGE__claude__20261118T020000Z.md)
+- 2026-11-20T13:00:00Z · [WBS 12.07 닉네임 변경 API 작업 기록](https://github.com/26-2-CapstoneDesign/BackEnd/blob/d9ba8dfff9ae365f9d25dd8561c76364cccde3e7/youth-guide-api/docs/worklogs/WBS-12-07-ACCOUNT-CHANGE__claude__20261120T130000Z.md)
 
 ## 기록 문서 변경 커밋
 
