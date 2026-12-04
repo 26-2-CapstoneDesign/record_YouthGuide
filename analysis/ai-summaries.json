@@ -2206,6 +2206,20 @@
     "what": "AdminReportCommandRepository.updatePost에서 updated_at = updated_at을 명시해 조치 시 수정 시각을 유지하도록 했다. 테스트 스키마에 ON UPDATE 설정을 추가하고, 신고 처리 후 updated_at 보존을 검증하는 assertion을 추가했다.",
     "why": "관리자 신고 조치(숨김 등) 시 MySQL의 updated_at ON UPDATE 자동 갱신으로 게시글 수정 시각이 바뀌는 문제가 드러난다. 커밋 메시지와 수정 코드 주석이 이 목적을 뒷받침한다."
   },
+  "BackEnd/88c002f7671b0500e166eb99fe909e6c5400f666": {
+    "evidence_paths": [
+      "youth-guide-api/src/main/java/com/youthguide/api/global/config/SecurityConfig.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/home/service/CertificateRecommendService.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/home/domain/RecommendReason.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/review/controller/CommunityAuthorImageController.java"
+    ],
+    "how": "SecurityConfig에서 작성자 사진 GET 경로를 공개로 열고, CertificateRecommendService는 사유별 가중치 합산으로 정렬한다. diff가 일부만 제공되어 충돌 해결 내용과 나머지 파일의 동작은 확인할 수 없다.",
+    "model": "claude-haiku-5-5",
+    "partial": true,
+    "prompt_version": 2,
+    "what": "develop 병합 커밋으로, CommunityPostQueryRepository 충돌을 포함한다. 작성자 사진 조회 컨트롤러·서비스·메타데이터 제거(ImageMetadataStripper)·자격증 추천 점수화(RecommendReason 가중치, NCS 공유 기반 추천)가 포함된다.",
+    "why": "PR 본문·커밋 메시지에 명시된 동기 근거가 부족하다. 다만 WBS 12.07 프로필 사진·연령대 공개 기능과 추천 로직 정렬 변경(RecommendReason 가중치, 추천 쿼리 교체)이 함께 들어있어 병합 목적은 develop 변경 반영으로 보인다."
+  },
   "BackEnd/89fb5611ebc8e1606f5813a62ae86273f35e8e3a": {
     "evidence_paths": [
       "youth-guide-api/src/main/java/com/youthguide/api/global/exception/ErrorCode.java",
@@ -2820,6 +2834,17 @@
     "prompt_version": 2,
     "what": "프로필 사진 PUT/GET/DELETE와 연령대 공개 토글 API, 후기 작성자 ageBand 응답 필드, V20 마이그레이션(member_profile_image, age_band_public, author_age_band)을 추가했다. ProfileImageService와 MemberAgeBandService가 핵심 로직을 담당한다.",
     "why": "PR 본문·커밋 메시지에 마이페이지 프로필 사진 변경과 시험 후기 연령대 공개 설정 추가가 목적으로 명시되어 있다(사용자 채팅·회의 결정 인용). 탈퇴 시 사진 삭제 문제는 feature 문서에 PR #75와의 충돌로 기록됨."
+  },
+  "BackEnd/a4ce32543432e7bebc90dc96838ff64706d521b2": {
+    "evidence_paths": [
+      "youth-guide-api/src/test/java/com/youthguide/api/user/repository/MemberWithdrawalMySqlTest.java"
+    ],
+    "how": "시드가 약관 동의 행을 넣어 V21 삭제 대상이 실제로 검증되도록 한다. 다만 삭제 목록 로직 자체와 테스트 실행 결과는 diff에 없어 확인할 수 없다.",
+    "model": "claude-haiku-5-5",
+    "partial": false,
+    "prompt_version": 2,
+    "what": "terms_document 행과 두 회원의 member_terms_agreement 행을 시드에 추가했고, 주석의 테이블 수 표기를 MEMBER_DATA_TABLES 목록 이름으로 바꿨다. 목록 상단에도 약관 동의 테이블을 더했다.",
+    "why": "탈퇴 삭제 목록에 member_terms_agreement를 추가했으나 테스트 준비 데이터에 약관 동의 행이 없어 '다른 회원 행은 남는다' 검사가 실패한 점이 동기로 명시되어 있다."
   },
   "BackEnd/a60044e55706789fbb635b56955b055335a81158": {
     "evidence_paths": [
@@ -3686,6 +3711,19 @@
     "what": "develop 병합 커밋. NCS 적재용 SPEC·WBS 문서, 상태 문서 갱신, V16 마이그레이션, NcsApiClient·NcsStandardPlanner·ImportApplyWorker 등 NCS 적재 코드, 계정 복구·온보딩 관련 코드와 테스트가 포함됨. 실제 본문 diff는 일부만 제공되어 코드 기여는 확인 범위 밖이다.",
     "why": "NCS 표준체계가 서비스 DB에 없어 관심 직무 목록과 추천이 비어 있는 문제를 해결하기 위해, 관리자 공공데이터 불러오기에 NCS 적재 경로를 추가하려는 목적이 SPEC 문서(사용자 승인 결정 U1~U11)에 명시되어 있다."
   },
+  "BackEnd/d9f2f85fcd301727d6b266838f8b14b41237fd0e": {
+    "evidence_paths": [
+      "youth-guide-api/src/main/java/com/youthguide/api/review/repository/CommunityPostQueryRepository.java",
+      "youth-guide-api/src/test/java/com/youthguide/api/user/repository/ProfileImageAgeBandMySqlTest.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/user/service/MemberAgeBandService.java"
+    ],
+    "how": "CASE 조건에 viewer_profile의 age_band_public EXISTS가 추가되어 작성자와 보는 사람이 모두 공개일 때만 authorAgeBand 반환. 테스트는 같은 식으로 공개 조합을 검증. 컨트롤러·서비스 주석과 문서 D7 갱신. 다만 diff 일부만 제공되어 viewerMemberId 바인딩과 상세 쿼리 호출부는 확인 불가.",
+    "model": "claude-haiku-5-5",
+    "partial": false,
+    "prompt_version": 2,
+    "what": "후기 목록·상세 쿼리의 연령대 조건에 보는 사람(viewerMemberId)의 연령대 공개 여부를 EXISTS로 추가. 비회원은 null. 작성자가 여러 조건을 확인하는 MySQL 테스트 추가.",
+    "why": "시험 후기의 연령대가 공개 회원끼리만 보이도록 하려는 목적. 본문에 2026-11-29 사용자 결정으로 명시되어 있음."
+  },
   "BackEnd/da412bd916ec63e7de7842d6709dfb7ac2b278c4": {
     "evidence_paths": [
       "youth-guide-api/src/main/java/com/youthguide/api/admin/controller/AdminOverviewController.java",
@@ -3793,6 +3831,19 @@
     "prompt_version": 2,
     "what": "Dockerfile(JVM 메모리 제한), compose.yaml과 Caddyfile(/api/*만 프록시), develop push 시 GHCR 빌드 후 VM에 SSH 배포·헬스체크하는 deploy.yml, prod 프로필(TLS DB, Flyway out-of-order), 운영 문서를 추가했다.",
     "why": "Azure VM과 Azure Database for MySQL로 API를 운영 배포하기 위해 EC2 대체 구성이 필요하다는 목적이 worklog와 DEPLOY-AZURE.md에 명시되어 있다. 학생 구독에서 무료 VM 크기가 막혀 B2ts_v2를 쓰는 결정도 기록돼 있다."
+  },
+  "BackEnd/e2cbd324643aee47afe88b105736b09a00bc994c": {
+    "evidence_paths": [
+      "youth-guide-api/src/main/java/com/youthguide/api/review/service/CommunityPostCommandService.java",
+      "youth-guide-api/src/test/java/com/youthguide/api/review/service/CommunityPostConcurrencyMySqlIntegrationTest.java",
+      "youth-guide-api/docs/worklogs/WBS-09-07-REVIEW-CONCURRENCY__claude-code__20261201T172901Z.md"
+    ],
+    "how": "글 잠금 후 이용 제한 조회가 REPEATABLE READ 스냅샷에 묶이던 것을 격리 수준 변경으로 해소한다. 테스트는 RUN_MYSQL_CONCURRENCY_TESTS=true일 때만 실행된다. 제공된 diff가 일부뿐이라 테스트 본문 후반과 서비스 나머지 구현은 확인하지 못했다. 워크로그 기록상 수정 전 3회 실패, 수정 후 3회 통과다.",
+    "model": "claude-haiku-5-5",
+    "partial": true,
+    "prompt_version": 2,
+    "what": "addLike/removeLike에 READ_COMMITTED 격리 수준을 지정해 잠금 뒤 조회가 앞 요청의 커밋을 보게 했다. 같은 버전 동시 수정, 삭제/좋아요 경쟁, 같은 회원 동시 좋아요를 로컬 MySQL에서 재현하는 테스트를 추가했다.",
+    "why": "같은 회원의 동시 좋아요 요청이 PK 중복 INSERT로 500을 내는 문제가 재현되어(09.07), 이를 해결할 필요가 있었다. 근거는 워크로그와 테스트 주석에 기록됨."
   },
   "BackEnd/e2ea70139f9bf493a7764457fac647f4b4981498": {
     "evidence_paths": [
@@ -4204,6 +4255,22 @@
     "prompt_version": 2,
     "what": "health check 대상을 호스트의 http://localhost에서 Caddy 컨테이너 안의 http://app:8080으로 바꾸고, wget 성공 여부로 판정하도록 deploy.yml 배포 스크립트를 수정함.",
     "why": "Caddy에 도메인(SITE_ADDRESS)이 설정된 뒤 http://localhost 요청이 https로 308 리다이렉트되어 health check가 200을 받지 못하고 실패한 문제(PR #59·#62 병합 배포)가 동기로 명시됨."
+  },
+  "BackEnd/f246d230fac7525cbdc751840a247437915d675e": {
+    "evidence_paths": [
+      "youth-guide-api/src/main/java/com/youthguide/api/terms/controller/TermsController.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/terms/service/TermsService.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/terms/repository/MemberTermsAgreementRepository.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/global/config/SecurityConfig.java",
+      "youth-guide-api/src/main/java/com/youthguide/api/global/exception/ErrorCode.java",
+      "youth-guide-api/src/main/resources/db/migration/V21__create_terms_agreement.sql"
+    ],
+    "how": "TermsService가 시행 중 버전을 고르고 MemberService가 회원 저장과 같은 트랜잭션에서 동의를 기록한다. 제공된 diff는 MemberService·MemberWithdrawalRepository 본문과 V21 SQL을 포함하지 않아 트랜잭션 연결과 MySQL 적용 여부는 확인 불가. 워크로그상 V21은 MySQL 미검증.",
+    "model": "claude-haiku-5-5",
+    "partial": true,
+    "prompt_version": 2,
+    "what": "V21 마이그레이션으로 terms_document·member_terms_agreement 추가, GET /api/v1/terms/current 공개 조회, 가입 요청 agreedTermsIds 검사(REQUIRED_TERMS_NOT_AGREED·INVALID_TERMS), 탈퇴 시 동의 기록 삭제 추가.",
+    "why": "약관 버전별 저장과 가입 시 필수 약관 동의 검사를 위해 06.03 기능을 추가했다. 동기 근거는 PR 본문·문서(회의 결정, 사용자 채팅)에 있으나 diff 일부만 제공되어 전체 검증 불가."
   },
   "BackEnd/f2fc9cbb86a0e488406504a9d7c0c7526d61a5be": {
     "evidence_paths": [
