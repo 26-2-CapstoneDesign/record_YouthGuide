@@ -1,3 +1,4 @@
+import json
 import tempfile
 import unittest
 from pathlib import Path
@@ -12,11 +13,13 @@ class FakeNotion:
         self.trashed = []
         self.moved = []
         self.pages = {}
+        self.parents = {}
 
     def create_page(self, parent, title, markdown):
         self.created.append((parent, title, markdown))
         page_id = f"page-{len(self.created)}"
         self.pages[page_id] = markdown
+        self.parents[page_id] = parent
         return page_id
 
     def update_page(self, page_id, markdown):
@@ -37,6 +40,12 @@ class FakeNotion:
 
     def move_page(self, page_id, parent):
         self.moved.append((page_id, parent))
+        if self.parents.get(page_id) == parent:
+            raise ValueError("New parent must be different from the current parent")
+        self.parents[page_id] = parent
+
+    def get_page_parent(self, page_id):
+        return self.parents[page_id]
 
 
 class NotionSyncTests(unittest.TestCase):
@@ -120,9 +129,17 @@ class NotionSyncTests(unittest.TestCase):
             self.assertNotIn("Alice", client.pages[organized["analysis/README.md"]["id"]])
             moves = len(client.moved)
             updates = len(client.updated)
+            (analysis / "people" / "alice.md").write_text("# alice\n\nUpdated details\n")
             sync_notes(client, analysis, mapping_path, "parent", "owner/repo", "main")
+            current = json.loads(mapping_path.read_text())
+            self.assertEqual(current["analysis/people/alice.md"]["parent"], organized["notion:people"]["id"])
+            # Repair mapping written by older workflow runs without moving an already nested page.
+            del current["analysis/work/AUTO-task.md"]["parent"]
+            mapping_path.write_text(json.dumps(current))
             organize_pages(client, analysis, mapping_path, "parent", "owner/repo", "main")
-            self.assertEqual((len(client.moved), len(client.updated)), (moves, updates))
+            self.assertEqual(len(client.moved), moves)
+            self.assertEqual(len(client.updated), updates + 1)
+            self.assertEqual(json.loads(mapping_path.read_text())["analysis/work/AUTO-task.md"]["parent"], organized["notion:work"]["id"])
 
     def test_relative_links_become_github_links(self):
         text = "[member](../people/alice.md) [source](https://example.com)"
