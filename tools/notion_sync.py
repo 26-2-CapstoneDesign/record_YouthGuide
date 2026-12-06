@@ -123,6 +123,10 @@ class NotionClient:
     def move_page(self, page_id, parent):
         self.request("POST", f"/pages/{page_id}/move", {"parent": {"type": "page_id", "page_id": parent}})
 
+    def get_page_parent(self, page_id):
+        parent = self.request("GET", f"/pages/{page_id}")["parent"]
+        return parent.get("page_id") or parent.get("database_id")
+
 
 def notes_to_sync(analysis):
     for folder in ("people", "timeline", "work", "features"):
@@ -159,7 +163,9 @@ def sync_notes(client, analysis, mapping_path, parent, repository, branch):
             page_id = existing["id"]
         else:
             page_id = client.create_page(parent, title, markdown)
-        mapping[key] = {"id": page_id, "sha256": digest}
+        mapping[key] = {**(existing or {}), "id": page_id, "sha256": digest}
+        if not existing:
+            mapping[key]["parent"] = parent
         save_mapping(mapping_path, mapping)
 
     for key in sorted(set(mapping) - active_keys):
@@ -215,7 +221,9 @@ def organize_pages(client, analysis, mapping_path, parent, repository, branch):
                 continue
             page = mapping[key]
             if page.get("parent") != destination:
-                client.move_page(page["id"], destination)
+                current_parent = client.get_page_parent(page["id"])
+                if not current_parent or current_parent.replace("-", "").lower() != destination.replace("-", "").lower():
+                    client.move_page(page["id"], destination)
                 page["parent"] = destination
                 save_mapping(mapping_path, mapping)
 
